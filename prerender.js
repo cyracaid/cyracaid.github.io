@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 /* =============================================================================
-   prerender.js — bakes the English content into index.html for crawlers.
+   prerender.js — bakes content into static HTML so nothing depends on JS.
    -----------------------------------------------------------------------------
-   Why: the site renders from i18n/*.json in the browser. Googlebot does run JS,
-   but it queues JS pages and often indexes the empty shell first. Tools that
-   never run JS (WeChat previews, some academic indexers) see nothing at all.
+   Two jobs, both idempotent:
 
-   This script loads the real page in a headless DOM, lets app.js render the
-   English version, then writes that markup back into index.html. app.js still
-   overwrites it on load, so nothing changes for real visitors.
+   1. index.html  — renders the English version of the main site (via app.js in
+      a headless DOM) and writes that markup back into the page shell. app.js
+      still overwrites it on load, so visitors always see live i18n JSON.
+   2. writing/<slug>/index.html — compiles each essay's Markdown to HTML and
+      writes it into the article body, plus the article head and TOC. The
+      reading pages used to be an empty shell until JS ran; now the text is in
+      the file, so links open with content, crawlers read it, and no-JS readers
+      see the prose.
 
-   Run it after you edit i18n/en.json:
+   Run after editing i18n/en.json or any writing/essays/*.md:
        npm install jsdom          # once
        node prerender.js
 
-   Skipping it is safe — visitors always see the live JSON. Only crawlers would
-   see slightly stale content.
+   Skipping it is safe for visitors (JS always re-renders), but the static copy
+   is what search engines and text-only previews actually read.
    ========================================================================== */
 
 const { JSDOM, VirtualConsole } = require('jsdom');
@@ -25,18 +28,18 @@ const path = require('path');
 
 const ROOT = __dirname;
 const FILE = path.join(ROOT, 'index.html');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
-
-// Elements whose innerHTML gets baked in.
-const TARGETS = [
-  { open: '<div id="resume">', close: '</div>', sel: '#resume' },
-];
+const WRITING = path.join(ROOT, 'writing');
+const TYPES = {
+  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.md': 'text/plain', '.svg': 'image/svg+xml',
+};
 
 const server = http.createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
-  fs.readFile(path.join(ROOT, p === '/' ? 'index.html' : p), (err, buf) => {
+  const file = path.join(ROOT, decodeURIComponent(p === '/' ? 'index.html' : p));
+  fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'text/plain' });
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'text/plain' });
     res.end(buf);
   });
 });
@@ -50,13 +53,98 @@ function findClose(html, from, tag) {
     depth += m[1] ? -1 : 1;
     if (depth === 0) return m.index;
   }
-  console.error('no matching </' + tag + '> found'); process.exit(1);
+  return -1;
+}
+
+// Replace everything inside <tag ...> ... </tag> identified by an opening marker.
+// Returns the new html, or throws with a readable message.
+function replaceInner(html, openMarker, tag, inner) {
+  const start = html.indexOf(openMarker);
+  if (start === -1) throw new Error(`marker not found: ${openMarker}`);
+  const from = start + openMarker.length;
+  const stop = findClose(html, from, tag);
+  if (stop === -1) throw new Error(`no matching </${tag}> for ${openMarker}`);
+  return html.slice(0, from) + '\n' + inner + '\n' + html.slice(stop);
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Minimal Markdown -> HTML. Must match writing.js renderMarkdown() output, since
+// the client re-renders the same source on load and the two should not differ.
+function inlineMd(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>')
+    .replace(/(^|[\s(])_([^_]+)_/g, '$1<em>$2</em>');
+}
+
+function markdown(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const out = [], heads = [];
+  let buf = [], inRefs = false, hIndex = 0;
+
+  const flush = () => {
+    if (!buf.length) return;
+    const text = buf.join(' ').trim();
+    if (text) out.push('<p>' + inlineMd(text) + '</p>');
+    buf = [];
+  };
+
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (!trimmed) { flush(); continue; }
+
+    const h = trimmed.match(/^(#{2,3})\s+(.*)$/);
+    if (h) {
+      flush();
+      hIndex++;
+      const title = h[2].trim();
+      const isRefs = /^(References|Works Cited|Bibliography|참고\s*문헌|参考文献|引用文献)[:：]?$/i.test(title);
+      const id = (title.toLowerCase().replace(/[^\w\u4e00-\u9fa5\uac00-\ud7a3]+/g, '-')
+        .replace(/^-+|-+$/g, '')) || ('s' + hIndex);
+      if (isRefs) {
+        inRefs = true;
+        out.push('<h2 id="' + id + '">' + inlineMd(title) + '</h2><div class="refs">');
+      } else {
+        if (inRefs) { out.push('</div>'); inRefs = false; }
+        out.push('<h2 id="' + id + '">' + inlineMd(title) + '</h2>');
+      }
+      heads.push({ id, title });
+      continue;
+    }
+
+    if (trimmed.charAt(0) === '>') {
+      flush();
+      out.push('<blockquote><p>' + inlineMd(trimmed.replace(/^>\s?/, '')) + '</p></blockquote>');
+      continue;
+    }
+
+    buf.push(trimmed);
+  }
+  flush();
+  if (inRefs) out.push('</div>');
+  return { html: out.join('\n'), heads };
+}
+
+const LANGS = { en: 'English', zh: '中文', ko: '한국어' };
+const HTML_LANG = { en: 'en', zh: 'zh-Hans', ko: 'ko' };
+// Language names as the page's own language writes them (Korean page says
+// "한국어", not "Korean"). Mirrors window.LANG_NAMES in works.js.
+const NATIVE_NAME = {
+  en: { en: 'English', zh: 'Chinese', ko: 'Korean' },
+  zh: { en: '英文', zh: '中文', ko: '韩文' },
+  ko: { en: '영어', zh: '중국어', ko: '한국어' }
+};
 
 server.listen(0, async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
+  let failed = 0;
+
+  /* ---------------------------------------------------------------- home --- */
+
   const vc = new VirtualConsole();
   vc.on('jsdomError', () => {});
 
@@ -82,26 +170,96 @@ server.listen(0, async () => {
   }
 
   let html = fs.readFileSync(FILE, 'utf8');
-
-  for (const t of TARGETS) {
-    const start = html.indexOf(t.open);
-    if (start === -1) { console.error('marker not found:', t.open); process.exit(1); }
-    const from = start + t.open.length;
-    const stop = findClose(html, from, t.close.slice(2, -1));
-    const body = doc.querySelector(t.sel).innerHTML;
-    html = html.slice(0, from) + '\n' + body + '\n' + html.slice(stop);
-    console.log('baked', t.sel, `(${body.length} chars)`);
-  }
+  const resumeBody = doc.querySelector('#resume').innerHTML;
+  html = replaceInner(html, '<div id="resume">', 'div', resumeBody);
+  console.log('baked #resume', `(${resumeBody.length} chars)`);
 
   // Crawlable links to the other languages. app.js replaces these with buttons.
   const langs = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/langs.json'), 'utf8'));
   const nav = langs.map((l) =>
     `<a class="lang-btn${l.code === 'en' ? ' active' : ''}" href="?lang=${l.code}">${l.label}</a>`).join('');
-  html = html.replace(/(<div class="nav-right" id="lang-switch">)[\s\S]*?(<\/div>)/,
-    `$1${nav}$2`);
+  html = html.replace(/(<div class="nav-right" id="lang-switch">)[\s\S]*?(<\/div>)/, `$1${nav}$2`);
 
   fs.writeFileSync(FILE, html);
-  console.log('\nindex.html updated —', html.split('\n').length, 'lines');
+  console.log('index.html updated —', html.split('\n').length, 'lines');
   dom.window.close();
+
+  /* ------------------------------------------------------- writing pages --- */
+
+  // works.js is a plain <script> payload, so evaluate it rather than relying on
+  // jsdom's script-tag execution (which silently skips files with certain
+  // byte sequences).
+  const sandbox = new JSDOM('', { url: base + 'writing/', runScripts: 'dangerously' }).window;
+  sandbox.eval(fs.readFileSync(path.join(WRITING, 'works.js'), 'utf8'));
+  const works = sandbox.WORKS;
+
+  if (!Array.isArray(works) || !works.length) {
+    console.error('writing: works.js did not define window.WORKS');
+    process.exit(1);
+  }
+
+  for (const work of works) {
+    const pageFile = path.join(WRITING, work.slug, 'index.html');
+    if (!fs.existsSync(pageFile)) {
+      console.warn('  ! no page for', work.slug);
+      continue;
+    }
+
+    const original = work.originalLang || work.language;
+    const src = path.join(WRITING, work.content);
+    if (!fs.existsSync(src)) {
+      console.warn('  ! missing markdown:', work.content);
+      failed++;
+      continue;
+    }
+
+    const md = fs.readFileSync(src, 'utf8');
+    const { html: bodyHtml, heads } = markdown(md);
+    let page = fs.readFileSync(pageFile, 'utf8');
+
+    // article head — same markup writing.js produces. The baked page is the
+    // original-language edition, so reading language == source language here.
+    const metaBits = [work.year, `Read in ${(NATIVE_NAME[original] || {})[original] || original}`, work.type]
+      .concat(work.meta || []).filter(Boolean);
+    if (work.words) metaBits.push(work.words);
+    const cat = work.category;
+    const headHtml =
+      '<div class="article-head__kicker">' +
+        '<a href="../">Writing</a><span class="dot">·</span>' + esc(cat) +
+      '</div>' +
+      '<h1 class="article-title">' + esc(work.title) + '</h1>' +
+      (work.subtitle ? '<p class="article-sub">' + esc(work.subtitle) + '</p>' : '') +
+      '<div class="article-meta">' + metaBits.map(esc).join('<span class="dot">·</span>') + '</div>' +
+      (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
+
+    page = replaceInner(page, '<header class="article-head" id="article-head">', 'header', headHtml);
+    page = replaceInner(page, '<div class="article-body" id="article-body">', 'div', bodyHtml);
+
+    // <html lang> declares the language of the prose actually on the page — the
+    // original — not the interface language. Both a11y tooling and browser
+    // auto-translate read this attribute, so it cannot lie.
+    page = page.replace(/<html\s+lang="[^"]*"/, `<html lang="${HTML_LANG[original] || original}"`);
+
+    // TOC only for academic pieces with enough real sections
+    if (work.template === 'academic' && heads.length >= 3) {
+      const toc = '<p class="toc__label">Contents</p><ol>' +
+        heads.map((h, n) =>
+          `<li><a href="#${h.id}"><span class="n">${String(n + 1).padStart(2, '0')}</span>${esc(h.title)}</a></li>`
+        ).join('') + '</ol>';
+      page = page.replace('<nav class="toc" id="toc" style="display:none" aria-label="Contents"></nav>',
+        `<nav class="toc" id="toc" aria-label="Contents">${toc}</nav>`);
+    }
+
+    // A noscript line that names the real source file, not a generic apology.
+    page = page.replace(
+      /<noscript>[\s\S]*?<\/noscript>/,
+      `<noscript><p>The text below is a static copy. The live page re-renders it from <code>writing/${esc(work.content)}</code>.</p></noscript>`
+    );
+
+    fs.writeFileSync(pageFile, page);
+    console.log(`baked writing/${work.slug}/ — ${bodyHtml.length} chars, ${heads.length} sections`);
+  }
+
   server.close();
+  console.log(failed ? `\ndone with ${failed} problem(s)` : '\nAll pages baked.');
 });

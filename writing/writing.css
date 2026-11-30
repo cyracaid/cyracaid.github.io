@@ -573,9 +573,34 @@ html[data-alang="ko"] .entry__title {
   display: inline-block;
 }
 
-.entry:hover .entry__title { color: var(--accent); }
-.entry:hover .entry__read  { color: var(--accent); }
-.entry:hover .entry__read i { transform: translateX(5px); }
+/* ---------- hover: focus dimming, no typeface change ---------------------
+   Swapping font-family (or jumping weight/style) on hover changes advance
+   widths, so the line twitches and can reflow under the cursor. The title's
+   face is therefore fixed; the only motion is a 3px nudge of the arrow and a
+   quiet dimming of the siblings inside the same discipline. */
+
+.group[data-hot] .entry { opacity: .45; }
+.group[data-hot] .entry:hover { opacity: 1; }
+.entry { transition: opacity .28s var(--ease); }
+
+.entry__title {
+  transition: color .26s var(--ease), text-decoration-color .26s var(--ease);
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.entry:hover .entry__title {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.entry:hover .entry__read  { color: var(--ink); }
+.entry:hover .entry__read i { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .entry, .entry__read i, .entry__title { transition: none; }
+  .entry:hover .entry__read i { transform: none; }
+}
 
 .entry__foot {
   font-family: var(--mono);
@@ -676,6 +701,46 @@ html[data-alang="ko"] .article-title {
   font-size: 15.5px;
   line-height: 1.62;
   color: var(--ink-soft);
+}
+
+/* ---------- colophon: shown only when the text is a translation ---------
+   Sits above the first paragraph, inside the measure. Deliberately quiet: a
+   hairline rule, small type, no box. It should read as a note on the text, not
+   as a banner, and it must never compete with the opening sentence. */
+
+.colophon {
+  margin: 0 0 40px;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--rule);
+  font-family: var(--ui);
+  font-size: .85rem;
+  line-height: 1.62;
+  letter-spacing: .005em;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+.colophon p { margin: 0; }
+.colophon__link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .24s var(--ease);
+  white-space: nowrap;
+}
+.colophon__link:hover { text-decoration-color: var(--accent); }
+.colophon__link span { display: inline-block; transition: transform .24s var(--ease); }
+.colophon__link:hover span { transform: translateX(2px); }
+
+/* No translation published: same quiet note, no invitation to click through. */
+.colophon--fallback {
+  border-left-color: var(--rule);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .colophon { margin-bottom: 32px; font-size: .8rem; }
 }
 
 /* table of contents (academic template) */

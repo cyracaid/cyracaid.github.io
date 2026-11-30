@@ -1,6 +1,12 @@
 /* ==========================================================================
    Shared behaviour for the journal: index rendering, filters, language
    switch, and the reading-page renderer. No dependencies, no animation libs.
+
+   Reading language is separate from source language. A piece is written in one
+   language (`work.originalLang`); `work.translations[lang]` holds published
+   translations. When the reader's language is not the original, the piece is
+   fetched from the translation file and a colophon notice is inserted above
+   the first paragraph. Nothing about that notice is hand-written per page.
    ========================================================================== */
 
 (function () {
@@ -8,61 +14,73 @@
 
   var UI = {
     en: {
-      kicker: 'Index · 2022 — 2026',
-      title: 'Writing',
-      intro: 'Six pieces, in two languages, written across four disciplines. They are here to be read, not downloaded.',
+      intro: '{n} pieces, in {langs} languages, written across {d} disciplines. They are here to be read, not downloaded.',
       all: 'All',
       read: 'Read',
-      words: 'words',
-      chars: 'characters',
       empty: 'Nothing in this discipline yet.',
       contents: 'Contents',
       previous: 'Previous',
       next: 'Next',
       authorNote: 'Author’s note',
       original: 'Original submission (PDF)',
-      refs: 'References',
       genre: 'genres',
+      readingIn: 'Read in {lang}',
+      sourceLang: 'Original {lang}',
       inDiscipline: 'in this discipline',
-      openJournal: 'Open the journal'
+      openJournal: 'Open the journal',
+      /* language-of-origin labels, index */
+      originalTag: 'Original · {lang}',
+      translatedTag: 'Originally in {lang} · Translated',
+      /* colophon, reading page (used only when reading a translation) */
+      colophon: 'Translated from the original {lang} by {translator}, aiming to stay faithful to the original text.',
+      readOriginal: 'Read original',
+      /* reading in a language with no published translation yet */
+      noTranslation: 'No {lang} translation of this piece yet. The original is shown below.',
+      backToOriginal: 'Back to the original'
     },
     zh: {
-      kicker: '目录 · 2022 — 2026',
-      title: '写作',
-      intro: '六篇，两种语言，四个学科。它们在这里是为了被阅读，不是为了被下载。',
+      intro: '共 {n} 篇，{langs} 种语言，横跨 {d} 个学科。它们在这里是为了被阅读，不是为了被下载。',
       all: '全部',
       read: '阅读',
-      words: '词',
-      chars: '字',
       empty: '这一学科暂时还没有作品。',
       contents: '目录',
       previous: '上一篇',
       next: '下一篇',
       authorNote: '作者附记',
       original: '原始提交稿（PDF）',
-      refs: '参考文献',
       genre: '篇',
+      readingIn: '读的是{lang}',
+      sourceLang: '原文{lang}',
       inDiscipline: '收录',
-      openJournal: '打开日记'
+      openJournal: '打开日记',
+      originalTag: '原文 · {lang}',
+      translatedTag: '原文为{lang} · 译本',
+      colophon: '本文由 {translator} 译自{lang}原文，力求忠实于原作。',
+      readOriginal: '阅读原文',
+      noTranslation: '本篇尚无{lang}译本，以下为原文。',
+      backToOriginal: '返回原文'
     },
     ko: {
-      kicker: '색인 · 2022 — 2026',
-      title: '글쓰기',
-      intro: '두 언어로 쓰인 여섯 편의 글, 네 개의 분과. 읽히기 위해 놓였습니다.',
+      intro: '{langs}개 언어로 쓰인 {n} 편의 글, {d} 개의 분과. 읽히기 위해 놓였습니다.',
       all: '전체',
       read: '읽기',
-      words: '단어',
-      chars: '자',
       empty: '이 분과에는 아직 글이 없습니다.',
       contents: '목차',
       previous: '이전 글',
       next: '다음 글',
       authorNote: '글쓴이의 말',
       original: '원본 제출본 (PDF)',
-      refs: '참고 문헌',
       genre: '편',
+      readingIn: '{lang}로 읽기',
+      sourceLang: '원문 {lang}',
       inDiscipline: '수록',
-      openJournal: '일기 열기'
+      openJournal: '일기 열기',
+      originalTag: '원문 · {lang}',
+      translatedTag: '원문 {lang} · 번역본',
+      colophon: '{translator}가 {lang} 원문을 바탕으로 원문에 충실하게 번역했습니다.',
+      readOriginal: '원문 보기',
+      noTranslation: '이 글의 {lang} 번역본은 아직 없습니다. 아래는 원문입니다.',
+      backToOriginal: '원문으로 돌아가기'
     }
   };
 
@@ -71,7 +89,14 @@
     catch (e) { return 'en'; }
   })();
 
-  function t(key) { return (UI[lang] || UI.en)[key]; }
+  function t(key, vars) {
+    var s = (UI[lang] || UI.en)[key];
+    if (s == null) s = UI.en[key];
+    if (!vars) return s;
+    return s.replace(/\{(\w+)\}/g, function (_, k) {
+      return vars[k] == null ? '' : vars[k];
+    });
+  }
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -84,8 +109,57 @@
     return c ? c[lang] || c.en : key;
   }
 
+  /* <html lang> for the prose currently on screen — not for the interface.
+     These were being conflated: an English reader on a Korean original was
+     served a document declaring itself English, so a browser translated it,
+     hyphenated it with English rules and read it aloud in English. */
+  var BCP47 = { en: 'en', zh: 'zh-Hans', ko: 'ko' };
+  function setDocLang(code) {
+    document.documentElement.lang = BCP47[code] || code || 'en';
+  }
+
   function langLabel(code) {
-    return (window.LANGS || {})[code] || code;
+    var names = (window.LANG_NAMES || {})[lang];
+    return (names && names[code]) || (window.LANGS || {})[code] || code;
+  }
+
+  function langShort(code) {
+    // The prose's own language says its own name; the interface language only
+    // supplies names for *other* languages. An English page states "Original 한국어",
+    // never "Original Korean", and never "Original 中文" either.
+    var names = (window.LANG_NAMES || {})[code];
+    return (names && names[code]) || (window.LANGS || {})[code] || code;
+  }
+
+  /* Per-language fields: `blurbs.<lang>`, `metaByLang.<lang>`. Fall back to the
+     canonical English value stored directly on the work.
+     Blurbs are not written for every language, so a Korean reader on a
+     Chinese-canonical entry falls through `blurbs.en` before `w.blurb`. */
+  function localizedBlurb(w) {
+    if (w.blurbs) {
+      if (w.blurbs[lang]) return w.blurbs[lang];
+      var orig = w.originalLang || w.language;
+      if (w.blurbs[orig]) return w.blurbs[orig];
+      if (w.blurbs.en) return w.blurbs.en;
+    }
+    return w.blurb || '';
+  }
+
+  function localizedMeta(w) {
+    if (w.metaByLang && w.metaByLang[lang]) return w.metaByLang[lang];
+    return w.meta || [];
+  }
+
+  /* Translation object for `code`, or null when none is published. */
+  function translationOf(work, code) {
+    if (!work || !work.translations) return null;
+    return work.translations[code] || null;
+  }
+
+  /* The language a reader should actually see for this work. */
+  function readingLang(work) {
+    if (lang === work.originalLang) return work.originalLang;
+    return translationOf(work, lang) ? lang : work.originalLang;
   }
 
   /* ---------------- shared chrome ---------------- */
@@ -95,28 +169,30 @@
   var currentHeads = [];
 
   function initChrome() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    // No <html lang> here: the language of the prose is decided once the edition
+    // is known (initReadingPage). On the index, there is no single prose language,
+    // so the document declares the interface language instead.
+    if (document.body.dataset.page !== 'reading') setDocLang(lang);
     var sw = document.getElementById('langswitch');
     if (sw) {
       Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b) {
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
         b.addEventListener('click', function () {
+          if (b.dataset.lang === lang) return;
           lang = b.dataset.lang;
           try { localStorage.setItem('writing-ui-lang', lang); } catch (e) {}
           Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
             x.setAttribute('aria-pressed', String(x.dataset.lang === lang));
           });
-          document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
           if (document.body.dataset.page === 'index') renderIndex();
           if (document.body.dataset.page === 'reading') {
-            // the article keeps its own language; only the chrome re-labels
-            document.documentElement.dataset.alang = currentWork
-              ? (currentWork.titleLang || currentWork.language) : lang;
-            renderReadingUI();
+            // The reading page re-fetches whichever edition this language needs;
+            // initReadingPage() re-sets <html lang> to the language actually shown.
+            if (currentWork) initReadingPage(currentWork);
+          } else {
+            setDocLang(lang);
           }
-          Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
-            var k = el.dataset.t; if (UI[lang][k]) el.textContent = UI[lang][k];
-          });
+          if (document.getElementById('door')) labelDoor();
         });
       });
     }
@@ -135,11 +211,31 @@
 
   var activeFilter = 'all';
 
+  /* Counts come from the data, never from hand-written copy. */
+  function stats(works) {
+    var langsSeen = {}, discSeen = {}, nl = 0, nd = 0;
+    works.forEach(function (w) {
+      var l = w.originalLang || w.language;
+      if (!langsSeen[l]) { langsSeen[l] = 1; nl++; }
+      if (!discSeen[w.category]) { discSeen[w.category] = 1; nd++; }
+    });
+    return { pieces: works.length, langs: nl, disciplines: nd };
+  }
+
+  function renderIntro(works) {
+    var el = document.getElementById('index-intro');
+    if (!el) return;
+    var s = stats(works);
+    el.textContent = t('intro', { n: s.pieces, langs: s.langs, d: s.disciplines });
+  }
+
   function renderIndex() {
     var works = window.WORKS || [];
     var host = document.getElementById('groups');
     var filt = document.getElementById('filters');
     if (!host) return;
+
+    renderIntro(works);
 
     // filters
     var cats = window.CATEGORIES || [];
@@ -166,17 +262,22 @@
       var items = works.filter(function (w) { return w.category === c.key; });
       if (!items.length) return '';
       var rows = items.map(function (w) {
-        var metaBits = [w.year, langLabel(w.language), w.type];
+        var orig = w.originalLang || w.language;
+        var tr = translationOf(w, lang);
+        // Source language is always on display; it never hides behind the UI language.
+        var langNote = (lang === orig || !tr)
+          ? t('originalTag', { lang: langShort(orig) })
+          : t('translatedTag', { lang: langShort(orig) });
+        var metaBits = [w.year, langNote, w.type];
         if (w.words) metaBits.push(w.words);
         return '' +
-          '<a class="entry" href="' + esc(w.slug) + '/" data-alang="' + esc(w.titleLang || w.language) + '">' +
+          '<a class="entry" href="' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
             '<div class="entry__meta">' +
-              '<span class="entry__lang">' + esc(w.language) + '</span>' +
               metaBits.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('<span class="dot">·</span>') +
             '</div>' +
             '<h2 class="entry__title">' + esc(w.title) + '</h2>' +
             (w.subtitle ? '<p class="entry__sub">' + esc(w.subtitle) + '</p>' : '') +
-            '<p class="entry__blurb">' + esc(w.blurb) + '</p>' +
+            '<p class="entry__blurb">' + esc(localizedBlurb(w)) + '</p>' +
             '<span class="entry__read">' + esc(t('read')) + ' <i>&rarr;</i></span>' +
           '</a>';
       }).join('');
@@ -190,23 +291,21 @@
       '</section>';
     }).join('');
 
-    // per-entry article language, so Chinese/Korean titles set in their own serif
+    // Each entry sets its title in its own language's serif. The face is decided
+    // here, once, and never swapped on hover: changing face changes advance
+    // widths, so the line twitches and can reflow under the cursor.
     Array.prototype.forEach.call(host.querySelectorAll('.entry'), function (el) {
       el.addEventListener('mouseenter', function () {
-        document.documentElement.dataset.alang = el.dataset.alang;
+        var g = el.closest('.group');
+        if (g) g.dataset.hot = el.dataset.alang;
       });
       el.addEventListener('mouseleave', function () {
-        document.documentElement.dataset.alang = lang;
-      });
-      el.addEventListener('focus', function () {
-        document.documentElement.dataset.alang = el.dataset.alang;
+        var g = el.closest('.group');
+        if (g) delete g.dataset.hot;
       });
     });
 
     document.documentElement.dataset.alang = lang;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
-      var k = el.dataset.t; if (UI[lang][k]) el.textContent = UI[lang][k];
-    });
   }
 
   /* ---------------- reading page ---------------- */
@@ -278,50 +377,99 @@
     return { html: out.join('\n'), heads: heads };
   }
 
-  function initReadingPage() {
+  /* Colophon: only rendered when the reader is not looking at the source text.
+     Returns '' for the original, so the article body stays untouched. */
+  function colophonFor(work, shownLang) {
+    if (shownLang === work.originalLang) return '';
+    var orig = work.originalLang;
+    var tr = translationOf(work, shownLang);
+
+    if (!tr) {
+      // No translation published for this language: say so rather than pretend.
+      return '<aside class="colophon colophon--fallback">' +
+        '<p>' + esc(t('noTranslation', { lang: langLabel(shownLang) })) + '</p>' +
+        '</aside>';
+    }
+
+    var translator = tr.translator || 'Gemini';
+    var body = esc(t('colophon', { lang: langLabel(orig), translator: translator }));
+    var href = tr.originalHref || '#orig';
+    return '<aside class="colophon">' +
+      '<p>' + body + ' ' +
+        '<a class="colophon__link" href="' + esc(href) + '">' + esc(t('readOriginal')) +
+        ' <span aria-hidden="true">&rarr;</span></a>' +
+      '</p>' +
+    '</aside>';
+  }
+
+  /* Fields differ per language: a translation may carry its own `blurb`,
+     `type`, `words`, `meta`. The title row already reads from `tr`; the
+     description tag, the meta line and the head did not, so an English page
+     could still announce a Chinese lede. Resolve all of them in one place. */
+  function fieldOf(work, tr, key, fallback) {
+    if (tr && tr[key] != null) return tr[key];
+    if (key === 'blurb') return localizedBlurb(work);
+    if (key === 'meta') return localizedMeta(work);
+    return work[key] != null ? work[key] : fallback;
+  }
+
+  function initReadingPage(workArg) {
     var slug = slugFromPath();
     var works = window.WORKS || [];
     var idx = -1;
     for (var i = 0; i < works.length; i++) if (works[i].slug === slug) { idx = i; break; }
     if (idx < 0) { idx = 0; }
-    var work = works[idx];
+    var work = workArg || works[idx];
     if (!work) return;
 
-    document.documentElement.dataset.alang = work.language;
-    document.title = work.title + ' — Cai Dong';
+    var shown = readingLang(work);
+    var tr = shown === work.originalLang ? null : translationOf(work, shown);
+    var alang = (tr && tr.titleLang) || work.originalLang;
+
+    document.documentElement.dataset.alang = alang;
+    setDocLang(shown);
+    document.title = ((tr && tr.title) || work.title) + ' — Cai Dong';
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', work.blurb);
+    if (md) md.setAttribute('content', fieldOf(work, tr, 'blurb'));
 
     // head content
     var head = document.getElementById('article-head');
     if (head) {
+      var metaBits = [work.year, t('readingIn', { lang: langLabel(shown) }), fieldOf(work, tr, 'type')]
+        .concat(fieldOf(work, tr, 'meta'));
+      // Source language is a fact about the piece, so it is stated even when
+      // the reader is already reading the original — just said plainly.
+      if (shown !== work.originalLang) metaBits.push(t('sourceLang', { lang: langShort(work.originalLang) }));
+      metaBits = metaBits.filter(Boolean);
+      var words = fieldOf(work, tr, 'words');
+      if (words) metaBits.push(words);
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
           '<a href="../">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
-        '<h1 class="article-title">' + esc(work.title) + '</h1>' +
-        (work.subtitle ? '<p class="article-sub">' + esc(work.subtitle) + '</p>' : '') +
-        '<div class="article-meta">' +
-          [work.year, langLabel(work.language), work.type]
-            .concat(work.meta || []).filter(Boolean)
-            .join('<span class="dot">·</span>') +
-          (work.words ? '<span class="dot">·</span>' + esc(work.words) : '') +
-        '</div>' +
+        '<h1 class="article-title">' + esc((tr && tr.title) || work.title) + '</h1>' +
+        (((tr && tr.subtitle) || work.subtitle)
+          ? '<p class="article-sub">' + esc((tr && tr.subtitle) || work.subtitle) + '</p>' : '') +
+        '<div class="article-meta">' + metaBits.join('<span class="dot">·</span>') + '</div>' +
         (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
     }
 
     // body
     var bodyEl = document.getElementById('article-body');
-    var tocEl = document.getElementById('toc');
+    if (!bodyEl) return;
+    var src = (tr && tr.content) || work.content;
 
-    // reading pages live at /writing/<slug>/, so essays/ sits one level up
-    fetch('../' + work.content, { cache: 'no-cache' })
+    // Reading pages live at /writing/<slug>/, so the markdown sits one level up.
+    // `src` is already stored as a writing/-relative path (essays/… or
+    // translations/…). Resolve against this page's URL so the request is
+    // unambiguous regardless of how the browser resolves relative paths.
+    var mdUrl = new URL('../' + src, location.href).href;
+    fetch(mdUrl, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (text) {
         var r = renderMarkdown(text);
-        bodyEl.innerHTML = r.html;
+        bodyEl.innerHTML = colophonFor(work, shown) + r.html;
 
-        // remember what we rendered so a UI-language switch can re-label it
         currentWork = work;
         currentHeads = r.heads;
         renderReadingUI();
@@ -330,9 +478,9 @@
         initFadeIn(bodyEl);
       })
       .catch(function (err) {
-        try { console.error('journal: could not render', work.content, err && err.stack || err); } catch (e) {}
+        try { console.error('journal: could not render', src, err && err.stack || err); } catch (e) {}
         bodyEl.innerHTML = '<p style="color:var(--ink-soft)">This text could not be loaded. ' +
-          'It is kept at <code>' + esc(work.content) + '</code>.</p>';
+          'It is kept at <code>' + esc(src) + '</code>.</p>';
       });
   }
 
@@ -432,6 +580,16 @@
 
   /* ---------------- the door ---------------- */
 
+  // The visible label is the button's accessible name, and it is written by the
+  // UI language — so it has to be re-stated whenever that changes, not only at
+  // boot. (It sat in the static HTML, which meant it never translated.)
+  function labelDoor() {
+    var stage = document.getElementById('door-stage');
+    var label = document.getElementById('door-label');
+    if (label) label.textContent = t('openJournal');
+    if (stage) stage.setAttribute('aria-label', t('openJournal'));
+  }
+
   // The entrance is a sequence, not a set of states: the cover swings open,
   // the whole object then moves toward the reader, and the archive fades up
   // behind it. Click-driven only; a second click is ignored while it runs.
@@ -493,7 +651,7 @@
 
     // Keyboard: Enter/Space on the button fire click natively.
     stage.setAttribute('aria-expanded', 'false');
-    stage.setAttribute('aria-label', t('openJournal'));
+    labelDoor();
 
     // If the reader arrives with the archive already open (a return visit),
     // don't put the door back in front of them.
@@ -507,11 +665,21 @@
     } catch (e) {}
   }
 
+  /* Hooks for the prerenderer, which has no user interaction to rely on. */
+  window.WRITING = {
+    setLang: function (code) { if (UI[code]) lang = code; },
+    readingLang: readingLang,
+    translationOf: translationOf,
+    renderMarkdown: renderMarkdown,
+    colophonFor: colophonFor,
+    getLang: function () { return lang; }
+  };
+
   /* ---------------- boot ---------------- */
 
   document.addEventListener('DOMContentLoaded', function () {
     initChrome();
-    if (document.body.dataset.page === 'index') { renderIndex(); initDoor(); }
+    if (document.body.dataset.page === 'index') { renderIndex(); labelDoor(); initDoor(); }
     if (document.body.dataset.page === 'reading') initReadingPage();
   });
 })();
