@@ -460,7 +460,10 @@ body[data-door="open"] .archive { opacity: 1; }
 
 .index__intro {
   margin: 26px 0 0;
-  max-width: 560px;
+  /* wide enough for the English lede to hold its last two words on one line;
+     still short of a full 75-character measure */
+  max-width: 640px;
+  text-wrap: balance;
   font-size: 16.5px;
   line-height: 1.72;
   color: var(--ink-soft);
