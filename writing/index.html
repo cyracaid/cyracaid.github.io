@@ -9,14 +9,23 @@
 <link rel="preload" as="image" href="img/journal-cover.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Serif+KR:wght@400;500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="writing.css">
+<noscript><style>
+  /* Without JavaScript the journal cannot open, so the baked archive is
+     simply the page. */
+  .door { display: none !important; }
+  .archive { opacity: 1 !important; }
+</style></noscript>
 </head>
 <body data-page="index">
 
 <header class="masthead" id="masthead">
   <div class="masthead__inner">
-    <a class="masthead__mark" href="../">Cai Dong <span>Writing</span></a>
+    <a class="masthead__mark" href="../" aria-label="董猜 — Writing">
+      <span class="mark__cn">董猜</span>
+      <span class="mark__en">Writing</span>
+    </a>
     <nav class="masthead__nav">
       <a href="../">Index</a>
       <div class="langswitch" id="langswitch" role="group" aria-label="Interface language">
@@ -31,9 +40,15 @@
 <main>
   <section class="door" id="door" aria-labelledby="door-label">
     <button class="door__stage" id="door-stage" type="button" aria-describedby="door-label">
-      <span class="door__pages" aria-hidden="true"></span>
-      <span class="door__cover" aria-hidden="true"></span>
       <span class="door__shadow" aria-hidden="true"></span>
+      <span class="door__book" aria-hidden="true">
+        <span class="door__edges"></span>
+        <span class="door__block"></span>
+        <span class="door__flap">
+          <span class="door__cover"></span>
+          <span class="door__verso"></span>
+        </span>
+      </span>
     </button>
     <p class="door__label" id="door-label" data-t="openJournal">Open the journal</p>
   </section>
@@ -43,12 +58,15 @@
       <header class="index__head">
         <p class="index__kicker" data-t="kicker">Index · 2022 — 2026</p>
         <h1 class="index__title" data-t="title">Writing</h1>
-        <p class="index__intro" id="index-intro" data-t="intro">Six pieces, in two languages, written across four disciplines.
-          They are here to be read, not downloaded.</p>
+        <p class="index__intro" id="index-intro" data-t="intro">Six pieces, in three languages, written across four disciplines. They are here to be read, not downloaded.</p>
       </header>
 
-      <div class="filters" id="filters" role="group" aria-label="Filter by discipline"></div>
-      <div id="groups"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by discipline">
+<button data-cat="all" aria-pressed="true">All <span class="n">6</span></button><button data-cat="fiction" aria-pressed="false">Fiction <span class="n">1</span></button><button data-cat="philosophy" aria-pressed="false">Philosophy <span class="n">3</span></button><button data-cat="cognitive-science" aria-pressed="false">Cognitive Science <span class="n">1</span></button><button data-cat="anthropology" aria-pressed="false">Anthropology <span class="n">1</span></button>
+</div>
+      <div id="groups">
+<section class="group"><div class="group__head"><span class="group__name">Fiction</span><span class="group__count">01</span><span class="group__note">in this discipline</span></div><a class="entry" href="2022/" data-alang="zh"><div class="entry__meta"><span>2022</span><span class="dot">·</span><span>Originally in 中文 · Translated</span><span class="dot">·</span><span>Novella — unfinished</span><span class="dot">·</span><span>2,040 characters</span></div><div class="entry__text"><h2 class="entry__title">2022</h2><p class="entry__blurb">Harbin, winter. Someone preparing for an exam lives between a study room and a public bathhouse, a stranger to the world and the world to her.</p></div><span class="entry__arrow" aria-hidden="true">→</span></a></section><section class="group"><div class="group__head"><span class="group__name">Philosophy</span><span class="group__count">03</span><span class="group__note">in this discipline</span></div><a class="entry" href="hermeneutics/" data-alang="en"><div class="entry__meta"><span>2024</span><span class="dot">·</span><span>Original · English</span><span class="dot">·</span><span>Final examination essay</span><span class="dot">·</span><span>2,709 words</span></div><div class="entry__text"><h2 class="entry__title">Hermeneutics and Second-Person Philosophy</h2><p class="entry__blurb">Heidegger’s inheritance and criticism of Husserl’s phenomenological method, and second-person philosophy as a framework that cannot be derived from either first- or third-person premises.</p></div><span class="entry__arrow" aria-hidden="true">→</span></a><a class="entry" href="seon-bulgyo/" data-alang="ko"><div class="entry__meta"><span>2025</span><span class="dot">·</span><span>Originally in 한국어 · Translated</span><span class="dot">·</span><span>Final term paper</span><span class="dot">·</span><span>6,490 characters</span></div><div class="entry__text"><h2 class="entry__title">《원인론》에서 화엄, 그리고 선으로</h2><p class="entry__sub">From the Yuanren lun to Huayan, and Onward to Seon</p><p class="entry__blurb">Beginning from the Yuanren lun, passing through Huayan’s “non-obstruction among phenomena” to Seon’s “original face,” and ending by reading the Bazi chart as a secularised upāya—a path for speaking where language has failed.</p></div><span class="entry__arrow" aria-hidden="true">→</span></a><a class="entry" href="huayan-gender/" data-alang="ko"><div class="entry__meta"><span>2025</span><span class="dot">·</span><span>Originally in 한국어 · Translated</span><span class="dot">·</span><span>Final term paper</span><span class="dot">·</span><span>14,382 characters</span></div><div class="entry__text"><h2 class="entry__title">화엄경 세계관과 현대 사회의 젠더 정체성</h2><p class="entry__sub">The Huayan Worldview and Gender Identity in Contemporary Society</p><p class="entry__blurb">Reading gender through Huayan’s tenfold classification of teachings and dependent origination by nature-emptiness: if the “I” has no own-nature, in what sense is gender identity constituted—and in what sense can it fail to be constituted at all?</p></div><span class="entry__arrow" aria-hidden="true">→</span></a></section><section class="group"><div class="group__head"><span class="group__name">Cognitive Science</span><span class="group__count">01</span><span class="group__note">in this discipline</span></div><a class="entry" href="why-the-shake/" data-alang="en"><div class="entry__meta"><span>2026</span><span class="dot">·</span><span>Original · English</span><span class="dot">·</span><span>Final research report</span><span class="dot">·</span><span>5,464 words</span></div><div class="entry__text"><h2 class="entry__title" data-long="">Why the Shake? An Exploratory fNIRS Study of Action Understanding in Humans and Dogs</h2><p class="entry__blurb">A pilot study of four participants: whether intention clarity, imitability and prefrontal fNIRS responses differ by agent and by familiarity. The analysis pipeline was written from scratch.</p></div><span class="entry__arrow" aria-hidden="true">→</span></a></section><section class="group"><div class="group__head"><span class="group__name">Anthropology</span><span class="group__count">01</span><span class="group__note">in this discipline</span></div><a class="entry" href="rural-women/" data-alang="zh"><div class="entry__meta"><span>2023</span><span class="dot">·</span><span>Original · 中文</span><span class="dot">·</span><span>Course essay</span><span class="dot">·</span><span>2,622 words</span></div><div class="entry__text"><h2 class="entry__title" data-long="">Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women</h2><p class="entry__blurb">Taking trafficked women as a symbolic epitome, the essay argues that the predicament of “ordinary” rural women has already reached a point that cannot be compared with illegality at all—and that patriarchy established itself first in the household, not in the market.</p></div><span class="entry__arrow" aria-hidden="true">→</span></a></section>
+</div>
     </div>
   </div>
 </main>

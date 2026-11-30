@@ -80,12 +80,17 @@
     height: 52px;
   }
   .nav-left { display: flex; align-items: center; gap: 20px; }
+  /* The wordmark is the name itself, in the same light Song face the Writing
+     journal uses. Kept as a mark, not a logotype: one word, generous tracking,
+     a hair of negative margin so the tracking does not open a gap after it. */
   .nav-logo {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 500;
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
     color: var(--text);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
+    margin-right: -0.16em;
   }
   .nav-links { display: flex; gap: 18px; }
   .nav-links a {

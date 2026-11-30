@@ -19,6 +19,8 @@
   --en-body:   'Source Serif 4', 'Source Serif Pro', Georgia, serif;
   --cn-body:   'Noto Serif SC', 'Songti SC', 'STSong', serif;
   --ko-body:   'Noto Serif KR', 'Apple SD Gothic Neo', 'Nanum Myeongjo', serif;
+  /* The wordmark: a light Song face. Shared with the main site. */
+  --mark:      'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --ui:        'Inter', -apple-system, 'Helvetica Neue', sans-serif;
   --mono:      'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
 
@@ -68,23 +70,33 @@ a { color: inherit; text-decoration: none; }
   gap: 24px;
 }
 
+/* The wordmark is the name itself, in a light Song face, and it is the same
+   one the main site uses. Only the small label to its right differs: this
+   side of the site is called Writing, the other side is not. */
 .masthead__mark {
-  font-family: var(--en-head);
-  font-size: 17px;
-  letter-spacing: .02em;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
+  color: var(--ink);
 }
-.masthead__mark span {
+.masthead__mark .mark__cn {
+  font-family: var(--mark);
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: .16em;
+  margin-right: -.16em;   /* tracking must not leave a false gap after the mark */
+  transition: color .25s var(--ease);
+}
+.masthead__mark .mark__en {
   font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: .14em;
+  font-size: 9.5px;
+  letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--ink-soft);
   transition: color .25s var(--ease);
 }
-.masthead__mark:hover span { color: var(--accent); }
+.masthead__mark:hover .mark__en { color: var(--accent); }
 
 .masthead__nav {
   display: flex;
@@ -120,9 +132,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- the door: journal entrance ---------------------------------- */
-/* A photograph of a real embroidered journal, cut out of its table, that
-   opens on click and lets the reader into the archive. Everything about the
-   inside of the book is CSS — no fabricated interior photograph. */
+/* The cover is a photograph of a real embroidered journal, straightened and
+   cut out of the table it was lying on: img/journal-cover.webp holds the
+   cloth, img/journal-cutout-mask.png its silhouette. The page block, the
+   paper edge and the inside of the cover are built in CSS around it — no
+   invented book, no second photograph. */
 
 .door {
   position: fixed;
@@ -134,16 +148,22 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   gap: 34px;
   padding: 96px var(--pad) 72px;
-  perspective: 1400px;
-  perspective-origin: 50% 46%;
+  perspective: 1700px;
+  perspective-origin: 50% 44%;
   z-index: 40;
-  background: var(--bg);
+  background-color: var(--bg);
+  overflow: hidden;
+  transition: background-color .72s var(--ease);
+
+  --open-x: 10%;
+  --open-scale: .94;
+  --dive-scale: 2.6;
 }
 
 .door__stage {
   position: relative;
-  width: clamp(232px, 30vw, 336px);
-  aspect-ratio: 820 / 1079;
+  width: clamp(248px, 32vw, 368px);
+  aspect-ratio: 1100 / 1480;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   cursor: pointer;
@@ -155,86 +175,142 @@ a { color: inherit; text-decoration: none; }
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The closed book. A few degrees of rotation is enough to make the cloth read
+   as a bound object rather than a rectangle of fabric. */
+.door__book {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-6deg) rotateX(1.2deg);
+  transition: transform 860ms var(--ease), opacity 700ms var(--ease);
+  will-change: transform, opacity;
+}
+
 /* The book's own shadow on the page. */
 .door__shadow {
   position: absolute;
-  left: 6%;
-  right: 4%;
-  bottom: -26px;
-  height: 44px;
+  left: 4%;
+  right: 2%;
+  bottom: -30px;
+  height: 46px;
   border-radius: 50%;
   background: radial-gradient(50% 50% at 50% 50%,
-    rgba(48, 45, 48, .26) 0%,
-    rgba(48, 45, 48, .13) 42%,
-    rgba(48, 45, 48, 0) 72%);
-  filter: blur(6px);
+    rgba(40, 36, 42, .34) 0%,
+    rgba(48, 45, 48, .12) 44%,
+    rgba(48, 45, 48, 0) 74%);
+  filter: blur(7px);
   transform: translateZ(0);
-  transition: opacity .5s var(--ease), transform .7s var(--ease);
+  transition: opacity .6s var(--ease), transform .8s var(--ease);
   pointer-events: none;
 }
 
-/* The cover itself: the photographed cloth, unmodified. */
-.door__cover {
+/* The fore-edge: the page stack sits a hair proud of the cloth on the right
+   and at the foot, so a closed book shows paper, not only cover. */
+.door__edges {
   position: absolute;
-  inset: 0;
-  background-image: url("img/journal-cover.webp");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
-  transform-origin: left center;
-  transform: translateZ(1px);
-  will-change: transform;
-  backface-visibility: visible;
-}
-
-/* A soft edge that gives the flat photograph a little body. */
-.door__cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  inset: 1px -5px -5px 1px;
+  transform: translateZ(-2px);
+  border-radius: 1px 3px 3px 1px;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,0) 7%),
-    linear-gradient(270deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,0) 5%),
-    linear-gradient(0deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,0) 4%);
-  pointer-events: none;
-}
-
-/* The page block: warm ivory paper, built entirely in CSS.
-   The pages are masked by the cover photograph itself, so the paper can
-   never appear outside the cloth — the photographed cover is a slightly
-   rotated rectangle, and a plain rectangle of paper would peek out at its
-   corners. The thickness of the block is drawn by ::after, pushed back
-   along Z. */
-.door__pages {
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  transform: translateZ(0);
-  background:
-    /* the stack of leaves, seen edge-on along the right */
-    linear-gradient(90deg,
-      #FDFAF3 0%, #FBF6EC 90%, #F2EADA 95%, #E9DFCC 98.5%, #DCD0B8 100%);
-  border-radius: 1px 2px 2px 1px;
+    linear-gradient(90deg, #e6dbc6 0%, #f4eee0 45%, #faf6ed 82%, #ece1cd 100%);
   box-shadow:
-    inset -3px 0 7px rgba(150, 128, 92, .13),
-    0 1px 0 rgba(255,255,255,.75);
-  -webkit-mask-image: url("img/journal-cover.webp");
-  mask-image: url("img/journal-cover.webp");
+    inset -1px 0 0 rgba(120, 96, 64, .18),
+    inset 0 -1px 0 rgba(120, 96, 64, .14);
+}
+
+/* The block of pages, revealed when the cover swings away. Masked by the
+   cover's own silhouette so no paper can appear outside the cut-out cloth. */
+.door__block {
+  position: absolute;
+  inset: 0;
+  /* flush with the binding, proud at the fore-edge and the foot, so a closed
+     book shows paper and not only cloth */
+  transform-origin: left center;
+  transform: translate3d(5px, 0, -1px) scale(.988, .994);
+  border-radius: 1px 2px 2px 1px;
+  background:
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(90deg, #e8ddc8 0%, #f6f0e2 3%, #fdfaf3 8%, #fbf7ee 94%, #f1e8d6 100%);
+  /* A hairline edge and a little inner depth: the paper has to be legible
+     against a page that is almost the same colour as it is. Outer shadows are
+     clipped by the mask, so the page is defined from inside. */
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 96, 64, .14),
+    inset -2px 0 9px rgba(150, 128, 92, .16),
+    inset 0 -2px 10px rgba(150, 128, 92, .10);
+  -webkit-mask-image: url("img/journal-cutout-mask.png");
+  mask-image: url("img/journal-cutout-mask.png");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+/* The gutter, where the first page disappears into the binding. */
+.door__block::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
+  background:
+    linear-gradient(90deg,
+      rgba(96, 74, 48, .30) 0%, rgba(96, 74, 48, .12) 12%,
+      rgba(96, 74, 48, .04) 40%, rgba(96, 74, 48, 0) 100%);
+  pointer-events: none;
+}
+
+/* The board that turns: cloth on the outside, endpaper on the inside. */
+.door__flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 860ms cubic-bezier(.36, .02, .16, 1);
   will-change: transform;
 }
 
-/* The block's own thickness, so the opened book has real depth. */
-.door__pages::after {
+.door__cover,
+.door__verso {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px 2px 2px 1px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.door__cover {
+  background-image: url("img/journal-cover.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  transform: translateZ(1.2px);
+  box-shadow: 0 14px 36px rgba(30, 25, 38, .22);
+}
+
+/* A little body along the binding and the cut edges, so the photograph keeps
+   its own shading instead of looking like a printed panel. */
+.door__cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  transform: translateZ(-14px);
-  background: linear-gradient(180deg, #EDE3D1, #D9CDB5);
-  border-radius: 1px 2px 2px 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(24, 20, 30, .30) 0%, rgba(24, 20, 30, .06) 3.5%, rgba(24, 20, 30, 0) 7%),
+    linear-gradient(270deg, rgba(24, 20, 30, .16) 0%, rgba(24, 20, 30, 0) 4%),
+    linear-gradient(0deg, rgba(24, 20, 30, .12) 0%, rgba(24, 20, 30, 0) 3%);
+  pointer-events: none;
+}
+
+.door__verso {
+  transform: rotateY(180deg) translateZ(1.2px);
+  /* The endpaper has to be read as a separate board from the page block it
+     lies beside, or an open book looks like one blank sheet. A shade darker,
+     a crease at the binding, and a shadow it throws across the pages. */
+  background:
+    radial-gradient(130% 100% at 20% 0%, #faf5ea 0%, #f4ecdb 58%, #e7dbc4 100%);
+  box-shadow:
+    inset 0 0 70px rgba(140, 116, 80, .20),
+    inset -18px 0 26px -18px rgba(90, 70, 45, .45);
 }
 
 .door__label {
@@ -250,22 +326,20 @@ a { color: inherit; text-decoration: none; }
 /* --- hover: the book lifts, and the opening becomes legible ------------ */
 
 @media (hover: hover) and (pointer: fine) {
-  .door__stage:hover .door__cover,
-  .door__stage:hover .door__pages {
-    transform: translateY(-5px) rotateX(3deg);
+  .door__stage:hover .door__book {
+    transform: rotateY(-8deg) rotateX(2deg) translateY(-4px);
   }
   .door__stage:hover .door__shadow {
-    opacity: .78;
-    transform: translateY(-6px) scale(.94);
+    opacity: .82;
+    transform: translateY(-5px) scale(.94);
   }
   .door:hover .door__label { color: var(--ink); }
 }
 
 /* Focus gets the same affordance as hover. */
 .door__stage:focus-visible { outline: none; }
-.door__stage:focus-visible .door__cover,
-.door__stage:focus-visible .door__pages {
-  transform: translateY(-5px) rotateX(3deg);
+.door__stage:focus-visible .door__book {
+  transform: rotateY(-5.5deg) rotateX(1.8deg) translateY(-4px);
 }
 .door:has(.door__stage:focus-visible) .door__label { color: var(--ink); }
 /* A quiet ring on the stage itself, for keyboard readers. */
@@ -280,58 +354,50 @@ a { color: inherit; text-decoration: none; }
 
 /* --- the opening ------------------------------------------------------- */
 
-/* Phase 1 — the cover swings open on its left edge. It stops just past
-   perpendicular, so the reader sees the ivory page block face-on while the
-   cover remains as a sliver of cloth at the left, the way a real book does. */
-.door[data-phase="open"] .door__cover {
-  transform: rotateY(-108deg) translateZ(1px);
-  transition: transform 720ms cubic-bezier(.42, .02, .2, 1);
+/* Phase 1 — the cover swings open on the binding and stays open. 118° is
+   past perpendicular: the first page comes face-on while the cloth remains a
+   narrow board at the left, the way a real book sits when it is laid open. */
+.door[data-phase="open"] .door__book { transform: rotateY(0deg) rotateX(0deg); }
+.door[data-phase="open"] .door__flap { transform: rotateY(-118deg); }
+.door[data-phase="open"] .door__stage,
+.door[data-phase="dive"] .door__stage {
+  transform: translateX(var(--open-x)) scale(var(--open-scale));
+  transition: transform 860ms var(--ease);
 }
-.door[data-phase="open"] .door__pages {
-  transform: translateZ(0) rotateY(0deg);
-  transition: transform 720ms cubic-bezier(.42, .02, .2, 1);
-}
-.door[data-phase="open"] .door__shadow {
-  opacity: .5;
-  transform: translateY(-2px) scale(1.04);
-  transition: opacity 720ms var(--ease), transform 720ms var(--ease);
-}
+/* The board stays open all the way through the dive. Without this rule the
+   flap falls back to its base rotateY(0deg) as soon as the phase changes, and
+   the book visibly closes again while it is being enlarged. */
+.door[data-phase="dive"] .door__flap { transform: rotateY(-118deg); }
+.door[data-phase="open"] .door__shadow { opacity: .45; transform: scale(1.06); }
 .door[data-phase="open"] .door__label { opacity: 0; }
 
-/* Phase 2 — the cover closes again and the whole object moves toward the
-   reader. The cloth stays face-on the entire way, so the journal remains
-   recognisable right up to the moment it swallows the frame. */
+/* Phase 2 — the open book comes toward the reader and fades. The cover is not
+   closed again: the last thing seen is the page block filling the frame.
+   --dive-scale is measured against the viewport in writing.js. */
 .door[data-phase="dive"] .door__stage {
-  transform: translateZ(520px) scale(2.9);
-  transition: transform 560ms cubic-bezier(.42, 0, .35, 1);
+  transform: translateX(var(--open-x))
+             scale(calc(var(--open-scale) * var(--dive-scale)));
+  transition: transform 980ms cubic-bezier(.28, 0, .2, 1);
 }
-.door[data-phase="dive"] .door__cover {
-  transform: rotateY(0deg) translateZ(1px);
-  transition: transform 460ms cubic-bezier(.42, 0, .35, 1);
-}
-.door[data-phase="dive"] .door__pages {
-  transform: translateZ(0);
-  transition: transform 460ms cubic-bezier(.42, 0, .35, 1);
-}
-.door[data-phase="dive"] .door__shadow {
+/* The book stays solid while it grows — paper does not turn to glass — and
+   only dissolves once it has filled the frame, so the archive is never read
+   through a milky page. */
+.door[data-phase="dive"] .door__book {
   opacity: 0;
-  transition: opacity 420ms var(--ease);
+  transition: opacity 340ms cubic-bezier(.4, 0, .7, 1) 700ms;
 }
+.door[data-phase="dive"] .door__shadow { opacity: 0; transition: opacity 500ms var(--ease); }
+.door[data-phase="dive"] .door__label { opacity: 0; }
+.door[data-phase="dive"] { background-color: rgba(250, 249, 247, 0); }
 
-/* While diving, the whole stage is pulled toward the reader. */
-.door[data-phase="dive"] .door__stage,
-.door[data-phase="open"] .door__stage {
-  will-change: transform;
-}
-
-/* The archive itself fades up once the book has swallowed the frame. It
-   sits underneath the door in the stacking order, so the book is always in
-   front of it while the transition runs. */
+/* The archive fades up underneath once the book starts moving; it is already
+   in place by the time the book has dissolved. */
 .archive {
   position: relative;
   z-index: 1;
   opacity: 0;
-  transition: opacity 520ms var(--ease);
+  /* arrives while the page is dissolving, not before it */
+  transition: opacity 560ms var(--ease) 380ms;
 }
 body[data-door="open"] .archive { opacity: 1; }
 
@@ -340,42 +406,17 @@ body[data-door="open"] .archive { opacity: 1; }
   position: absolute;
   top: 0; left: 0; right: 0;
   pointer-events: none;
+  background-color: transparent;
 }
-.door[data-phase="done"] .door__stage,
-.door[data-phase="done"] .door__label {
-  opacity: 0;
-  transition: opacity 420ms var(--ease);
-}
-.door[data-phase="done"] .door__label { transition: none; }
-.door[data-phase="done"] .door__stage { transform: scale(1.05); }
+/* The stage holds the book *and* its cast shadow: hiding only the book left
+   a grey smudge floating over the archive for half a second. */
+.door[data-phase="done"] .door__stage { opacity: 0; transition: opacity 320ms var(--ease); }
+.door[data-phase="done"] .door__book { opacity: 0; }
+.door[data-phase="done"] .door__label { opacity: 0; }
 
-/* Reduced motion: no 3D, no dive, no gate. The journal is still offered as a
-   static object at the top of the page, and the archive sits right beneath
-   it — reachable immediately, with nothing to click. */
-@media (prefers-reduced-motion: reduce) {
-  .door {
-    position: static;
-    min-height: 0;
-    padding: 64px var(--pad) 24px;
-    background: none;
-    perspective: none;
-  }
-  .door__cover,
-  .door__pages,
-  .door__shadow,
-  .door__label,
-  .archive,
-  .door__stage {
-    transition: none !important;
-  }
-  .door[data-phase] .door__cover { transform: none !important; }
-  .door[data-phase] .door__pages { transform: none !important; }
-  .door[data-phase="dive"] .door__stage { transform: none !important; }
-  .archive { opacity: 1 !important; }
-  .door[data-phase="done"] { position: static; }
-  .door[data-phase="done"] .door__stage { opacity: 1; transform: none; }
-  .door[data-phase="done"] .door__label { opacity: 1; }
-}
+/* A keyboard reader who has already opened the book does not need the focus
+   ring following the page into the zoom. */
+.door[data-phase] .door__stage:focus-visible::after { display: none; }
 
 /* ---------- index ------------------------------------------------------- */
 
@@ -427,31 +468,56 @@ body[data-door="open"] .archive { opacity: 1; }
 
 /* section grouping */
 
+/* The filter is a line of type, not a row of buttons: this is a journal's
+   contents page, and the only mark of the current discipline is a hairline
+   under the word. */
 .filters {
   max-width: var(--index-w);
-  margin: 0 auto 64px;
+  margin: 0 auto 58px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 0 22px;
   font-family: var(--ui);
-  font-size: 11.5px;
-  letter-spacing: .06em;
+  font-size: 10.5px;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 .filters button {
+  position: relative;
   font: inherit;
   color: var(--ink-soft);
   background: none;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 6px 14px;
+  border: 0;
+  padding: 0 0 7px;
   cursor: pointer;
-  transition: color .22s var(--ease), border-color .22s var(--ease);
+  transition: color .22s var(--ease);
 }
-.filters button:hover { color: var(--ink); border-color: #D8D2CC; }
-.filters button[aria-pressed="true"] {
-  color: var(--ink);
-  border-color: var(--ink);
+.filters button::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: transparent;
+  transition: background-color .24s var(--ease);
+}
+.filters button + button::before {
+  content: "/";
+  position: absolute;
+  left: -13px;
+  color: #D6D0CB;
+  letter-spacing: 0;
+}
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); }
+.filters button[aria-pressed="true"]::after { background: var(--ink); }
+.filters button .n {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .02em;
+  color: #B4AEB6;
+  margin-left: 6px;
+  vertical-align: 1px;
 }
 
 .group { max-width: var(--index-w); margin: 0 auto; }
@@ -483,15 +549,16 @@ body[data-door="open"] .archive { opacity: 1; }
   color: var(--ink-soft);
   text-align: right;
 }
-.group + .group { margin-top: 72px; }
+.group + .group { margin-top: 76px; }
 
 /* entry ---------------------------------------------------------------- */
 
 .entry {
   display: block;
-  padding: 30px 0 30px;
-  border-bottom: 1px solid var(--rule);
   position: relative;
+  padding: 36px 0 34px;
+  border-bottom: 1px solid var(--rule);
+  transition: transform .4s var(--ease);
 }
 
 .entry__meta {
@@ -500,113 +567,85 @@ body[data-door="open"] .archive { opacity: 1; }
   align-items: baseline;
   gap: 10px;
   font-family: var(--ui);
-  font-size: 11px;
-  letter-spacing: .04em;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   color: var(--ink-soft);
 }
 .entry__meta .dot { color: #CFC9C3; }
-.entry__lang {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  padding: 1px 5px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  line-height: 1.5;
-}
+
+/* The measure is set here rather than on the row: a title may run to 700px,
+   a blurb stops at 580px, and neither is allowed to reach the arrow. */
+.entry__text { max-width: 700px; }
 
 .entry__title {
   font-family: var(--en-head);
   font-weight: 400;
-  font-size: 28px;
-  line-height: 1.24;
+  font-size: 27px;
+  line-height: 1.26;
   letter-spacing: -.008em;
-  margin: 14px 0 0;
-  max-width: 720px;
-  transition: color .26s var(--ease);
+  margin: 16px 0 0;
+  color: var(--ink);
+  transition: color .3s var(--ease);
 }
 html[data-alang="zh"] .entry__title,
 html[data-alang="ko"] .entry__title {
   font-family: var(--cn-body);
-  font-size: 25px;
-  line-height: 1.42;
+  font-size: 24px;
+  line-height: 1.46;
   letter-spacing: .005em;
 }
 html[data-alang="ko"] .entry__title {
   font-family: var(--ko-body);
   word-break: keep-all;
 }
+/* A seminar title is a sentence, not a title page. It gets a step down in
+   size instead of being forced onto one line or breaking mid-word. */
+.entry__title[data-long] { font-size: 23px; line-height: 1.34; }
 
 .entry__sub {
   font-family: var(--en-body);
   font-style: italic;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.55;
   color: var(--ink-soft);
-  margin: 7px 0 0;
+  margin: 8px 0 0;
+  max-width: 600px;
 }
 
 .entry__blurb {
-  margin: 13px 0 0;
-  max-width: 610px;
+  margin: 14px 0 0;
+  max-width: 580px;
   font-size: 15.5px;
-  line-height: 1.66;
+  line-height: 1.68;
   color: #5C5660;
 }
 
-.entry__read {
-  margin: 16px 0 0;
+/* One quiet affordance per row, at the far edge, revealed on hover. */
+.entry__arrow {
+  position: absolute;
+  top: 38px;
+  right: 0;
   font-family: var(--ui);
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: color .26s var(--ease);
-}
-.entry__read i {
-  font-style: normal;
-  transition: transform .3s var(--ease);
-  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity .3s var(--ease), transform .34s var(--ease);
+  pointer-events: none;
 }
 
-/* ---------- hover: focus dimming, no typeface change ---------------------
-   Swapping font-family (or jumping weight/style) on hover changes advance
-   widths, so the line twitches and can reflow under the cursor. The title's
-   face is therefore fixed; the only motion is a 3px nudge of the arrow and a
-   quiet dimming of the siblings inside the same discipline. */
-
-.group[data-hot] .entry { opacity: .45; }
-.group[data-hot] .entry:hover { opacity: 1; }
-.entry { transition: opacity .28s var(--ease); }
-
-.entry__title {
-  transition: color .26s var(--ease), text-decoration-color .26s var(--ease);
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-.entry:hover .entry__title {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
-.entry:hover .entry__read  { color: var(--ink); }
-.entry:hover .entry__read i { transform: translateX(3px); }
+/* Hover: the title darkens, the row steps three pixels toward the reader,
+   nothing changes face or weight, so no line ever reflows under the cursor. */
+.entry:hover { transform: translateX(3px); }
+.entry:hover .entry__title { color: #17151A; }
+.entry:hover .entry__arrow { opacity: .85; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .entry, .entry__read i, .entry__title { transition: none; }
-  .entry:hover .entry__read i { transform: none; }
-}
-
-.entry__foot {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--ink-soft);
-  margin: 12px 0 0;
+  .entry, .entry__title, .entry__arrow { transition: none; }
+  .entry:hover { transform: none; }
+  .entry:hover .entry__arrow { transform: none; }
 }
 
 /* ---------- reading page ------------------------------------------------ */
@@ -669,6 +708,10 @@ html[data-alang="ko"] .article-title {
   font-family: var(--ko-body);
   word-break: keep-all;
 }
+
+/* A paper title can be a full sentence; it gets a size of its own rather
+   than being squeezed onto one line. */
+.article-title[data-long] { font-size: clamp(28px, 3.3vw, 38px); line-height: 1.24; }
 
 .article-sub {
   font-family: var(--en-body);
@@ -885,17 +928,6 @@ html[data-alang="ko"] .article-body blockquote {
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-.note-original {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: var(--ui);
-  font-size: 11.5px;
-  letter-spacing: .04em;
-  color: var(--ink-soft);
-  transition: color .24s var(--ease);
-}
-.note-original:hover { color: var(--accent); }
-
 .pager {
   display: flex;
   gap: 28px;
@@ -933,18 +965,23 @@ html[data-alang="ko"] .article-body blockquote {
   :root { --pad: 24px; }
 
   .masthead__inner { height: 58px; }
-  .masthead__mark span { display: none; }
+  .masthead__mark .mark__cn { font-size: 19px; }
+  .masthead__mark .mark__en { display: none; }
   .masthead__nav { gap: 14px; font-size: 10.5px; }
 
   .index__head { padding: 64px 0 40px; }
   .index__intro { font-size: 15.5px; }
-  .filters { margin-bottom: 44px; gap: 6px; }
-  .filters button { padding: 5px 11px; font-size: 10.5px; }
+  .filters { margin-bottom: 40px; gap: 8px 18px; font-size: 10px; }
+  .filters button { padding-bottom: 5px; }
+  /* the slashes belong to a single line; wrapped, they read as stray marks */
+  .filters button + button::before { content: none; }
 
   .group + .group { margin-top: 52px; }
   .group__note { display: none; }
-  .entry { padding: 24px 0; }
-  .entry__title { font-size: 23px; }
+  .entry { padding: 28px 0 26px; }
+  .entry__title { font-size: 22px; }
+  .entry__title[data-long] { font-size: 19.5px; }
+  .entry__arrow { display: none; }
   html[data-alang="zh"] .entry__title,
   html[data-alang="ko"] .entry__title { font-size: 21px; }
   .entry__blurb { font-size: 14.5px; }
@@ -965,6 +1002,8 @@ html[data-alang="ko"] .article-body blockquote {
     min-height: 100svh;
     gap: 26px;
     padding: 72px var(--pad) 56px;
+    --open-x: 17%;
+    --open-scale: .83;
   }
   .door__stage { width: clamp(196px, 62vw, 262px); }
   .door__label { font-size: 9.5px; letter-spacing: .2em; }
@@ -977,4 +1016,42 @@ html[data-alang="ko"] .article-body blockquote {
   .door[data-phase="dive"] .door__stage { transform: none !important; }
   .door[data-phase="done"] { position: static; opacity: 1; }
   .door[data-phase="done"] .door__stage { opacity: 1; transform: none; }
+}
+
+/* Reduced motion: no 3D, no dive, no gate. The journal is still offered as a
+   small still object above the archive, and the archive is right beneath it —
+   reachable immediately, with nothing to click. This block sits last in the
+   file on purpose: the phone rules above also set .door's min-height, and at
+   equal specificity the later rule is the one that survives. */
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    position: static;
+    min-height: 0;
+    padding: 40px var(--pad) 16px;
+    gap: 22px;
+    background: none;
+    perspective: none;
+    overflow: visible;
+  }
+  .door__stage { width: clamp(148px, 24vw, 212px); }
+  .door__book,
+  .door__flap,
+  .door__cover,
+  .door__verso,
+  .door__block,
+  .door__edges,
+  .door__shadow,
+  .door__label,
+  .archive,
+  .door__stage {
+    transition: none !important;
+  }
+  .door[data-phase] .door__flap { transform: none !important; }
+  .door[data-phase] .door__book { transform: none !important; }
+  .door[data-phase] .door__stage { transform: none !important; }
+  .archive { opacity: 1 !important; }
+  .door[data-phase="done"] { position: static; }
+  .door[data-phase="done"] .door__stage { opacity: 1; }
+  .door[data-phase="done"] .door__book { opacity: 1; }
+  .door[data-phase="done"] .door__label { opacity: 1; }
 }

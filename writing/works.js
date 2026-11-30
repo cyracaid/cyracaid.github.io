@@ -49,7 +49,6 @@ window.WORKS = [
         + '불법 상태와 비교할 수 없는 지점에 이르렀음을 논증한다—그리고 가부장제가 가장 먼저 '
         + '확립된 곳은 시장이 아니라 가정이었다.'
     },
-    original: '../assets/writing-gender-rural-women.pdf',
     content: 'essays/rural-women.md'
   },
   {
@@ -73,7 +72,6 @@ window.WORKS = [
       ko: '후설의 현상학적 방법에 대한 하이데거의 계승과 비판, 그리고 1인칭 전제에서도 '
         + '3인칭 전제에서도 도출될 수 없는 틀로서의 “2인칭 철학”.'
     },
-    original: '../assets/writing-hermeneutics.pdf',
     content: 'essays/hermeneutics.md'
   },
   {
@@ -153,7 +151,6 @@ window.WORKS = [
       ko: '네 명의 참가자를 대상으로 한 예비 연구: 의도 명료성, 모방 가능성, 전전두엽 fNIRS '
         + '반응이 행위자(인간／개)와 친숙도에 따라 달라지는가. 분석 파이프라인은 처음부터 직접 작성했다.'
     },
-    original: '../assets/writing-dogcog-fnirs.pdf',
     content: 'essays/why-the-shake.md'
   }
 ];

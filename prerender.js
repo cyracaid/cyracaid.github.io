@@ -130,6 +130,14 @@ function markdown(md) {
 }
 
 const LANGS = { en: 'English', zh: '中文', ko: '한국어' };
+// Discipline labels as the index shows them. The baked head used to print the
+// raw key, so a crawler read "philosophy" and a reader saw it for a moment.
+const CATEGORY = {
+  fiction: 'Fiction',
+  philosophy: 'Philosophy',
+  'cognitive-science': 'Cognitive Science',
+  anthropology: 'Anthropology',
+};
 const HTML_LANG = { en: 'en', zh: 'zh-Hans', ko: 'ko' };
 // Language names as the page's own language writes them (Korean page says
 // "한국어", not "Korean"). Mirrors window.LANG_NAMES in works.js.
@@ -222,12 +230,13 @@ server.listen(0, async () => {
     const metaBits = [work.year, `Read in ${(NATIVE_NAME[original] || {})[original] || original}`, work.type]
       .concat(work.meta || []).filter(Boolean);
     if (work.words) metaBits.push(work.words);
-    const cat = work.category;
+    const cat = CATEGORY[work.category] || work.category;
     const headHtml =
       '<div class="article-head__kicker">' +
         '<a href="../">Writing</a><span class="dot">·</span>' + esc(cat) +
       '</div>' +
-      '<h1 class="article-title">' + esc(work.title) + '</h1>' +
+      '<h1 class="article-title"' + (String(work.title).length > 60 ? ' data-long' : '') + '>' +
+        esc(work.title) + '</h1>' +
       (work.subtitle ? '<p class="article-sub">' + esc(work.subtitle) + '</p>' : '') +
       '<div class="article-meta">' + metaBits.map(esc).join('<span class="dot">·</span>') + '</div>' +
       (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
@@ -258,6 +267,58 @@ server.listen(0, async () => {
 
     fs.writeFileSync(pageFile, page);
     console.log(`baked writing/${work.slug}/ — ${bodyHtml.length} chars, ${heads.length} sections`);
+  }
+
+  /* ------------------------------------------------------- writing index --- */
+
+  // The archive list was the only page left empty until JavaScript ran, which
+  // meant search engines and no-JS readers saw an entrance and a promise. Bake
+  // the rendered index (filters, groups, intro) into the static file; the live
+  // page still re-renders from works.js on load.
+  {
+    const indexFile = path.join(WRITING, 'index.html');
+    const before = fs.readFileSync(indexFile, 'utf8');
+    const idxDom = new JSDOM(before, {
+      url: base + 'writing/',
+      runScripts: 'dangerously',
+      resources: 'usable',
+      pretendToBeVisual: true,
+      virtualConsole: vc,
+      beforeParse(w) {
+        w.matchMedia = () => ({
+          matches: false, media: '', onchange: null,
+          addListener() {}, removeListener() {},
+          addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; },
+        });
+        w.scrollTo = () => {};
+      },
+    });
+
+    await wait(700);
+    const idxDoc = idxDom.window.document;
+    const groups = idxDoc.getElementById('groups');
+    const filters = idxDoc.getElementById('filters');
+    const intro = idxDoc.getElementById('index-intro');
+
+    if (!groups || !groups.children.length) {
+      console.error('writing index: did not render, leaving the page alone');
+      failed++;
+    } else {
+      let page = before;
+      page = replaceInner(
+        page,
+        '<div class="filters" id="filters" role="group" aria-label="Filter by discipline">',
+        'div', filters.innerHTML.trim());
+      page = replaceInner(page, '<div id="groups">', 'div', groups.innerHTML.trim());
+      if (intro) {
+        page = page.replace(
+          /(<p class="index__intro" id="index-intro"[^>]*>)[\s\S]*?(<\/p>)/,
+          `$1${esc(intro.textContent.trim())}$2`);
+      }
+      fs.writeFileSync(indexFile, page);
+      console.log('baked writing/index.html —', groups.children.length, 'disciplines');
+    }
+    idxDom.window.close();
   }
 
   server.close();

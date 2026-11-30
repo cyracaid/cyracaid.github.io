@@ -22,7 +22,6 @@
       previous: 'Previous',
       next: 'Next',
       authorNote: 'Author’s note',
-      original: 'Original submission (PDF)',
       genre: 'genres',
       readingIn: 'Read in {lang}',
       sourceLang: 'Original {lang}',
@@ -47,7 +46,6 @@
       previous: '上一篇',
       next: '下一篇',
       authorNote: '作者附记',
-      original: '原始提交稿（PDF）',
       genre: '篇',
       readingIn: '读的是{lang}',
       sourceLang: '原文{lang}',
@@ -69,7 +67,6 @@
       previous: '이전 글',
       next: '다음 글',
       authorNote: '글쓴이의 말',
-      original: '원본 제출본 (PDF)',
       genre: '편',
       readingIn: '{lang}로 읽기',
       sourceLang: '원문 {lang}',
@@ -233,11 +230,23 @@
     return { pieces: works.length, langs: nl, disciplines: nd };
   }
 
+  /* English reads "six pieces", not "6 pieces"; the numerals are the point of
+     the sentence, and a journal spells them. zh/ko keep their own numerals. */
+  var NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six',
+    'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function numWord(n) {
+    if (lang !== 'en') return String(n);
+    return (n >= 0 && n < NUM_WORDS.length) ? NUM_WORDS[n] : String(n);
+  }
+
   function renderIntro(works) {
     var el = document.getElementById('index-intro');
     if (!el) return;
     var s = stats(works);
-    el.textContent = t('intro', { n: s.pieces, langs: s.langs, d: s.disciplines });
+    var line = t('intro', {
+      n: numWord(s.pieces), langs: numWord(s.langs), d: numWord(s.disciplines)
+    });
+    el.textContent = line.charAt(0).toUpperCase() + line.slice(1);
   }
 
   function renderIndex() {
@@ -281,15 +290,20 @@
           : t('translatedTag', { lang: langShort(orig) });
         var metaBits = [w.year, langNote, w.type];
         if (w.words) metaBits.push(w.words);
+        // A seminar title is a sentence. It steps down in size rather than
+        // being forced onto one line or broken mid-word.
+        var longTitle = String(w.title || '').length > 62 ? ' data-long' : '';
         return '' +
           '<a class="entry" href="' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
             '<div class="entry__meta">' +
               metaBits.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('<span class="dot">·</span>') +
             '</div>' +
-            '<h2 class="entry__title">' + esc(w.title) + '</h2>' +
-            (w.subtitle ? '<p class="entry__sub">' + esc(w.subtitle) + '</p>' : '') +
-            '<p class="entry__blurb">' + esc(localizedBlurb(w)) + '</p>' +
-            '<span class="entry__read">' + esc(t('read')) + ' <i>&rarr;</i></span>' +
+            '<div class="entry__text">' +
+              '<h2 class="entry__title"' + longTitle + '>' + esc(w.title) + '</h2>' +
+              (w.subtitle ? '<p class="entry__sub">' + esc(w.subtitle) + '</p>' : '') +
+              '<p class="entry__blurb">' + esc(localizedBlurb(w)) + '</p>' +
+            '</div>' +
+            '<span class="entry__arrow" aria-hidden="true">&rarr;</span>' +
           '</a>';
       }).join('');
 
@@ -302,20 +316,9 @@
       '</section>';
     }).join('');
 
-    // Each entry sets its title in its own language's serif. The face is decided
-    // here, once, and never swapped on hover: changing face changes advance
-    // widths, so the line twitches and can reflow under the cursor.
-    Array.prototype.forEach.call(host.querySelectorAll('.entry'), function (el) {
-      el.addEventListener('mouseenter', function () {
-        var g = el.closest('.group');
-        if (g) g.dataset.hot = el.dataset.alang;
-      });
-      el.addEventListener('mouseleave', function () {
-        var g = el.closest('.group');
-        if (g) delete g.dataset.hot;
-      });
-    });
-
+    // Each entry sets its title in its own language's serif, decided once at
+    // render time. Nothing changes face on hover: a face swap changes advance
+    // widths, so the line would twitch and could reflow under the cursor.
     document.documentElement.dataset.alang = lang;
   }
 
@@ -458,11 +461,13 @@
       metaBits = metaBits.filter(Boolean);
       var words = fieldOf(work, tr, 'words');
       if (words) metaBits.push(words);
+      var titleText = (tr && tr.title) || work.title;
+      var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
           '<a href="../">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
-        '<h1 class="article-title">' + esc((tr && tr.title) || work.title) + '</h1>' +
+        '<h1 class="article-title"' + longTitle + '>' + esc(titleText) + '</h1>' +
         (((tr && tr.subtitle) || work.subtitle)
           ? '<p class="article-sub">' + esc((tr && tr.subtitle) || work.subtitle) + '</p>' : '') +
         '<div class="article-meta">' + metaBits.join('<span class="dot">·</span>') + '</div>' +
@@ -538,18 +543,15 @@
         }).join('') + '</ol>';
     }
 
-    // author note + original submission
+    // author note. The original was submitted as a PDF, but the piece lives
+    // here in HTML now: there is no download link to take a reader out of the
+    // page they are reading.
     var noteEl = document.getElementById('author-note');
     if (noteEl) {
       var noteHtml = '';
       if (work.note) {
         noteHtml += '<span class="note-label">' + esc(t('authorNote')) + '</span>'
           + esc(work.note);
-      }
-      if (work.original) {
-        noteHtml += (noteHtml ? '<br>' : '')
-          + '<a class="note-original" href="' + esc(work.original) + '" target="_blank"'
-          + ' rel="noopener">' + esc(t('original')) + ' <span aria-hidden="true">↗</span></a>';
       }
       if (noteHtml) {
         noteEl.style.display = '';
@@ -615,6 +617,13 @@
 
   /* ---------------- the door ---------------- */
 
+  // The entrance is a sequence, not a set of states: the cover swings open and
+  // stays open, the opened book comes toward the reader, and it dissolves into
+  // the archive. It is never closed again on the way out — closing it was the
+  // one thing the old sequence got wrong.
+  var OPEN_MS = 880;    // covers the 860ms flap transition in writing.css
+  var DIVE_MS = 1090;   // covers the 980ms zoom + the 340ms dissolve
+
   // The visible label is the button's accessible name, and it is written by the
   // UI language — so it has to be re-stated whenever that changes, not only at
   // boot. (It sat in the static HTML, which meant it never translated.)
@@ -625,9 +634,6 @@
     if (stage) stage.setAttribute('aria-label', t('openJournal'));
   }
 
-  // The entrance is a sequence, not a set of states: the cover swings open,
-  // the whole object then moves toward the reader, and the archive fades up
-  // behind it. Click-driven only; a second click is ignored while it runs.
   function initDoor() {
     var door = document.getElementById('door');
     var stage = document.getElementById('door-stage');
@@ -639,8 +645,8 @@
         window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     } catch (e) { reduced = false; }
 
-    // With reduced motion the door is not a gate: the archive is simply
-    // there, and the journal is a still object above it.
+    // With reduced motion the door is not a gate: the archive is simply there,
+    // and the journal is a still object above it.
     if (reduced) {
       document.body.dataset.door = 'open';
       stage.setAttribute('aria-hidden', 'true');
@@ -648,39 +654,48 @@
       return;
     }
 
+    // How far the open book has to grow to cover the viewport. Measured from
+    // the stage's untransformed box — getBoundingClientRect() would already
+    // include the opening scale and give a smaller, wrong answer.
+    function diveScale() {
+      var w = stage.offsetWidth;
+      var h = stage.offsetHeight;
+      if (!w || !h) return 2.6;
+      var spreadW = w * 1.44;   // the board swung past 90°, plus the page block
+      var spreadH = h * 1.04;
+      var s = Math.max(window.innerWidth / spreadW, window.innerHeight / spreadH);
+      return Math.min(Math.max(s, 1.7), 6);
+    }
+
     var running = false;
 
     function finish() {
       door.dataset.phase = 'done';
       document.body.dataset.door = 'open';
-      // Once the book has finished its dive the door stops occupying the
-      // page: the archive was already underneath it all along.
-      setTimeout(function () {
+      // Once the book has dissolved the door stops occupying the page: the
+      // archive was underneath it all along.
+      window.setTimeout(function () {
         door.style.display = 'none';
         window.scrollTo(0, 0);
-      }, reduced ? 0 : 460);
+      }, 460);
     }
 
     function open() {
       if (running) return;
       running = true;
       stage.setAttribute('aria-expanded', 'true');
-
-      // one frame in the resting state, so the transition has a start value
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          door.dataset.phase = 'open';
-          setTimeout(function () {
-            door.dataset.phase = 'dive';
-            setTimeout(finish, 560);
-          }, 720);
-        });
-      });
+      door.style.setProperty('--dive-scale', diveScale().toFixed(3));
+      door.dataset.phase = 'open';
+      window.setTimeout(function () {
+        door.dataset.phase = 'dive';
+        document.body.dataset.door = 'open';
+        window.setTimeout(finish, DIVE_MS);
+      }, OPEN_MS);
     }
 
     stage.addEventListener('click', function (e) {
       e.preventDefault();
-      try { sessionStorage.setItem('writing-door-seen', '1'); } catch (e) {}
+      try { sessionStorage.setItem('writing-door-seen', '1'); } catch (err) {}
       open();
     });
 
@@ -697,7 +712,7 @@
         stage.setAttribute('aria-hidden', 'true');
         stage.setAttribute('tabindex', '-1');
       }
-    } catch (e) {}
+    } catch (err) {}
   }
 
   /* Hooks for the prerenderer, which has no user interaction to rely on. */
