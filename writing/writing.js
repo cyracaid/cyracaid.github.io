@@ -23,7 +23,8 @@
       original: 'Original submission (PDF)',
       refs: 'References',
       genre: 'genres',
-      inDiscipline: 'in this discipline'
+      inDiscipline: 'in this discipline',
+      openJournal: 'Open the journal'
     },
     zh: {
       kicker: '目录 · 2022 — 2026',
@@ -41,7 +42,8 @@
       original: '原始提交稿（PDF）',
       refs: '参考文献',
       genre: '篇',
-      inDiscipline: '收录'
+      inDiscipline: '收录',
+      openJournal: '打开日记'
     },
     ko: {
       kicker: '색인 · 2022 — 2026',
@@ -59,7 +61,8 @@
       original: '원본 제출본 (PDF)',
       refs: '참고 문헌',
       genre: '편',
-      inDiscipline: '수록'
+      inDiscipline: '수록',
+      openJournal: '일기 열기'
     }
   };
 
@@ -427,11 +430,88 @@
     });
   }
 
+  /* ---------------- the door ---------------- */
+
+  // The entrance is a sequence, not a set of states: the cover swings open,
+  // the whole object then moves toward the reader, and the archive fades up
+  // behind it. Click-driven only; a second click is ignored while it runs.
+  function initDoor() {
+    var door = document.getElementById('door');
+    var stage = document.getElementById('door-stage');
+    if (!door || !stage) return;
+
+    var reduced = false;
+    try {
+      reduced = !!(window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { reduced = false; }
+
+    // With reduced motion the door is not a gate: the archive is simply
+    // there, and the journal is a still object above it.
+    if (reduced) {
+      document.body.dataset.door = 'open';
+      stage.setAttribute('aria-hidden', 'true');
+      stage.setAttribute('tabindex', '-1');
+      return;
+    }
+
+    var running = false;
+
+    function finish() {
+      door.dataset.phase = 'done';
+      document.body.dataset.door = 'open';
+      // Once the book has finished its dive the door stops occupying the
+      // page: the archive was already underneath it all along.
+      setTimeout(function () {
+        door.style.display = 'none';
+        window.scrollTo(0, 0);
+      }, reduced ? 0 : 460);
+    }
+
+    function open() {
+      if (running) return;
+      running = true;
+      stage.setAttribute('aria-expanded', 'true');
+
+      // one frame in the resting state, so the transition has a start value
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          door.dataset.phase = 'open';
+          setTimeout(function () {
+            door.dataset.phase = 'dive';
+            setTimeout(finish, 560);
+          }, 720);
+        });
+      });
+    }
+
+    stage.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { sessionStorage.setItem('writing-door-seen', '1'); } catch (e) {}
+      open();
+    });
+
+    // Keyboard: Enter/Space on the button fire click natively.
+    stage.setAttribute('aria-expanded', 'false');
+    stage.setAttribute('aria-label', t('openJournal'));
+
+    // If the reader arrives with the archive already open (a return visit),
+    // don't put the door back in front of them.
+    try {
+      if (sessionStorage.getItem('writing-door-seen') === '1') {
+        door.style.display = 'none';
+        document.body.dataset.door = 'open';
+        stage.setAttribute('aria-hidden', 'true');
+        stage.setAttribute('tabindex', '-1');
+      }
+    } catch (e) {}
+  }
+
   /* ---------------- boot ---------------- */
 
   document.addEventListener('DOMContentLoaded', function () {
     initChrome();
-    if (document.body.dataset.page === 'index') renderIndex();
+    if (document.body.dataset.page === 'index') { renderIndex(); initDoor(); }
     if (document.body.dataset.page === 'reading') initReadingPage();
   });
 })();
