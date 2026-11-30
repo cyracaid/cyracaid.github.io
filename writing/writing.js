@@ -629,8 +629,8 @@
   // The entrance is a sequence, and then a door: the cover swings open and
   // stays open, the opened book comes toward the reader and dissolves, and the
   // archive — a separate page — is already arriving underneath.
-  var OPEN_MS = 880;    // covers the 860ms flap transition in writing.css
-  var DIVE_MS = 1090;   // covers the 980ms zoom + the 340ms dissolve
+  var OPEN_MS = 700;    // covers the 680ms flap transition in writing.css
+  var DIVE_MS = 1010;   // covers the 900ms zoom + the 420ms dissolve
 
   // The visible label is the button's accessible name, and it is written by the
   // UI language — so it has to be re-stated whenever that changes, not only at
@@ -663,7 +663,10 @@
       var spreadW = w * 1.95;   // the board laid almost flat, plus the page block
       var spreadH = h * 1.04;
       var s = Math.max(window.innerWidth / spreadW, window.innerHeight / spreadH);
-      return Math.min(Math.max(s, 1.7), 6);
+      // Capped on purpose: a 2x zoom makes the compositor rescale a huge layer
+      // (soft edges, visible stutter). 1.45 keeps the page sharp; the dissolve
+      // does the rest of the work.
+      return Math.min(Math.max(s, 1.2), 1.45);
     }
 
     function toArchive() {

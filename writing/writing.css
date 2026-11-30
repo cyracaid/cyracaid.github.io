@@ -157,7 +157,7 @@ a { color: inherit; text-decoration: none; }
 
   --open-x: 47.5%;
   --open-scale: .94;
-  --dive-scale: 2.6;
+  --dive-scale: 1.45;
 }
 
 .door__head {
@@ -233,36 +233,41 @@ html[data-alang="ko"] .door__lede {
   will-change: transform;
 }
 
-/* The book's own shadow on the page. */
+/* The book's own shadow on the page. A soft radial gradient does the same
+   work as filter: blur() with none of the per-frame cost. */
 .door__shadow {
   position: absolute;
-  left: 4%;
-  right: 2%;
-  bottom: -30px;
-  height: 46px;
+  left: 2%;
+  right: 0%;
+  bottom: -32px;
+  height: 52px;
   border-radius: 50%;
   background: radial-gradient(50% 50% at 50% 50%,
-    rgba(40, 36, 42, .34) 0%,
-    rgba(48, 45, 48, .12) 44%,
-    rgba(48, 45, 48, 0) 74%);
-  filter: blur(7px);
-  transform: translateZ(0);
-  transition: opacity .6s var(--ease), transform .8s var(--ease);
+    rgba(40, 36, 42, .30) 0%,
+    rgba(48, 45, 48, .12) 42%,
+    rgba(48, 45, 48, 0) 75%);
+  transition: opacity .5s var(--ease), transform .65s var(--ease);
   pointer-events: none;
 }
 
 /* The fore-edge: the page stack sits a hair proud of the cloth on the right
-   and at the foot, so a closed book shows paper, not only cover. */
+   and at the foot. Masked by the cut-out silhouette, and pulled 6px in at the
+   spine so no paper can show as a line along the binding. */
 .door__edges {
   position: absolute;
-  inset: 1px -5px -5px 1px;
+  inset: 2px -4px -4px 6px;
   transform: translateZ(-2px);
   border-radius: 1px 3px 3px 1px;
-  background:
-    linear-gradient(90deg, #e6dbc6 0%, #f4eee0 45%, #faf6ed 82%, #ece1cd 100%);
+  background: linear-gradient(90deg, #e6dbc6 0%, #f4eee0 45%, #faf6ed 82%, #ece1cd 100%);
   box-shadow:
     inset -1px 0 0 rgba(120, 96, 64, .18),
     inset 0 -1px 0 rgba(120, 96, 64, .14);
+  -webkit-mask-image: url("img/journal-cutout-mask.png");
+  mask-image: url("img/journal-cutout-mask.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 /* The block of pages, revealed when the cover swings away. Masked by the
@@ -276,8 +281,9 @@ html[data-alang="ko"] .door__lede {
   transform: translate3d(5px, 0, -1px) scale(.988, .994);
   border-radius: 1px 2px 2px 1px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.075'/%3E%3C/svg%3E") 0 0 / 160px 160px,
-    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 62%),
+    /* a 128px tile of paper tooth — a bitmap, not a live feTurbulence filter */
+    url("img/paper-grain.png") 0 0 / 128px 128px,
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 62%),
     linear-gradient(90deg, #e8ddc8 0%, #f6f0e2 3%, #fdfaf3 8%, #fbf7ee 94%, #f1e8d6 100%);
   /* A hairline edge and a little inner depth: the paper has to be legible
      against a page that is almost the same colour as it is. Outer shadows are
@@ -286,12 +292,6 @@ html[data-alang="ko"] .door__lede {
     inset 0 0 0 1px rgba(120, 96, 64, .14),
     inset -2px 0 9px rgba(150, 128, 92, .16),
     inset 0 -2px 10px rgba(150, 128, 92, .10);
-  -webkit-mask-image: url("img/journal-cutout-mask.png");
-  mask-image: url("img/journal-cutout-mask.png");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
 }
 /* The board's shadow on the page, arriving as it lifts. */
 .door__block::before {
@@ -329,7 +329,7 @@ html[data-alang="ko"] .door__lede {
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: rotateY(0deg);
-  transition: transform 880ms cubic-bezier(.24, .06, .2, 1);
+  transition: transform 680ms cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
 
@@ -340,6 +340,8 @@ html[data-alang="ko"] .door__lede {
   border-radius: 1px 2px 2px 1px;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  /* Both faces are cut to the same silhouette as the cloth, so neither can
+     show a rectangular sliver past the other's transparent edge. */
 }
 
 .door__cover {
@@ -347,8 +349,8 @@ html[data-alang="ko"] .door__lede {
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
-  transform: translateZ(1.2px);
-  box-shadow: 0 14px 36px rgba(30, 25, 38, .22);
+  transform: translateZ(1.5px);
+  box-shadow: inset 0 0 0 1px rgba(16, 14, 22, .22);
 }
 
 /* A little body along the binding and the cut edges, so the photograph keeps
@@ -366,12 +368,12 @@ html[data-alang="ko"] .door__lede {
 }
 
 .door__verso {
-  transform: rotateY(180deg) translateZ(1.2px);
+  transform: rotateY(180deg) translateZ(0.4px);
   /* The endpaper has to be read as a separate board from the page block it
      lies beside, or an open book looks like one blank sheet. A shade darker,
      a crease at the binding, and a shadow it throws across the pages. */
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    url("img/paper-grain.png") 0 0 / 128px 128px,
     radial-gradient(130% 100% at 20% 0%, #fdfbf4 0%, #f8f1e2 58%, #eee3cd 100%);
   box-shadow:
     inset 0 0 70px rgba(140, 116, 80, .20),
@@ -426,7 +428,7 @@ html[data-alang="ko"] .door__lede {
 .door[data-phase="open"] .door__flap { transform: rotateY(-162deg); }
 .door[data-phase="open"] .door__stage,
 .door[data-phase="dive"] .door__stage {
-  transform: translateX(var(--open-x)) scale(var(--open-scale));
+  transform: scale(var(--open-scale)) translateX(var(--open-x));
   transition: transform 860ms var(--ease);
 }
 /* The board stays open all the way through the dive. Without this rule the
@@ -440,21 +442,32 @@ html[data-alang="ko"] .door__lede {
    not closed again: the last thing seen is the page block filling the frame.
    --dive-scale is measured against the viewport in writing.js. */
 .door[data-phase="dive"] .door__stage {
-  transform: translateX(var(--open-x))
-             scale(calc(var(--open-scale) * var(--dive-scale)));
-  transition: transform 980ms cubic-bezier(.28, 0, .2, 1);
+  transform: scale(calc(var(--open-scale) * var(--dive-scale)))
+             translateX(var(--open-x));
+  transition: transform 900ms cubic-bezier(.28, 0, .2, 1);
 }
-/* The book stays solid while it grows — paper does not turn to glass — and
-   only dissolves once it has filled the frame. */
-.door[data-phase="dive"] .door__book {
+/* The dissolve is painted over the book, not applied to it: an opacity
+   transition on a preserve-3d subtree makes Chrome drop the turned board
+   from its own composite. */
+.door__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--bg);
   opacity: 0;
-  transition: opacity 340ms cubic-bezier(.4, 0, .7, 1) 700ms;
+  pointer-events: none;
 }
+.door[data-phase="dive"] .door__veil {
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(.4, 0, .7, 1) 480ms;
+}
+.door[data-phase="dive"] .door__head { opacity: 0; transition: opacity .45s var(--ease); }
 .door[data-phase="dive"] .door__shadow { opacity: 0; transition: opacity 500ms var(--ease); }
 .door[data-phase="dive"] .door__label { opacity: 0; }
 
 /* While the book is filling the frame the masthead gets out of its way, so
    the dive is the whole viewport and not the viewport minus a header. */
+body:has(.door[data-phase="dive"]) { overflow: hidden; }
 body:has(.door[data-phase="dive"]) .masthead {
   opacity: 0;
   pointer-events: none;
