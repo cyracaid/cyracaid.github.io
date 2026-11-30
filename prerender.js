@@ -335,6 +335,45 @@ server.listen(0, async () => {
     idxDom.window.close();
   }
 
+  /* ------------------------------------------------- asset cache busting --- */
+
+  // Every page asks for writing.css / works.js / writing.js with ?v=; the tag
+  // is the file's own hash, so a change can never be served against a cached
+  // copy. Bumped by hand once, it went stale on the very next edit.
+  {
+    const crypto = require('crypto');
+    const stamp = (file) =>
+      crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+
+    const journal = {};
+    for (const name of ['writing.css', 'works.js', 'writing.js']) {
+      journal[name] = stamp(path.join(WRITING, name));
+    }
+
+    const pages = [path.join(WRITING, 'index.html'), path.join(WRITING, 'archive', 'index.html')]
+      .concat(works.map((w) => path.join(WRITING, w.slug, 'index.html')))
+      .filter((f) => fs.existsSync(f));
+
+    let touched = 0;
+    for (const page of pages) {
+      const before = fs.readFileSync(page, 'utf8');
+      const after = before.replace(/\b(writing\.css|works\.js|writing\.js)\?v=[^"]*/g,
+        (m, name) => `${name}?v=${journal[name]}`);
+      if (after !== before) { fs.writeFileSync(page, after); touched++; }
+    }
+    console.log('versioned assets on', touched, 'journal pages');
+
+    // the home shell carries its own two assets
+    const home = fs.readFileSync(FILE, 'utf8');
+    const homeNext = home
+      .replace(/\b(app\.js)\?v=[^"]*/g, `$1?v=${stamp(path.join(ROOT, 'app.js'))}`)
+      .replace(/\b(styles\.css)\?v=[^"]*/g, `$1?v=${stamp(path.join(ROOT, 'styles.css'))}`);
+    if (homeNext !== home) {
+      fs.writeFileSync(FILE, homeNext);
+      console.log('versioned app.js + styles.css');
+    }
+  }
+
   server.close();
   console.log(failed ? `\ndone with ${failed} problem(s)` : '\nAll pages baked.');
 });

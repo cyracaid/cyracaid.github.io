@@ -9,7 +9,7 @@ window.WORKS = [
     category: 'fiction',
     language: 'zh',
     year: '2025',
-    type: 'Novella — unfinished',
+    type: 'Fiction — unfinished',
     template: 'literary',
     words: '2,040 characters',
     blurb: '哈尔滨，冬天。一个正在准备考试的人在一间自习室与一座澡堂之间活着，'
@@ -24,9 +24,9 @@ window.WORKS = [
     /* Said at the foot of the text, not in the metadata: the reader should
        arrive at the last line and be told there is no more of it. */
     endNote: {
-      zh: '这部中篇没有写完。这里只是其中的一部分。',
-      en: 'The novella is unfinished. What is here is only a part of it.',
-      ko: '이 중편은 아직 완성되지 않았습니다. 여기까지는 그 일부입니다.'
+      zh: '这部小说没有写完。这里只是其中的一部分。',
+      en: 'This piece is unfinished. What is here is only a part of it.',
+      ko: '이 글은 아직 완성되지 않았습니다. 여기까지는 그 일부입니다.'
     },
     content: 'essays/2022.md'
   },
