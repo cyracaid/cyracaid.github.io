@@ -973,22 +973,24 @@ html[data-alang="ko"] .article-body h2 {
 
 /* Says what the metadata cannot: there is no more of this one. */
 .article-endnote {
-  margin: 2.8em 0 0;
-  padding-top: 1.5em;
+  margin: 3.2em 0 0;
+  padding-top: 1.6em;
   border-top: 1px solid var(--rule);
   font-family: var(--ui);
-  font-size: 12.5px;
-  line-height: 1.75;
-  letter-spacing: .02em;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: .16em;
+  text-transform: uppercase;
   color: var(--ink-soft);
   max-width: 44ch;
 }
 html[data-alang="zh"] .article-endnote,
 html[data-alang="ko"] .article-endnote {
   font-family: var(--cn-body);
-  font-size: 13.5px;
-  line-height: 1.9;
-  letter-spacing: .02em;
+  font-size: 12.5px;
+  line-height: 1.8;
+  letter-spacing: .18em;
+  text-transform: none;
 }
 html[data-alang="ko"] .article-endnote { font-family: var(--ko-body); }
 

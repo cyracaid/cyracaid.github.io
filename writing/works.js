@@ -24,9 +24,9 @@ window.WORKS = [
     /* Said at the foot of the text, not in the metadata: the reader should
        arrive at the last line and be told there is no more of it. */
     endNote: {
-      zh: '这部小说没有写完。这里只是其中的一部分。',
-      en: 'This piece is unfinished. What is here is only a part of it.',
-      ko: '이 글은 아직 완성되지 않았습니다. 여기까지는 그 일부입니다.'
+      zh: '未完待续……',
+      en: 'To be continued…',
+      ko: '다음에 계속…'
     },
     content: 'essays/2022.md'
   },
