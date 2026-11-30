@@ -16,8 +16,11 @@
     en: {
       intro: '{n} pieces written in {langs} languages — wherever a question happened to find its words.',
       all: 'All',
-      read: 'Read',
       empty: 'Nothing in this discipline yet.',
+      indexTitle: 'Index',
+      selectedLabel: 'Selected writings',
+      indexLink: 'Index',
+      journalLink: 'Journal',
       contents: 'Contents',
       previous: 'Previous',
       next: 'Next',
@@ -25,11 +28,7 @@
       genre: 'genres',
       readingIn: 'Read in {lang}',
       sourceLang: 'Original {lang}',
-      inDiscipline: 'in this discipline',
       openJournal: 'Open the journal',
-      /* language-of-origin labels, index */
-      originalTag: 'Original · {lang}',
-      translatedTag: 'Originally in {lang} · Translated',
       /* colophon, reading page (used only when reading a translation) */
       colophon: 'Translated from the original {lang} by {translator}, aiming to stay faithful to the original text.',
       readOriginal: 'Read original',
@@ -40,8 +39,11 @@
     zh: {
       intro: '{n} 篇写于 {langs} 种语言里的文字——问题在哪里长出来，就用哪里的语言写下。',
       all: '全部',
-      read: '阅读',
       empty: '这一学科暂时还没有作品。',
+      indexTitle: '目录',
+      selectedLabel: '选篇',
+      indexLink: '目录',
+      journalLink: '手记',
       contents: '目录',
       previous: '上一篇',
       next: '下一篇',
@@ -49,10 +51,7 @@
       genre: '篇',
       readingIn: '读的是{lang}',
       sourceLang: '原文{lang}',
-      inDiscipline: '收录',
-      openJournal: '打开日记',
-      originalTag: '原文 · {lang}',
-      translatedTag: '原文为{lang} · 译本',
+      openJournal: '打开手记',
       colophon: '本文由 {translator} 译自{lang}原文，力求忠实于原作。',
       readOriginal: '阅读原文',
       noTranslation: '本篇尚无{lang}译本，以下为原文。',
@@ -61,8 +60,11 @@
     ko: {
       intro: '{langs}개 언어로 쓴 {n}편의 글 — 질문이 자라난 자리의 언어로 적었습니다.',
       all: '전체',
-      read: '읽기',
       empty: '이 분과에는 아직 글이 없습니다.',
+      indexTitle: '목차',
+      selectedLabel: '선집',
+      indexLink: '목차',
+      journalLink: '저널',
       contents: '목차',
       previous: '이전 글',
       next: '다음 글',
@@ -70,10 +72,7 @@
       genre: '편',
       readingIn: '{lang}로 읽기',
       sourceLang: '원문 {lang}',
-      inDiscipline: '수록',
-      openJournal: '일기 열기',
-      originalTag: '원문 · {lang}',
-      translatedTag: '원문 {lang} · 번역본',
+      openJournal: '저널 열기',
       colophon: '{translator}가 {lang} 원문을 바탕으로 원문에 충실하게 번역했습니다.',
       readOriginal: '원문 보기',
       noTranslation: '이 글의 {lang} 번역본은 아직 없습니다. 아래는 원문입니다.',
@@ -180,11 +179,20 @@
   var currentWork = null;
   var currentHeads = [];
 
+  // The one navigation word that differs between the two writing pages.
+  function labelNav() {
+    var a = document.getElementById('nav-index');
+    if (a) a.textContent = t('indexLink');
+    var b = document.getElementById('nav-journal');
+    if (b) b.textContent = t('journalLink');
+  }
+
   function initChrome() {
     // No <html lang> here: the language of the prose is decided once the edition
-    // is known (initReadingPage). On the index, there is no single prose language,
-    // so the document declares the interface language instead.
+    // is known (initReadingPage). The entrance and the index have no single
+    // prose language, so those documents declare the interface language.
     if (document.body.dataset.page !== 'reading') setDocLang(lang);
+
     var sw = document.getElementById('langswitch');
     if (sw) {
       Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b) {
@@ -196,15 +204,22 @@
           Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
             x.setAttribute('aria-pressed', String(x.dataset.lang === lang));
           });
-          if (document.body.dataset.page === 'index') renderIndex();
-          if (document.body.dataset.page === 'reading') {
-            // The reading page re-fetches whichever edition this language needs;
-            // initReadingPage() re-sets <html lang> to the language actually shown.
-            if (currentWork) initReadingPage(currentWork);
-          } else {
+          var page = document.body.dataset.page;
+          if (page === 'door') {
+            renderIntro(window.WORKS || []);
+            labelNav();
+            labelDoor();
             setDocLang(lang);
+          } else if (page === 'index') {
+            labelNav();
+            labelIndex();
+            renderIndex();
+            setDocLang(lang);
+          } else if (page === 'reading' && currentWork) {
+            // re-fetches whichever edition this language needs; initReadingPage
+            // re-sets <html lang> to the language actually on screen
+            initReadingPage(currentWork);
           }
-          if (document.getElementById('door')) labelDoor();
         });
       });
     }
@@ -219,9 +234,7 @@
     }
   }
 
-  /* ---------------- index ---------------- */
-
-  var activeFilter = 'all';
+  /* ---------------- the entrance ---------------- */
 
   /* Counts come from the data, never from hand-written copy. */
   function stats(works) {
@@ -235,21 +248,45 @@
   }
 
   function renderIntro(works) {
-    var el = document.getElementById('index-intro');
+    var el = document.getElementById('entrance-lede');
     if (!el) return;
     var s = stats(works);
     el.textContent = t('intro', { n: s.pieces, langs: s.langs });
   }
 
+  /* ---------------- the archive ---------------- */
+
+  var activeFilter = 'all';
+
+  function yearRange(works) {
+    var ys = [];
+    works.forEach(function (w) {
+      var y = parseInt(w.year, 10);
+      if (!isNaN(y)) ys.push(y);
+    });
+    if (!ys.length) return '';
+    var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys);
+    return a === b ? String(a) : a + ' — ' + b;
+  }
+
+  function labelIndex() {
+    var title = document.getElementById('index-title');
+    if (title) title.textContent = t('indexTitle');
+    var kicker = document.getElementById('index-kicker');
+    if (kicker) {
+      var range = yearRange(window.WORKS || []);
+      kicker.textContent = t('selectedLabel') + (range ? ' · ' + range : '');
+    }
+  }
+
+  /* One flat numbered list. The number belongs to the work, not to the current
+     filter, so FICTION still starts at 01 after a click on PHILOSOPHY. */
   function renderIndex() {
     var works = window.WORKS || [];
-    var host = document.getElementById('groups');
+    var host = document.getElementById('works');
     var filt = document.getElementById('filters');
-    if (!host) return;
+    if (!host || !filt) return;
 
-    renderIntro(works);
-
-    // filters
     var cats = window.CATEGORIES || [];
     filt.innerHTML = [''].concat(cats.map(function (c) { return c.key; })).map(function (k) {
       var label = k ? catLabel(k) : t('all');
@@ -265,52 +302,32 @@
       });
     });
 
-    // groups
-    var shown = cats.filter(function (c) {
-      return activeFilter === 'all' || c.key === activeFilter;
+    var shown = works.filter(function (w) {
+      return activeFilter === 'all' || w.category === activeFilter;
     });
 
-    host.innerHTML = shown.map(function (c) {
-      var items = works.filter(function (w) { return w.category === c.key; });
-      if (!items.length) return '';
-      var rows = items.map(function (w) {
-        var orig = w.originalLang || w.language;
-        var tr = translationOf(w, lang);
-        // Source language is always on display; it never hides behind the UI language.
-        var langNote = (lang === orig || !tr)
-          ? t('originalTag', { lang: langShort(orig) })
-          : t('translatedTag', { lang: langShort(orig) });
-        var metaBits = [w.year, langNote, w.type];
-        if (w.words) metaBits.push(w.words);
-        // A seminar title is a sentence. It steps down in size rather than
-        // being forced onto one line or broken mid-word.
-        var longTitle = String(w.title || '').length > 62 ? ' data-long' : '';
-        return '' +
-          '<a class="entry" href="' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
-            '<div class="entry__meta">' +
-              metaBits.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('<span class="dot">·</span>') +
-            '</div>' +
-            '<div class="entry__text">' +
-              '<h2 class="entry__title"' + longTitle + '>' + esc(w.title) + '</h2>' +
-              (w.subtitle ? '<p class="entry__sub">' + esc(w.subtitle) + '</p>' : '') +
-              '<p class="entry__blurb">' + esc(localizedBlurb(w)) + '</p>' +
-            '</div>' +
-            '<span class="entry__arrow" aria-hidden="true">&rarr;</span>' +
-          '</a>';
-      }).join('');
-
-      return '<section class="group">' +
-        '<div class="group__head">' +
-          '<span class="group__name">' + esc(c[lang] || c.en) + '</span>' +
-          '<span class="group__count">' + String(items.length).padStart(2, '0') + '</span>' +
-          '<span class="group__note">' + esc(t('inDiscipline')) + '</span>' +
-        '</div>' + rows +
-      '</section>';
+    host.innerHTML = shown.map(function (w) {
+      var n = works.indexOf(w) + 1;
+      var orig = w.originalLang || w.language;
+      var longTitle = String(w.title || '').length > 60 ? ' data-long' : '';
+      return '<li class="work">' +
+        '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
+          '<span class="work__n">' + String(n).padStart(2, '0') + '</span>' +
+          '<span class="work__body">' +
+            '<span class="work__kicker">' + esc(catLabel(w.category)) + ' · ' +
+              esc(langLabel(orig)) + '</span>' +
+            '<h2 class="work__title"' + longTitle + '>' + esc(w.title) + '</h2>' +
+            (w.subtitle ? '<span class="work__sub">' + esc(w.subtitle) + '</span>' : '') +
+          '</span>' +
+          '<span class="work__year">' + esc(w.year) + '</span>' +
+        '</a>' +
+      '</li>';
     }).join('');
 
-    // Each entry sets its title in its own language's serif, decided once at
-    // render time. Nothing changes face on hover: a face swap changes advance
-    // widths, so the line would twitch and could reflow under the cursor.
+    if (!shown.length) {
+      host.innerHTML = '<li class="works__empty">' + esc(t('empty')) + '</li>';
+    }
+
     document.documentElement.dataset.alang = lang;
   }
 
@@ -457,7 +474,7 @@
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
-          '<a href="../">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
+          '<a href="../archive/">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
         '<h1 class="article-title"' + longTitle + '>' + esc(titleText) + '</h1>' +
         (((tr && tr.subtitle) || work.subtitle)
@@ -609,16 +626,15 @@
 
   /* ---------------- the door ---------------- */
 
-  // The entrance is a sequence, not a set of states: the cover swings open and
-  // stays open, the opened book comes toward the reader, and it dissolves into
-  // the archive. It is never closed again on the way out — closing it was the
-  // one thing the old sequence got wrong.
+  // The entrance is a sequence, and then a door: the cover swings open and
+  // stays open, the opened book comes toward the reader and dissolves, and the
+  // archive — a separate page — is already arriving underneath.
   var OPEN_MS = 880;    // covers the 860ms flap transition in writing.css
   var DIVE_MS = 1090;   // covers the 980ms zoom + the 340ms dissolve
 
   // The visible label is the button's accessible name, and it is written by the
   // UI language — so it has to be re-stated whenever that changes, not only at
-  // boot. (It sat in the static HTML, which meant it never translated.)
+  // boot.
   function labelDoor() {
     var stage = document.getElementById('door-stage');
     var label = document.getElementById('door-label');
@@ -637,15 +653,6 @@
         window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     } catch (e) { reduced = false; }
 
-    // With reduced motion the door is not a gate: the archive is simply there,
-    // and the journal is a still object above it.
-    if (reduced) {
-      document.body.dataset.door = 'open';
-      stage.setAttribute('aria-hidden', 'true');
-      stage.setAttribute('tabindex', '-1');
-      return;
-    }
-
     // How far the open book has to grow to cover the viewport. Measured from
     // the stage's untransformed box — getBoundingClientRect() would already
     // include the opening scale and give a smaller, wrong answer.
@@ -659,17 +666,26 @@
       return Math.min(Math.max(s, 1.7), 6);
     }
 
+    function toArchive() {
+      window.location.assign('archive/');
+    }
+
+    // Reduced motion: no theatre, but the journal is still the way in, so the
+    // object stays a button and simply goes to the index.
+    if (reduced) {
+      stage.addEventListener('click', function (e) {
+        e.preventDefault();
+        toArchive();
+      });
+      return;
+    }
+
     var running = false;
 
     function finish() {
       door.dataset.phase = 'done';
-      document.body.dataset.door = 'open';
-      // Once the book has dissolved the door stops occupying the page: the
-      // archive was underneath it all along.
-      window.setTimeout(function () {
-        door.style.display = 'none';
-        window.scrollTo(0, 0);
-      }, 460);
+      // The book has dissolved into the page; hand the reader to the index.
+      toArchive();
     }
 
     function open() {
@@ -680,31 +696,32 @@
       door.dataset.phase = 'open';
       window.setTimeout(function () {
         door.dataset.phase = 'dive';
-        document.body.dataset.door = 'open';
         window.setTimeout(finish, DIVE_MS);
       }, OPEN_MS);
     }
 
     stage.addEventListener('click', function (e) {
       e.preventDefault();
-      try { sessionStorage.setItem('writing-door-seen', '1'); } catch (err) {}
       open();
     });
 
     // Keyboard: Enter/Space on the button fire click natively.
     stage.setAttribute('aria-expanded', 'false');
-    labelDoor();
 
-    // If the reader arrives with the archive already open (a return visit),
-    // don't put the door back in front of them.
-    try {
-      if (sessionStorage.getItem('writing-door-seen') === '1') {
-        door.style.display = 'none';
-        document.body.dataset.door = 'open';
-        stage.setAttribute('aria-hidden', 'true');
-        stage.setAttribute('tabindex', '-1');
-      }
-    } catch (err) {}
+    // Coming back from the index restores this page from the back/forward
+    // cache — with the book already dived and the stage faded out. Put the
+    // journal back, without animating the return.
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      door.classList.add('is-reset');
+      door.style.display = '';
+      if (door.dataset) delete door.dataset.phase;
+      stage.setAttribute('aria-expanded', 'false');
+      running = false;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { door.classList.remove('is-reset'); });
+      });
+    });
   }
 
   /* Hooks for the prerenderer, which has no user interaction to rely on. */
@@ -722,7 +739,18 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initChrome();
-    if (document.body.dataset.page === 'index') { renderIndex(); labelDoor(); initDoor(); }
-    if (document.body.dataset.page === 'reading') initReadingPage();
+    var page = document.body.dataset.page;
+    if (page === 'door') {
+      renderIntro(window.WORKS || []);
+      labelNav();
+      labelDoor();
+      initDoor();
+    }
+    if (page === 'index') {
+      labelNav();
+      labelIndex();
+      renderIndex();
+    }
+    if (page === 'reading') initReadingPage();
   });
 })();

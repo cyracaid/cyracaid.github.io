@@ -131,33 +131,77 @@ a { color: inherit; text-decoration: none; }
   background: var(--accent);
 }
 
-/* ---------- the door: journal entrance ---------------------------------- */
-/* The cover is a photograph of a real embroidered journal, straightened and
-   cut out of the table it was lying on: img/journal-cover.webp holds the
-   cloth, img/journal-cutout-mask.png its silhouette. The page block, the
-   paper edge and the inside of the cover are built in CSS around it — no
-   invented book, no second photograph. */
+/* ---------- the entrance: one object on the page ----------------------- */
+/* This screen has one job: be opened. A heading, one sentence, the journal,
+   and no archive — the index lives at /writing/archive/ and nowhere else.
+   The cover is a photograph of a real embroidered journal, straightened and
+   cut out of the table it lay on: img/journal-cover.webp, with
+   img/journal-cutout-mask.png as its silhouette. The page block, the paper
+   edge and the inside of the cover are built in CSS around it. */
 
 .door {
-  position: fixed;
-  inset: 0;
+  position: relative;
+  /* the book runs under the masthead, so the dive really does fill the frame */
+  margin-top: -68px;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 34px;
-  padding: 96px var(--pad) 72px;
+  gap: clamp(24px, 4.4vh, 44px);
+  padding: calc(68px + clamp(10px, 3vh, 34px)) var(--pad) clamp(32px, 6.5vh, 76px);
   perspective: 1700px;
   perspective-origin: 50% 44%;
-  z-index: 40;
-  background-color: var(--bg);
   overflow: hidden;
-  transition: background-color .72s var(--ease);
+  background: var(--bg);
 
   --open-x: 10%;
   --open-scale: .94;
   --dive-scale: 2.6;
+}
+
+.door__head {
+  max-width: 640px;
+  text-align: center;
+}
+.door__title {
+  font-family: var(--en-head);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -.012em;
+  margin: 0;
+}
+.door__lede {
+  margin: 14px 0 0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+html[data-alang="zh"] .door__lede {
+  font-family: var(--cn-body);
+  line-height: 1.9;
+  letter-spacing: .012em;
+}
+html[data-alang="ko"] .door__lede {
+  font-family: var(--ko-body);
+  line-height: 1.86;
+  letter-spacing: .004em;
+  word-break: keep-all;
+}
+
+/* Only shown without JavaScript, where the journal cannot be opened. */
+.door__fallback { margin: 16px 0 0; }
+.door__fallback a {
+  font-family: var(--ui);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
 }
 
 .door__stage {
@@ -339,7 +383,7 @@ a { color: inherit; text-decoration: none; }
 /* Focus gets the same affordance as hover. */
 .door__stage:focus-visible { outline: none; }
 .door__stage:focus-visible .door__book {
-  transform: rotateY(-5.5deg) rotateX(1.8deg) translateY(-4px);
+  transform: rotateY(-8deg) rotateX(2deg) translateY(-4px);
 }
 .door:has(.door__stage:focus-visible) .door__label { color: var(--ink); }
 /* A quiet ring on the stage itself, for keyboard readers. */
@@ -371,8 +415,8 @@ a { color: inherit; text-decoration: none; }
 .door[data-phase="open"] .door__shadow { opacity: .45; transform: scale(1.06); }
 .door[data-phase="open"] .door__label { opacity: 0; }
 
-/* Phase 2 — the open book comes toward the reader and fades. The cover is not
-   closed again: the last thing seen is the page block filling the frame.
+/* Phase 2 — the open book comes toward the reader and dissolves. The cover is
+   not closed again: the last thing seen is the page block filling the frame.
    --dive-scale is measured against the viewport in writing.js. */
 .door[data-phase="dive"] .door__stage {
   transform: translateX(var(--open-x))
@@ -380,56 +424,79 @@ a { color: inherit; text-decoration: none; }
   transition: transform 980ms cubic-bezier(.28, 0, .2, 1);
 }
 /* The book stays solid while it grows — paper does not turn to glass — and
-   only dissolves once it has filled the frame, so the archive is never read
-   through a milky page. */
+   only dissolves once it has filled the frame. */
 .door[data-phase="dive"] .door__book {
   opacity: 0;
   transition: opacity 340ms cubic-bezier(.4, 0, .7, 1) 700ms;
 }
 .door[data-phase="dive"] .door__shadow { opacity: 0; transition: opacity 500ms var(--ease); }
 .door[data-phase="dive"] .door__label { opacity: 0; }
-.door[data-phase="dive"] { background-color: rgba(250, 249, 247, 0); }
 
-/* The archive fades up underneath once the book starts moving; it is already
-   in place by the time the book has dissolved. */
-.archive {
-  position: relative;
-  z-index: 1;
+/* While the book is filling the frame the masthead gets out of its way, so
+   the dive is the whole viewport and not the viewport minus a header. */
+body:has(.door[data-phase="dive"]) .masthead {
   opacity: 0;
-  /* arrives while the page is dissolving, not before it */
-  transition: opacity 560ms var(--ease) 380ms;
-}
-body[data-door="open"] .archive { opacity: 1; }
-
-/* The door itself leaves the stage. */
-.door[data-phase="done"] {
-  position: absolute;
-  top: 0; left: 0; right: 0;
   pointer-events: none;
-  background-color: transparent;
+  transition: opacity .45s var(--ease);
 }
-/* The stage holds the book *and* its cast shadow: hiding only the book left
-   a grey smudge floating over the archive for half a second. */
-.door[data-phase="done"] .door__stage { opacity: 0; transition: opacity 320ms var(--ease); }
-.door[data-phase="done"] .door__book { opacity: 0; }
-.door[data-phase="done"] .door__label { opacity: 0; }
+
+/* The page is left before the book can be seen again: the index loads under
+   the same warm white, so the dissolve reads as one continuous move. */
+.door[data-phase="done"] .door__stage,
+.door[data-phase="done"] .door__label {
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+/* Restoring this page from the back/forward cache must put the journal back,
+   not a page whose book has already dived. */
+.door.is-reset * { transition: none !important; }
 
 /* A keyboard reader who has already opened the book does not need the focus
    ring following the page into the zoom. */
 .door[data-phase] .door__stage:focus-visible::after { display: none; }
 
+/* Reduced motion: no 3D, no dive. The journal is a still object and the button
+   goes straight to the index. */
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    min-height: 0;
+    gap: 22px;
+    padding: 32px var(--pad) 28px;
+    perspective: none;
+    overflow: visible;
+  }
+  .door__stage { width: clamp(148px, 26vw, 208px); }
+  .door__book,
+  .door__flap,
+  .door__cover,
+  .door__verso,
+  .door__block,
+  .door__edges,
+  .door__shadow,
+  .door__label,
+  .door__stage {
+    transition: none !important;
+  }
+  .door[data-phase] .door__flap,
+  .door[data-phase] .door__book,
+  .door[data-phase] .door__stage { transform: none !important; }
+}
+
 /* ---------- index ------------------------------------------------------- */
+/* The archive is a list, not a shelf of cards: number, discipline, language,
+   title, year. No thumbnails, no abstracts, nothing to click twice. */
 
 .writing-index {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 var(--pad) 112px;
+  padding: 0 var(--pad) 128px;
 }
 
 .index__head {
   max-width: var(--index-w);
   margin: 0 auto;
-  padding: 104px 0 56px;
+  padding: 96px 0 50px;
 }
 
 .index__kicker {
@@ -441,6 +508,7 @@ body[data-door="open"] .archive { opacity: 1; }
   display: flex;
   align-items: center;
   gap: 14px;
+  margin: 0;
 }
 .index__kicker::after {
   content: "";
@@ -452,44 +520,17 @@ body[data-door="open"] .archive { opacity: 1; }
 .index__title {
   font-family: var(--en-head);
   font-weight: 400;
-  font-size: clamp(38px, 5vw, 56px);
-  line-height: 1.1;
-  letter-spacing: -.012em;
-  margin: 28px 0 0;
-}
-
-.index__intro {
+  font-size: clamp(34px, 4.4vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -.014em;
   margin: 26px 0 0;
-  /* wide enough for the English lede to hold its last two words on one line;
-     still short of a full 75-character measure */
-  max-width: 640px;
-  text-wrap: balance;
-  font-size: 16.5px;
-  line-height: 1.72;
-  color: var(--ink-soft);
-}
-/* The lede is copy, so it is set in the face of the language it is written
-   in rather than falling through Source Serif's Latin to a system default. */
-html[data-alang="zh"] .index__intro {
-  font-family: var(--cn-body);
-  line-height: 1.9;
-  letter-spacing: .012em;
-}
-html[data-alang="ko"] .index__intro {
-  font-family: var(--ko-body);
-  line-height: 1.86;
-  letter-spacing: .004em;
-  word-break: keep-all;
 }
 
-/* section grouping */
-
-/* The filter is a line of type, not a row of buttons: this is a journal's
-   contents page, and the only mark of the current discipline is a hairline
-   under the word. */
+/* The filter is a line of type, not a row of buttons: the only mark of the
+   current discipline is a hairline under the word. */
 .filters {
   max-width: var(--index-w);
-  margin: 0 auto 58px;
+  margin: 0 auto 40px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -536,132 +577,112 @@ html[data-alang="ko"] .index__intro {
   vertical-align: 1px;
 }
 
-.group { max-width: var(--index-w); margin: 0 auto; }
+.works {
+  max-width: var(--index-w);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.work { border-bottom: 1px solid var(--rule); }
 
-.group__head {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin: 0 0 4px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink);
-}
-.group__name {
-  font-family: var(--ui);
-  font-size: 11px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.group__count {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-soft);
-}
-.group__note {
-  margin-left: auto;
-  font-family: var(--ui);
-  font-size: 11px;
-  letter-spacing: .03em;
-  color: var(--ink-soft);
-  text-align: right;
-}
-.group + .group { margin-top: 76px; }
-
-/* entry ---------------------------------------------------------------- */
-
-.entry {
-  display: block;
-  position: relative;
-  padding: 36px 0 34px;
-  border-bottom: 1px solid var(--rule);
+.work__link {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  column-gap: 28px;
+  align-items: start;
+  padding: 28px 0 26px;
   transition: transform .4s var(--ease);
 }
 
-.entry__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
+.work__n {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+  color: #B4AEB6;
+  padding-top: 1px;
+}
+
+.work__body { min-width: 0; }
+
+.work__kicker {
+  display: block;
   font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: .1em;
+  font-size: 10px;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.entry__meta .dot { color: #CFC9C3; }
+html[data-alang="zh"] .work__kicker,
+html[data-alang="ko"] .work__kicker {
+  letter-spacing: .06em;
+  text-transform: none;
+  font-size: 10.5px;
+}
 
-/* The measure is set here rather than on the row: a title may run to 700px,
-   a blurb stops at 580px, and neither is allowed to reach the arrow. */
-.entry__text { max-width: 700px; }
-
-.entry__title {
+.work__title {
   font-family: var(--en-head);
   font-weight: 400;
-  font-size: 27px;
-  line-height: 1.26;
+  font-size: 26px;
+  line-height: 1.3;
   letter-spacing: -.008em;
-  margin: 16px 0 0;
-  color: var(--ink);
+  margin: 7px 0 0;
+  max-width: 760px;
+  text-wrap: balance;
   transition: color .3s var(--ease);
 }
-html[data-alang="zh"] .entry__title,
-html[data-alang="ko"] .entry__title {
+/* A seminar title is a sentence. It steps down in size instead of being
+   forced onto one line or broken mid-word. */
+.work__title[data-long] { font-size: 22px; line-height: 1.38; }
+.work__link[data-alang="zh"] .work__title {
   font-family: var(--cn-body);
-  font-size: 24px;
-  line-height: 1.46;
-  letter-spacing: .005em;
+  font-size: 23px;
+  line-height: 1.52;
+  letter-spacing: .01em;
 }
-html[data-alang="ko"] .entry__title {
+.work__link[data-alang="ko"] .work__title {
   font-family: var(--ko-body);
+  font-size: 22px;
+  line-height: 1.52;
   word-break: keep-all;
 }
-/* A seminar title is a sentence, not a title page. It gets a step down in
-   size instead of being forced onto one line or breaking mid-word. */
-.entry__title[data-long] { font-size: 23px; line-height: 1.34; }
 
-.entry__sub {
+.work__sub {
+  display: block;
+  margin: 5px 0 0;
   font-family: var(--en-body);
   font-style: italic;
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--ink-soft);
-  margin: 8px 0 0;
-  max-width: 600px;
+  max-width: 620px;
 }
 
-.entry__blurb {
-  margin: 14px 0 0;
-  max-width: 580px;
-  font-size: 15.5px;
-  line-height: 1.68;
-  color: #5C5660;
+.work__year {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  padding-top: 1px;
 }
 
-/* One quiet affordance per row, at the far edge, revealed on hover. */
-.entry__arrow {
-  position: absolute;
-  top: 38px;
-  right: 0;
-  font-family: var(--ui);
-  font-size: 13px;
-  line-height: 1;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-5px);
-  transition: opacity .3s var(--ease), transform .34s var(--ease);
-  pointer-events: none;
-}
-
-/* Hover: the title darkens, the row steps three pixels toward the reader,
-   nothing changes face or weight, so no line ever reflows under the cursor. */
-.entry:hover { transform: translateX(3px); }
-.entry:hover .entry__title { color: #17151A; }
-.entry:hover .entry__arrow { opacity: .85; transform: none; }
+/* Hover: the row steps three pixels toward the reader and the title darkens.
+   Nothing changes face or weight, so no line ever reflows under the cursor. */
+.work__link:hover { transform: translateX(3px); }
+.work__link:hover .work__title { color: #17151A; }
 
 @media (prefers-reduced-motion: reduce) {
-  .entry, .entry__title, .entry__arrow { transition: none; }
-  .entry:hover { transform: none; }
-  .entry:hover .entry__arrow { transform: none; }
+  .work__link, .work__title { transition: none; }
+  .work__link:hover { transform: none; }
+}
+
+.works__empty {
+  padding: 34px 0;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* ---------- reading page ------------------------------------------------ */
@@ -985,23 +1006,41 @@ html[data-alang="ko"] .article-body blockquote {
   .masthead__mark .mark__en { display: none; }
   .masthead__nav { gap: 14px; font-size: 10.5px; }
 
-  .index__head { padding: 64px 0 40px; }
-  .index__intro { font-size: 15.5px; }
-  .filters { margin-bottom: 40px; gap: 8px 18px; font-size: 10px; }
+  /* the entrance */
+  .door {
+    margin-top: -58px;
+    min-height: 100svh;
+    gap: 22px;
+    padding: calc(58px + 16px) var(--pad) 38px;
+    --open-x: 17%;
+    --open-scale: .83;
+  }
+  .door__title { font-size: 27px; }
+  .door__lede { font-size: 14.5px; }
+  .door__stage { width: clamp(196px, 62vw, 262px); }
+  .door__label { font-size: 9.5px; letter-spacing: .2em; }
+
+  /* the archive */
+  .index__head { padding: 60px 0 32px; }
+  .index__title { font-size: 31px; margin-top: 20px; }
+  .filters { margin-bottom: 24px; gap: 8px 18px; font-size: 10px; }
   .filters button { padding-bottom: 5px; }
   /* the slashes belong to a single line; wrapped, they read as stray marks */
   .filters button + button::before { content: none; }
 
-  .group + .group { margin-top: 52px; }
-  .group__note { display: none; }
-  .entry { padding: 28px 0 26px; }
-  .entry__title { font-size: 22px; }
-  .entry__title[data-long] { font-size: 19.5px; }
-  .entry__arrow { display: none; }
-  html[data-alang="zh"] .entry__title,
-  html[data-alang="ko"] .entry__title { font-size: 21px; }
-  .entry__blurb { font-size: 14.5px; }
+  .work__link {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding: 20px 0 18px;
+  }
+  .work__title { font-size: 20px; }
+  .work__title[data-long] { font-size: 17.5px; }
+  .work__link[data-alang="zh"] .work__title,
+  .work__link[data-alang="ko"] .work__title { font-size: 18.5px; }
+  .work__sub { font-size: 12.5px; }
+  .work__year { font-size: 10px; }
 
+  /* reading */
   .reading-page { padding-bottom: 96px; }
   .article-head { padding: 52px 0 32px; }
   .article-sub { font-size: 16px; }
@@ -1013,61 +1052,9 @@ html[data-alang="ko"] .article-body blockquote {
   .pager { flex-direction: column; gap: 22px; }
   .pager a, .pager span { max-width: 100%; }
   .pager .next { text-align: left; }
-
-  .door {
-    min-height: 100svh;
-    gap: 26px;
-    padding: 72px var(--pad) 56px;
-    --open-x: 17%;
-    --open-scale: .83;
-  }
-  .door__stage { width: clamp(196px, 62vw, 262px); }
-  .door__label { font-size: 9.5px; letter-spacing: .2em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   .progress { display: none; }
-  .archive { opacity: 1 !important; }
-  .door[data-phase="dive"] .door__stage { transform: none !important; }
-  .door[data-phase="done"] { position: static; opacity: 1; }
-  .door[data-phase="done"] .door__stage { opacity: 1; transform: none; }
-}
-
-/* Reduced motion: no 3D, no dive, no gate. The journal is still offered as a
-   small still object above the archive, and the archive is right beneath it —
-   reachable immediately, with nothing to click. This block sits last in the
-   file on purpose: the phone rules above also set .door's min-height, and at
-   equal specificity the later rule is the one that survives. */
-@media (prefers-reduced-motion: reduce) {
-  .door {
-    position: static;
-    min-height: 0;
-    padding: 40px var(--pad) 16px;
-    gap: 22px;
-    background: none;
-    perspective: none;
-    overflow: visible;
-  }
-  .door__stage { width: clamp(148px, 24vw, 212px); }
-  .door__book,
-  .door__flap,
-  .door__cover,
-  .door__verso,
-  .door__block,
-  .door__edges,
-  .door__shadow,
-  .door__label,
-  .archive,
-  .door__stage {
-    transition: none !important;
-  }
-  .door[data-phase] .door__flap { transform: none !important; }
-  .door[data-phase] .door__book { transform: none !important; }
-  .door[data-phase] .door__stage { transform: none !important; }
-  .archive { opacity: 1 !important; }
-  .door[data-phase="done"] { position: static; }
-  .door[data-phase="done"] .door__stage { opacity: 1; }
-  .door[data-phase="done"] .door__book { opacity: 1; }
-  .door[data-phase="done"] .door__label { opacity: 1; }
 }

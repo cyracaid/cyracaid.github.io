@@ -233,7 +233,7 @@ server.listen(0, async () => {
     const cat = CATEGORY[work.category] || work.category;
     const headHtml =
       '<div class="article-head__kicker">' +
-        '<a href="../">Writing</a><span class="dot">·</span>' + esc(cat) +
+        '<a href="../archive/">Writing</a><span class="dot">·</span>' + esc(cat) +
       '</div>' +
       '<h1 class="article-title"' + (String(work.title).length > 60 ? ' data-long' : '') + '>' +
         esc(work.title) + '</h1>' +
@@ -269,17 +269,16 @@ server.listen(0, async () => {
     console.log(`baked writing/${work.slug}/ — ${bodyHtml.length} chars, ${heads.length} sections`);
   }
 
-  /* ------------------------------------------------------- writing index --- */
+  /* ------------------------------------------------------ writing archive --- */
 
-  // The archive list was the only page left empty until JavaScript ran, which
-  // meant search engines and no-JS readers saw an entrance and a promise. Bake
-  // the rendered index (filters, groups, intro) into the static file; the live
-  // page still re-renders from works.js on load.
+  // The archive list must not depend on JavaScript: bake the rendered filters
+  // and the numbered list into writing/archive/index.html. The live page still
+  // re-renders from works.js on load.
   {
-    const indexFile = path.join(WRITING, 'index.html');
-    const before = fs.readFileSync(indexFile, 'utf8');
+    const archiveFile = path.join(WRITING, 'archive', 'index.html');
+    const before = fs.readFileSync(archiveFile, 'utf8');
     const idxDom = new JSDOM(before, {
-      url: base + 'writing/',
+      url: base + 'writing/archive/',
       runScripts: 'dangerously',
       resources: 'usable',
       pretendToBeVisual: true,
@@ -296,27 +295,21 @@ server.listen(0, async () => {
 
     await wait(700);
     const idxDoc = idxDom.window.document;
-    const groups = idxDoc.getElementById('groups');
-    const filters = idxDoc.getElementById('filters');
-    const intro = idxDoc.getElementById('index-intro');
+    const worksEl = idxDoc.getElementById('works');
+    const filtersEl = idxDoc.getElementById('filters');
 
-    if (!groups || !groups.children.length) {
-      console.error('writing index: did not render, leaving the page alone');
+    if (!worksEl || !worksEl.children.length) {
+      console.error('writing archive: did not render, leaving the page alone');
       failed++;
     } else {
       let page = before;
       page = replaceInner(
         page,
         '<div class="filters" id="filters" role="group" aria-label="Filter by discipline">',
-        'div', filters.innerHTML.trim());
-      page = replaceInner(page, '<div id="groups">', 'div', groups.innerHTML.trim());
-      if (intro) {
-        page = page.replace(
-          /(<p class="index__intro" id="index-intro"[^>]*>)[\s\S]*?(<\/p>)/,
-          `$1${esc(intro.textContent.trim())}$2`);
-      }
-      fs.writeFileSync(indexFile, page);
-      console.log('baked writing/index.html —', groups.children.length, 'disciplines');
+        'div', filtersEl.innerHTML.trim());
+      page = replaceInner(page, '<ol class="works" id="works">', 'ol', worksEl.innerHTML.trim());
+      fs.writeFileSync(archiveFile, page);
+      console.log('baked writing/archive/ —', worksEl.children.length, 'works');
     }
     idxDom.window.close();
   }

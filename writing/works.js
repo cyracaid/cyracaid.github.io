@@ -29,7 +29,6 @@ window.WORKS = [
     subtitle: null,
     category: 'anthropology',
     language: 'en',
-    titleLang: 'zh',
     year: '2023',
     type: 'Course essay',
     template: 'academic',
@@ -193,7 +192,7 @@ window.LANG_SHORT = { en: 'EN', zh: '中文', ko: '한국어' };
    ------------------------------------------------------------------------ */
 
 window.WORKS.forEach(function (w) {
-  if (!w.originalLang) w.originalLang = w.titleLang || w.language;
+  if (!w.originalLang) w.originalLang = w.language;
   if (!w.translations) w.translations = {};
 });
 
