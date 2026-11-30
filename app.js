@@ -147,6 +147,26 @@ function renderHero(h) {
 const header = (title, big) =>
   `<div class="section-header"><span class="section-title${big ? ' section-title-lg' : ''}">${title}</span><div class="section-rule"></div></div>`;
 
+/* Fiction text is fetched on demand so the JSON stays small. */
+async function loadFiction() {
+  const holders = document.querySelectorAll('[data-fiction-src]');
+  for (const el of holders) {
+    const src = el.getAttribute('data-fiction-src');
+    if (!src || el.dataset.loaded === '1') continue;
+    el.dataset.loaded = '1';
+    try {
+      const res = await fetch(src, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${src} → HTTP ${res.status}`);
+      const raw = await res.text();
+      // Split on blank lines into paragraphs; keep "—" and "—" breaks as their own blocks.
+      const paras = raw.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+      el.innerHTML = paras.map((p) => `<p>${attr(p).replace(/\n/g, '<br>')}</p>`).join('');
+    } catch (e) {
+      el.innerHTML = `<p class="fiction__error">${attr(e.message)}</p>`;
+    }
+  }
+}
+
 function newsItem(n) {
   const tag = n.tagText
     ? `<div class="news-tags"><span class="${attr(n.tagCls)}">${n.tagText}</span></div>` : '';
@@ -330,6 +350,31 @@ function renderHome() {
       <footer class="site-footer" id="site-footer"></footer>
     </div>`;
 
+  // Writing: fiction (loaded async) + academic essays
+  const w = d.writing || {};
+  const fiction = w.fiction || {};
+  const essays = (w.essays || []).map((e) => `
+    <a class="wcard" href="${attr(e.href)}" target="_blank" rel="noopener">
+      <div class="wcard__title">${e.title}</div>
+      <div class="wcard__meta">${e.meta}</div>
+      <div class="wcard__blurb">${e.blurb}</div>
+      <div class="wcard__go">PDF <span class="hero__arrow">↗</span></div>
+    </a>`).join('');
+
+  const writing = `
+    <div class="section" id="writing">
+      ${header(w.title)}
+      <p class="writing__note">${w.note || ''}</p>
+      ${fiction.title ? `
+      <div class="fiction">
+        <div class="fiction__kicker">${fiction.kicker || ''}</div>
+        <h3 class="fiction__title">${fiction.title}</h3>
+        <p class="fiction__disclaimer">${fiction.disclaimer || ''}</p>
+        <div class="fiction__body" data-fiction-src="${attr(fiction.body || '')}"></div>
+      </div>` : ''}
+      ${essays ? `<div class="wcards">${essays}</div>` : ''}
+    </div>`;
+
   const panel = (id, body, plainTitle) => {
     const it = plainTitle ? { title: plainTitle } : d.index.find((x) => x.id === id);
     const n = plainTitle ? '' : String(d.index.indexOf(it) + 1).padStart(2, '0');
@@ -347,9 +392,11 @@ function renderHome() {
     panel('research', research + selected + experience) +
     panel('background', education + beyond + skills) +
     panel('publications', publications + repos) +
+    panel('writing', writing) +
     panel('personal', personal) +
     panel('updates', news, d.updates);
   window.__photos = photos;
+  loadFiction();
 }
 
 /* Selected Research: one open at a time */

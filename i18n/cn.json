@@ -12,7 +12,8 @@
     "research": "研究",
     "work": "背景",
     "cv": "简历 ↗",
-    "personal": "个人"
+    "personal": "个人",
+    "writing": "写作"
   },
   "a11y": {
     "prevPhoto": "上一张",
@@ -566,17 +567,22 @@
     {
       "id": "background",
       "title": "背景",
-      "desc": "教育、工作与社区"
+      "desc": "教育、工作与社群"
     },
     {
       "id": "publications",
-      "title": "论文",
+      "title": "发表",
       "desc": "论文、海报与项目"
+    },
+    {
+      "id": "writing",
+      "title": "写作",
+      "desc": "小说与学术论文"
     },
     {
       "id": "personal",
       "title": "个人",
-      "desc": "写作、摄影与其他兴趣"
+      "desc": "摄影与其他兴趣"
     }
   ],
   "personal": {
@@ -597,5 +603,35 @@
     "posters": "海报",
     "prep": "撰写中"
   },
-  "updates": "最近动态"
+  "updates": "最近动态",
+  "writing": {
+    "title": "写作",
+    "note": "小说与学术写作。这里全部是我自己的作品；小说与我本人无关。",
+    "fiction": {
+      "kicker": "短篇小说 · 中文 · 未完",
+      "title": "2022",
+      "disclaimer": "小说。里面的人叫陈旻，她不是我。",
+      "body": "assets/fiction-2022-zh.txt"
+    },
+    "essays": [
+      {
+        "title": "中国农村地区的复杂动态与农村女性面临的挑战",
+        "meta": "学期论文 · 哲学 · 中文 · 2,622 词",
+        "blurb": "以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态不可比较的地步——而父权制最先确立的地方是家庭，不是市场。",
+        "href": "assets/writing-gender-rural-women.pdf"
+      },
+      {
+        "title": "诠释学与第二人称哲学",
+        "meta": "期末考试论文 · 2024 春 · 英文 · 2,709 词",
+        "blurb": "关于海德格尔对胡塞尔现象学方法的继承与批评，以及第二人称哲学作为一个无法从第一人称或第三人称前提推出的框架。",
+        "href": "assets/writing-hermeneutics.pdf"
+      },
+      {
+        "title": "狗为什么会抖动身体？人类与狗行为意义理解的探索性分析",
+        "meta": "课程报告 · 脑与认知科学 · 英文 · 5,464 词",
+        "blurb": "一项探索性 fNIRS 研究，考察跨物种的动作意义理解是否不同；分析流程与数据预处理全部从零编写。",
+        "href": "assets/writing-dogcog-fnirs.pdf"
+      }
+    ]
+  }
 }

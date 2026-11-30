@@ -12,7 +12,8 @@
     "research": "Research",
     "work": "Background",
     "cv": "CV ↗",
-    "personal": "Personal"
+    "personal": "Personal",
+    "writing": "Writing"
   },
   "a11y": {
     "prevPhoto": "Previous photo",
@@ -574,9 +575,14 @@
       "desc": "Papers, posters & projects"
     },
     {
+      "id": "writing",
+      "title": "Writing",
+      "desc": "Fiction & academic essays"
+    },
+    {
       "id": "personal",
       "title": "Personal",
-      "desc": "Writing, photographs & other interests"
+      "desc": "Photographs & other interests"
     }
   ],
   "personal": {
@@ -597,5 +603,35 @@
     "posters": "Posters",
     "prep": "In preparation"
   },
-  "updates": "Recent updates"
+  "updates": "Recent updates",
+  "writing": {
+    "title": "Writing",
+    "note": "Fiction and academic writing. Everything here is my own work; the fiction is not about me.",
+    "fiction": {
+      "kicker": "Short fiction · Chinese · Work in progress",
+      "title": "2022",
+      "disclaimer": "Fiction. The character is Chen Min. She is not me.",
+      "body": "assets/fiction-2022-zh.txt"
+    },
+    "essays": [
+      {
+        "title": "Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women",
+        "meta": "Term paper · Philosophy · English · 2,622 words",
+        "blurb": "Using trafficked women as a symbolic epitome to argue that the condition of ordinary rural women has itself become incomparable to an illegal one — and that the household, not the market, is where patriarchy is first established.",
+        "href": "assets/writing-gender-rural-women.pdf"
+      },
+      {
+        "title": "Hermeneutics and Second-Person Philosophy",
+        "meta": "Final examination essay · Spring 2024 · English · 2,709 words",
+        "blurb": "On Heidegger's inheritance and criticism of Husserl, and on second-person philosophy as a framework that cannot be derived from first- or third-person premises.",
+        "href": "assets/writing-hermeneutics.pdf"
+      },
+      {
+        "title": "Why the Shake? An Exploratory fNIRS Study of Action Understanding in Humans and Dogs",
+        "meta": "Course report · Brain & Cognitive Science · English · 5,464 words",
+        "blurb": "A pilot fNIRS study asking whether action meaning is understood differently across species, with the analysis pipeline and preprocessing written from scratch.",
+        "href": "assets/writing-dogcog-fnirs.pdf"
+      }
+    ]
+  }
 }

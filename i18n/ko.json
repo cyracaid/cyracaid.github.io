@@ -12,7 +12,8 @@
     "research": "연구",
     "work": "배경",
     "cv": "CV ↗",
-    "personal": "개인"
+    "personal": "개인",
+    "writing": "쓰기"
   },
   "a11y": {
     "prevPhoto": "이전 사진",
@@ -561,22 +562,27 @@
     {
       "id": "research",
       "title": "연구",
-      "desc": "질문, 프로젝트, 연구 경력"
+      "desc": "질문, 프로젝트, 연구 경험"
     },
     {
       "id": "background",
       "title": "배경",
-      "desc": "교육, 업무, 커뮤니티"
+      "desc": "학력, 직장, 공동체"
     },
     {
       "id": "publications",
-      "title": "논문",
+      "title": "발표",
       "desc": "논문, 포스터, 프로젝트"
+    },
+    {
+      "id": "writing",
+      "title": "쓰기",
+      "desc": "소설과 학술 글"
     },
     {
       "id": "personal",
       "title": "개인",
-      "desc": "글, 사진, 그 밖의 관심사"
+      "desc": "사진과 그 밖의 관심사"
     }
   ],
   "personal": {
@@ -597,5 +603,35 @@
     "posters": "포스터",
     "prep": "준비 중"
   },
-  "updates": "최근 소식"
+  "updates": "최근 소식",
+  "writing": {
+    "title": "쓰기",
+    "note": "소설과 학술 글. 여기 있는 것은 모두 제 글이고, 소설은 나에 대한 것이 아닙니다.",
+    "fiction": {
+      "kicker": "단편소설 · 중국어 · 연작 중",
+      "title": "2022",
+      "disclaimer": "소설. 인물은 진민(陈旻). 그 사람은 나가 아닙니다.",
+      "body": "assets/fiction-2022-zh.txt"
+    },
+    "essays": [
+      {
+        "title": "중국 농촌 지역의 복잡한 역사와 농촌 여성들이 마주한 과제",
+        "meta": "학기 논문 · 철학 · 중국어 · 2,622 단어",
+        "blurb": "인도된 여성을 상징적 전형으로 삼아, '보통' 농촌 여성의 처지가 이미 불법 상태와 비교할 수 없는 지경에 이르렀음을 논증합니다. 그리고 가부제가 본래 자리하는 곳은 시장이 아니라 가정이라는 점을 함께 놓습니다.",
+        "href": "assets/writing-gender-rural-women.pdf"
+      },
+      {
+        "title": "해석학과 제2인칭 철학",
+        "meta": "기말고사 답안지 · 2024 봄 · 영어 · 2,709 단어",
+        "blurb": "하이데거가 Husserl의 현상학적 방법을 물려받고 비판한 과정, 그리고 제1인칭이나 제3인칭의 전제로부터는 도출될 수 없는 틀로서의 제2인칭 철학.",
+        "href": "assets/writing-hermeneutics.pdf"
+      },
+      {
+        "title": "개는 왜 몸을 떨까? 인간과 개의 행동 의미 이해에 대한 탐색적 fNIRS 연구",
+        "meta": "수업 보고서 · 뇌인지과학 · 영어 · 5,464 단어",
+        "blurb": "종이 다른 종에서 행동의 의미를 다르게 이해하는지 살피는 탐색적 fNIRS 연구. 분석 파이프라인과 전처리를 처음부터 직접 작성했습니다.",
+        "href": "assets/writing-dogcog-fnirs.pdf"
+      }
+    ]
+  }
 }
