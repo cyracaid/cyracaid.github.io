@@ -3,12 +3,50 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cyracaid.github.io/</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cyracaid.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://cyracaid.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://cyracaid.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cyracaid.github.io/"/>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/2022/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/rural-women/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/hermeneutics/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/seon-bulgyo/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/huayan-gender/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cyracaid.github.io/writing/why-the-shake/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
