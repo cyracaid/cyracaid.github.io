@@ -182,6 +182,16 @@ server.listen(0, async () => {
   html = replaceInner(html, '<div id="resume">', 'div', resumeBody);
   console.log('baked #resume', `(${resumeBody.length} chars)`);
 
+  // The five-row map under the hero is built by app.js too; leaving it empty
+  // meant a blank band (and nothing to click without JS) until the script ran.
+  const indexNav = doc.querySelector('#index');
+  if (indexNav && indexNav.children.length) {
+    html = replaceInner(html, '<nav class="index" id="index" aria-label="Sections">', 'nav', indexNav.innerHTML);
+    console.log('baked #index', `(${indexNav.children.length} rows)`);
+  } else {
+    console.warn('  ! #index did not render');
+  }
+
   // Crawlable links to the other languages. app.js replaces these with buttons.
   const langs = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/langs.json'), 'utf8'));
   const nav = langs.map((l) =>

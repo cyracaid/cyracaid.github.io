@@ -136,8 +136,19 @@ function renderHero(h) {
   set('#foot-place', state.data.footer.copy);
   set('#hero-links', `<a href="#updates" data-panel="updates">${state.data.updates} →</a>` + h.links.map((l) =>
     `<a href="${attr(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${l.text} <span class="hero__arrow">↗</span></a>`).join(''));
-  set('#index', state.data.index.map((it, i) =>
-    `<a class="index__row" href="#${attr(it.id)}" data-panel="${attr(it.id)}">` +
+  // The map of the site. Writing is a page of its own, so its row is a plain
+  // link rather than a drawer.
+  const indexRows = () => {
+    const rows = state.data.index.map((it) => ({ ...it }));
+    const w = state.data.writingRow || { title: 'Writing', desc: '' };
+    const at = rows.findIndex((r) => r.id === 'personal');
+    rows.splice(at < 0 ? rows.length : at, 0,
+      { id: 'writing', href: '/writing/', title: w.title, desc: w.desc });
+    return rows;
+  };
+  set('#index', indexRows().map((it, i) =>
+    `<a class="index__row" href="${it.href ? attr(it.href) : '#' + attr(it.id)}"` +
+    (it.href ? '' : ` data-panel="${attr(it.id)}"`) + `>` +
     `<span class="index__no">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="index__title">${it.title}</span>` +
     `<span class="index__desc">${it.desc}</span>` +

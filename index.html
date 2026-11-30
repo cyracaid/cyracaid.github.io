@@ -92,6 +92,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@300;400&family=Inter:wght@350;400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261130a">
+<noscript><style>
+  /* Without JavaScript the drawers cannot open, so they are simply laid out
+     one after another and the index links become plain anchors. */
+  .panel { position: static !important; display: block !important; animation: none !important;
+           overflow: visible !important; border-top: 1px solid var(--rule); }
+  .panel__bar { position: static !important; }
+  .panel__close, .panel__bar [data-close] { display: none !important; }
+  .index__row[data-panel] { cursor: pointer; }
+</style></noscript>
 </head>
 <body>
 
@@ -140,7 +149,9 @@
     </div>
   </header>
 
-  <nav class="index" id="index" aria-label="Sections"></nav>
+  <nav class="index" id="index" aria-label="Sections">
+<a class="index__row" href="#research" data-panel="research"><span class="index__no">01</span><span class="index__title">Research</span><span class="index__desc">Questions, projects &amp; research experience</span><span class="index__arrow" aria-hidden="true">→</span></a><a class="index__row" href="#background" data-panel="background"><span class="index__no">02</span><span class="index__title">Background</span><span class="index__desc">Education, work &amp; community</span><span class="index__arrow" aria-hidden="true">→</span></a><a class="index__row" href="#publications" data-panel="publications"><span class="index__no">03</span><span class="index__title">Publications</span><span class="index__desc">Papers, posters &amp; projects</span><span class="index__arrow" aria-hidden="true">→</span></a><a class="index__row" href="/writing/"><span class="index__no">04</span><span class="index__title">Writing</span><span class="index__desc">Fiction &amp; academic essays</span><span class="index__arrow" aria-hidden="true">→</span></a><a class="index__row" href="#personal" data-panel="personal"><span class="index__no">05</span><span class="index__title">Personal</span><span class="index__desc">Photographs &amp; other interests</span><span class="index__arrow" aria-hidden="true">→</span></a>
+</nav>
 
   <div class="home-foot">
     <span id="foot-place">© 2026 Cai (“Cyra”) Dong</span>

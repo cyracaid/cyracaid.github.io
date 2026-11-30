@@ -598,5 +598,9 @@
     "posters": "Posters",
     "prep": "In preparation"
   },
-  "updates": "Recent updates"
+  "updates": "Recent updates",
+  "writingRow": {
+    "title": "Writing",
+    "desc": "Fiction & academic essays"
+  }
 }

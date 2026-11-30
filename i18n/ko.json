@@ -598,5 +598,9 @@
     "posters": "포스터",
     "prep": "준비 중"
   },
-  "updates": "최근 소식"
+  "updates": "최근 소식",
+  "writingRow": {
+    "title": "글쓰기",
+    "desc": "소설과 학술 에세이"
+  }
 }

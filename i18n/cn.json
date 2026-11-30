@@ -598,5 +598,9 @@
     "posters": "海报",
     "prep": "撰写中"
   },
-  "updates": "最近动态"
+  "updates": "最近动态",
+  "writingRow": {
+    "title": "写作",
+    "desc": "小说与学术随笔"
+  }
 }
