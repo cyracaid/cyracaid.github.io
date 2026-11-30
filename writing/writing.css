@@ -150,12 +150,12 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   gap: clamp(24px, 4.4vh, 44px);
   padding: calc(68px + clamp(10px, 3vh, 34px)) var(--pad) clamp(32px, 6.5vh, 76px);
-  perspective: 1300px;
+  perspective: 1500px;
   perspective-origin: 50% 42%;
   overflow: hidden;
   background: var(--bg);
 
-  --open-x: 45%;
+  --open-x: 47.5%;
   --open-scale: .94;
   --dive-scale: 2.6;
 }
@@ -423,7 +423,7 @@ html[data-alang="ko"] .door__lede {
    past perpendicular: the first page comes face-on while the cloth remains a
    narrow board at the left, the way a real book sits when it is laid open. */
 .door[data-phase="open"] .door__book { transform: rotateY(0deg) rotateX(0deg); }
-.door[data-phase="open"] .door__flap { transform: rotateY(-155deg); }
+.door[data-phase="open"] .door__flap { transform: rotateY(-162deg); }
 .door[data-phase="open"] .door__stage,
 .door[data-phase="dive"] .door__stage {
   transform: translateX(var(--open-x)) scale(var(--open-scale));
@@ -432,7 +432,7 @@ html[data-alang="ko"] .door__lede {
 /* The board stays open all the way through the dive. Without this rule the
    flap falls back to its base rotateY(0deg) as soon as the phase changes, and
    the book visibly closes again while it is being enlarged. */
-.door[data-phase="dive"] .door__flap { transform: rotateY(-155deg); }
+.door[data-phase="dive"] .door__flap { transform: rotateY(-162deg); }
 .door[data-phase="open"] .door__shadow { opacity: .45; transform: scale(1.06); }
 .door[data-phase="open"] .door__label { opacity: 0; }
 
@@ -1033,7 +1033,7 @@ html[data-alang="ko"] .article-body blockquote {
     min-height: 100svh;
     gap: 22px;
     padding: calc(58px + 16px) var(--pad) 38px;
-    --open-x: 45%;
+    --open-x: 47.5%;
     --open-scale: .83;
   }
   .door__title { font-size: 27px; }

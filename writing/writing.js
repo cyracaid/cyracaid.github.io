@@ -660,7 +660,7 @@
       var w = stage.offsetWidth;
       var h = stage.offsetHeight;
       if (!w || !h) return 2.6;
-      var spreadW = w * 1.92;   // the board laid almost flat, plus the page block
+      var spreadW = w * 1.95;   // the board laid almost flat, plus the page block
       var spreadH = h * 1.04;
       var s = Math.max(window.innerWidth / spreadW, window.innerHeight / spreadH);
       return Math.min(Math.max(s, 1.7), 6);
