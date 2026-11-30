@@ -8,7 +8,7 @@ window.WORKS = [
     subtitle: null,
     category: 'fiction',
     language: 'zh',
-    year: '2022',
+    year: '2025',
     type: 'Novella — unfinished',
     template: 'literary',
     words: '2,040 characters',

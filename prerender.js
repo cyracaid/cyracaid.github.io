@@ -318,6 +318,13 @@ server.listen(0, async () => {
         '<div class="filters" id="filters" role="group" aria-label="Filter by discipline">',
         'div', filtersEl.innerHTML.trim());
       page = replaceInner(page, '<ol class="works" id="works">', 'ol', worksEl.innerHTML.trim());
+      // the date range is computed from the works, so it has to be baked too
+      const kicker = idxDoc.getElementById('index-kicker');
+      if (kicker) {
+        page = page.replace(
+          /(<p class="index__kicker" id="index-kicker">)[\s\S]*?(<\/p>)/,
+          `$1${esc(kicker.textContent.trim())}$2`);
+      }
       fs.writeFileSync(archiveFile, page);
       console.log('baked writing/archive/ —', worksEl.children.length, 'works');
     }
