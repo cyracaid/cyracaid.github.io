@@ -84,10 +84,21 @@
     }
   };
 
-  var lang = (function () {
-    try { return localStorage.getItem('writing-ui-lang') || 'en'; }
-    catch (e) { return 'en'; }
-  })();
+  function resolveLang() {
+    var codes = ['en', 'zh', 'ko'];
+    var fromUrl = '';
+    try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (codes.indexOf(fromUrl) !== -1) return fromUrl;
+    var stored = '';
+    try { stored = localStorage.getItem('writing-ui-lang'); } catch (e) {}
+    if (codes.indexOf(stored) !== -1) return stored;
+    var nav = (typeof navigator !== 'undefined' && navigator.language || '').toLowerCase();
+    if (nav.indexOf('zh') === 0) return 'zh';
+    if (nav.indexOf('ko') === 0) return 'ko';
+    return 'en';
+  }
+
+  var lang = resolveLang();
 
   function t(key, vars) {
     var s = (UI[lang] || UI.en)[key];
@@ -401,6 +412,7 @@
       '<p>' + body + ' ' +
         '<a class="colophon__link" href="#" data-read-original="' + esc(orig) + '">'
         + esc(t('readOriginal')) + ' <span aria-hidden="true">&rarr;</span></a>' +
+
       '</p>' +
     '</aside>';
   }
@@ -695,6 +707,7 @@
     translationOf: translationOf,
     renderMarkdown: renderMarkdown,
     colophonFor: colophonFor,
+    stats: stats,
     getLang: function () { return lang; }
   };
 
