@@ -465,6 +465,19 @@ body[data-door="open"] .archive { opacity: 1; }
   line-height: 1.72;
   color: var(--ink-soft);
 }
+/* The lede is copy, so it is set in the face of the language it is written
+   in rather than falling through Source Serif's Latin to a system default. */
+html[data-alang="zh"] .index__intro {
+  font-family: var(--cn-body);
+  line-height: 1.9;
+  letter-spacing: .012em;
+}
+html[data-alang="ko"] .index__intro {
+  font-family: var(--ko-body);
+  line-height: 1.86;
+  letter-spacing: .004em;
+  word-break: keep-all;
+}
 
 /* section grouping */
 

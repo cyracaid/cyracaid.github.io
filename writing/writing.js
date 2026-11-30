@@ -14,7 +14,7 @@
 
   var UI = {
     en: {
-      intro: '{n} pieces, in {langs} languages, written across {d} disciplines. They are here to be read, not downloaded.',
+      intro: '{n} pieces written in {langs} languages — wherever a question happened to find its words.',
       all: 'All',
       read: 'Read',
       empty: 'Nothing in this discipline yet.',
@@ -38,7 +38,7 @@
       backToOriginal: 'Back to the original'
     },
     zh: {
-      intro: '共 {n} 篇，{langs} 种语言，横跨 {d} 个学科。它们在这里是为了被阅读，不是为了被下载。',
+      intro: '{n} 篇写于 {langs} 种语言里的文字——问题在哪里长出来，就用哪里的语言写下。',
       all: '全部',
       read: '阅读',
       empty: '这一学科暂时还没有作品。',
@@ -59,7 +59,7 @@
       backToOriginal: '返回原文'
     },
     ko: {
-      intro: '{langs}개 언어로 쓰인 {n} 편의 글, {d} 개의 분과. 읽히기 위해 놓였습니다.',
+      intro: '{langs}개 언어로 쓴 {n}편의 글 — 질문이 자라난 자리의 언어로 적었습니다.',
       all: '전체',
       read: '읽기',
       empty: '이 분과에는 아직 글이 없습니다.',
@@ -148,6 +148,10 @@
       if (w.blurbs[lang]) return w.blurbs[lang];
       var orig = w.originalLang || w.language;
       if (w.blurbs[orig]) return w.blurbs[orig];
+      // `blurb` is the text in the work's own language. A Chinese reader on
+      // '2022' was being handed the English blurb because that entry only
+      // carries en/ko translations beside its Chinese canonical text.
+      if (w.blurb) return w.blurb;
       if (w.blurbs.en) return w.blurbs.en;
     }
     return w.blurb || '';
@@ -230,23 +234,11 @@
     return { pieces: works.length, langs: nl, disciplines: nd };
   }
 
-  /* English reads "six pieces", not "6 pieces"; the numerals are the point of
-     the sentence, and a journal spells them. zh/ko keep their own numerals. */
-  var NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six',
-    'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-  function numWord(n) {
-    if (lang !== 'en') return String(n);
-    return (n >= 0 && n < NUM_WORDS.length) ? NUM_WORDS[n] : String(n);
-  }
-
   function renderIntro(works) {
     var el = document.getElementById('index-intro');
     if (!el) return;
     var s = stats(works);
-    var line = t('intro', {
-      n: numWord(s.pieces), langs: numWord(s.langs), d: numWord(s.disciplines)
-    });
-    el.textContent = line.charAt(0).toUpperCase() + line.slice(1);
+    el.textContent = t('intro', { n: s.pieces, langs: s.langs });
   }
 
   function renderIndex() {
