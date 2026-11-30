@@ -393,11 +393,14 @@
 
     var translator = tr.translator || 'Gemini';
     var body = esc(t('colophon', { lang: langLabel(orig), translator: translator }));
-    var href = tr.originalHref || '#orig';
+    // "Read original" puts the original text back in front of the reader. It
+    // used to point at a "#orig" anchor that existed nowhere; switching the
+    // edition is what the reader actually wants, and it keeps them on the
+    // page they were reading.
     return '<aside class="colophon">' +
       '<p>' + body + ' ' +
-        '<a class="colophon__link" href="' + esc(href) + '">' + esc(t('readOriginal')) +
-        ' <span aria-hidden="true">&rarr;</span></a>' +
+        '<a class="colophon__link" href="#" data-read-original="' + esc(orig) + '">'
+        + esc(t('readOriginal')) + ' <span aria-hidden="true">&rarr;</span></a>' +
       '</p>' +
     '</aside>';
   }
@@ -473,6 +476,26 @@
         currentWork = work;
         currentHeads = r.heads;
         renderReadingUI();
+
+        // "Read original" — put the source text back on screen.
+        var back = bodyEl.querySelector('[data-read-original]');
+        if (back) {
+          back.addEventListener('click', function (e) {
+            e.preventDefault();
+            var target = back.getAttribute('data-read-original');
+            if (!target || target === lang) return;
+            lang = target;
+            try { localStorage.setItem('writing-ui-lang', lang); } catch (e) {}
+            var sw = document.getElementById('langswitch');
+            if (sw) {
+              Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
+                x.setAttribute('aria-pressed', String(x.dataset.lang === lang));
+              });
+            }
+            initReadingPage(work);
+            if (window.scrollY > 40) window.scrollTo(0, 0);
+          });
+        }
 
         initProgress();
         initFadeIn(bodyEl);
