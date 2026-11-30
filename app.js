@@ -296,8 +296,8 @@ function renderHome() {
     '2f4142c66f59bec4093fe65c86e9337a.jpg', '4018941fbd273a3c47ced7e0d4728a4d.jpg', '666dbca41af39f23eda74ede8f5f20d7.jpg',
     'photo-cafe.jpg', 'photo-glasses.jpg', 'photo-night.jpg', 'photo-sunset.jpg', 'photo-graffiti.jpg', 'photo-lighthouse.jpg']
     .map((n) => `assets/${n}`);
-  const ephemera = ['violets', 'clouds', 'clover', 'gate', 'lotusbud', 'orchids', 'skylark', 'sparrows']
-    .map((n) => `<img src="assets/deco-${n}.webp?v=20261011b" alt="" loading="lazy">`).join('');
+  const ephemera = ['violets', 'clouds', 'clover', 'gate', 'lotusbud', 'orchids', 'skylark', 'sparrows', 'lichen']
+    .map((n) => `<img src="assets/deco-${n}.webp?v=20261130a" alt="" loading="lazy">`).join('');
   const personal = `
     <div class="section" id="personal">
       <p class="personal-bio">${d.profile.bio}</p>
