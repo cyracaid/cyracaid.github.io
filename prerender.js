@@ -233,6 +233,10 @@ server.listen(0, async () => {
 
     const md = fs.readFileSync(src, 'utf8');
     const { html: bodyHtml, heads } = markdown(md);
+    const endNote = work.endNote && (work.endNote[original] || work.endNote.en);
+    const bodyWithNote = endNote
+      ? bodyHtml + '\n<p class="article-endnote">' + esc(endNote) + '</p>'
+      : bodyHtml;
     let page = fs.readFileSync(pageFile, 'utf8');
 
     // article head — same markup writing.js produces. The baked page is the
@@ -252,7 +256,7 @@ server.listen(0, async () => {
       (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
 
     page = replaceInner(page, '<header class="article-head" id="article-head">', 'header', headHtml);
-    page = replaceInner(page, '<div class="article-body" id="article-body">', 'div', bodyHtml);
+    page = replaceInner(page, '<div class="article-body" id="article-body">', 'div', bodyWithNote);
 
     // <html lang> declares the language of the prose actually on the page — the
     // original — not the interface language. Both a11y tooling and browser

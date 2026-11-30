@@ -971,6 +971,27 @@ html[data-alang="ko"] .article-body h2 {
 }
 .article-body h2:first-child { margin-top: 0; }
 
+/* Says what the metadata cannot: there is no more of this one. */
+.article-endnote {
+  margin: 2.8em 0 0;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--rule);
+  font-family: var(--ui);
+  font-size: 12.5px;
+  line-height: 1.75;
+  letter-spacing: .02em;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+html[data-alang="zh"] .article-endnote,
+html[data-alang="ko"] .article-endnote {
+  font-family: var(--cn-body);
+  font-size: 13.5px;
+  line-height: 1.9;
+  letter-spacing: .02em;
+}
+html[data-alang="ko"] .article-endnote { font-family: var(--ko-body); }
+
 .article-body blockquote {
   margin: 1.6em 0;
   padding: 0 0 0 20px;

@@ -497,7 +497,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (text) {
         var r = renderMarkdown(text);
-        bodyEl.innerHTML = colophonFor(work, shown) + r.html;
+        var endNote = '';
+        if (work.endNote) {
+          endNote = work.endNote[lang] || work.endNote[work.originalLang] || work.endNote.en || '';
+        }
+        bodyEl.innerHTML = colophonFor(work, shown) + r.html +
+          (endNote ? '<p class="article-endnote">' + esc(endNote) + '</p>' : '');
 
         currentWork = work;
         currentHeads = r.heads;
