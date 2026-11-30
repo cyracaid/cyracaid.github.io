@@ -29,7 +29,7 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 
 body {
   margin: 0;
@@ -479,11 +479,26 @@ body:has(.door[data-phase="dive"]) .masthead {
 
 /* The page is left before the book can be seen again: the index loads under
    the same warm white, so the dissolve reads as one continuous move. */
+/* The last phase freezes the dive instead of dropping back to the base
+   transforms. Dropping them made the book swing shut again in the frame before
+   navigation — which is exactly what reads as a flash of the closed journal.
+   No property here may animate: the screen must stay one flat sheet of paper
+   from the end of the dissolve until the archive paints. */
+.door[data-phase="done"] .door__flap,
 .door[data-phase="done"] .door__stage,
+.door[data-phase="done"] .door__book,
+.door[data-phase="done"] .door__veil,
 .door[data-phase="done"] .door__label {
-  opacity: 0;
-  transition: opacity 300ms var(--ease);
+  transition: none !important;
 }
+.door[data-phase="done"] .door__flap { transform: rotateY(-162deg); }
+.door[data-phase="done"] .door__stage {
+  transform: scale(calc(var(--open-scale) * var(--dive-scale)))
+             translateX(var(--open-x));
+  opacity: 1;
+}
+.door[data-phase="done"] .door__veil { opacity: 1; }
+.door[data-phase="done"] .door__label { opacity: 0; }
 
 /* Restoring this page from the back/forward cache must put the journal back,
    not a page whose book has already dived. */
