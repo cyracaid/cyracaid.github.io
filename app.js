@@ -333,7 +333,9 @@ function renderHome() {
     </div>`;
 
   const panel = (id, body, plainTitle) => {
-    const it = plainTitle ? { title: plainTitle } : d.index.find((x) => x.id === id);
+    // A cached app.js can outlive a freshly fetched i18n file; if the panel's
+    // index entry is gone, degrade instead of taking the whole page down.
+    const it = plainTitle ? { title: plainTitle } : (d.index.find((x) => x.id === id) || { title: '' });
     const n = plainTitle ? '' : String(d.index.indexOf(it) + 1).padStart(2, '0');
     return `
     <section class="panel" id="panel-${id}" role="dialog" aria-modal="true" aria-label="${attr(it.title)}" hidden>
