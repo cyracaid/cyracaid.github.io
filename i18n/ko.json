@@ -76,6 +76,12 @@
     "recent": [
       {
         "date": "2026년 11월",
+        "tagCls": "news-tag cert",
+        "tagText": "수료증",
+        "body": "<strong>AYUI</strong>(연세대학교 학부생 면역학회) 2026 코호트로 한 해 활동을 마쳤어요. 3기 회원으로 개회식부터 Cycle 4 논문 발표까지 참여했고, 수료증을 받았습니다."
+      },
+      {
+        "date": "2026년 11월",
         "tagCls": "news-tag side",
         "tagText": "사이드 퀘스트",
         "body": "서울 <strong>더피크의원</strong>(피부과)에서 한영 실시간 의료 통역을 시작했어요. 용돈벌이도 하고 친구도 도울 겸이에요."
@@ -423,7 +429,7 @@
     "<strong>칭찬 스티커</strong> — 연세대 성적우수 장학금(두 번이나!), 베이징대 중국문학 대회 전국 2등상, WashU 전액 지원 교환 한 학기.",
     "<strong>현장 체험</strong> — WashU IDDRC에서 심리치료 세션과 자폐 평가를 참관했고, 중앙농아인연구소에서 교사 보조로 일했어요.",
     "<strong>좋은 일</strong> — Artists First 미술 프로그램 봉사, 바이두 백과 임상심리 항목 80건 이상 작성, 그리고 농촌 저소득 가정 학생이 대학에 가기까지 응원했어요(2021–2025).",
-    "<strong>동아리</strong> — AYUI(면역학!), 책과 와인 모임, 그리고 이름은 차마 못 적는 시 동아리(똥동아리) 💩.",
+    "<strong>동아리</strong> — AYUI(면역학! 2026 기수), 책과 와인 모임, 그리고 이름은 차마 못 적는 시 동아리(똥동아리) 💩.",
     "<strong>방법론</strong> — 덕후 도구함: GLMM/HLM, NLP, 메타분석, EMA, 멀티모달 분석, fNIRS, fMRI 품질 관리, 동공측정 전처리.",
     "<strong>도구</strong> — R, Python, MATLAB, SQL, Git/GitHub, PsychoPy, 그리고 말도 안 되게 많은 터미널 탭.",
     "<strong>언어</strong> — 네 개 언어, 하나의 뇌: 중국어(모국어), 영어(IELTS 8.0), 한국어(TOPIK 6급), 일본어(JLPT N2).",

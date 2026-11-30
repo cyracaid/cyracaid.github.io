@@ -523,6 +523,7 @@
   .news-tag.poster { background: rgba(160,138,94,0.16); color: #8F7A4C; }
   .news-tag.side { background: rgba(90,150,150,0.14); color: #4A8484; }
   .news-tag.exchange { background: rgba(200,110,90,0.13); color: #B2503A; }
+  .news-tag.cert { background: rgba(108,124,160,0.15); color: #5A6B92; }
 
   /* Publication Cards — Unified Showcase Component */
   .pub-showcase {

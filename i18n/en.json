@@ -76,6 +76,12 @@
     "recent": [
       {
         "date": "Nov 2026",
+        "tagCls": "news-tag cert",
+        "tagText": "Certificate",
+        "body": "Completed the <strong>AYUI</strong> (Association of Yonsei Undergraduate Immunologists) program as part of the 2026 cohort — a participation certificate across all three cycles of the year, from the opening ceremony to the Cycle 4 paper presentations."
+      },
+      {
+        "date": "Nov 2026",
         "tagCls": "news-tag side",
         "tagText": "Side Quest",
         "body": "Started as a real-time Korean–English medical interpreter at <strong>The Peak Clinic</strong> (dermatology), Seoul — for part-time cash, and to help out a friend."
@@ -423,7 +429,7 @@
     "<strong>Gold stars</strong> — a Yonsei merit scholarship (twice!), a national second prize in a Peking University Chinese literature contest, and a fully funded semester at WashU.",
     "<strong>Field trips</strong> — sat in on therapy sessions and autism assessments at WashU's IDDRC; helped out as a teacher aide at the Central Institute for the Deaf.",
     "<strong>Good deeds</strong> — art-program volunteer at Artists First; wrote 80+ clinical-psychology entries for Baidu Encyclopedia; cheered a student from a rural, low-income family all the way into university (2021–2025).",
-    "<strong>Clubs</strong> — AYUI (immunology!), a book-and-wine society, and a poetry club whose name I can't print (똥동아리) 💩.",
+    "<strong>Clubs</strong> — AYUI (immunology!, 2026 cohort), a book-and-wine society, and a poetry club whose name I can't print (똥동아리) 💩.",
     "<strong>Methods</strong> — the nerdy toolbox: GLMM/HLM, NLP, meta-analysis, EMA, multimodal analysis, fNIRS, fMRI quality control, pupillometry preprocessing.",
     "<strong>Tools</strong> — R, Python, MATLAB, SQL, Git/GitHub, PsychoPy, and an unreasonable number of terminal tabs.",
     "<strong>Languages</strong> — four, one brain: Mandarin (native), English (IELTS 8.0), Korean (TOPIK 6), Japanese (JLPT N2).",
