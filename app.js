@@ -332,17 +332,6 @@ function renderHome() {
       <footer class="site-footer" id="site-footer"></footer>
     </div>`;
 
-  // Writing now lives in its own journal at /writing/ — the panel is a doorway.
-  const writing = `
-    <div class="section" id="writing">
-      ${header(d.writing && d.writing.title)}
-      <p class="writing__note">${(d.writing && d.writing.note) || ''}</p>
-      <a class="writing__door" href="/writing/">
-        <span class="writing__door-label">${(d.writing && d.writing.door) || 'Open the journal'}</span>
-        <span class="writing__door-meta">${(d.writing && d.writing.doorMeta) || ''}</span>
-      </a>
-    </div>`;
-
   const panel = (id, body, plainTitle) => {
     const it = plainTitle ? { title: plainTitle } : d.index.find((x) => x.id === id);
     const n = plainTitle ? '' : String(d.index.indexOf(it) + 1).padStart(2, '0');
@@ -360,7 +349,6 @@ function renderHome() {
     panel('research', research + selected + experience) +
     panel('background', education + beyond + skills) +
     panel('publications', publications + repos) +
-    panel('writing', writing) +
     panel('personal', personal) +
     panel('updates', news, d.updates);
   window.__photos = photos;
@@ -513,6 +501,13 @@ function handleRoute({ scroll = true } = {}) {
     document.body.classList.add('project-view');
     syncPanel('');
     if (scroll) window.scrollTo({ top: 0 });
+    return;
+  }
+
+  // Writing used to open a panel here; it is now a page of its own. Old
+  // bookmarks and links that still carry #writing go straight to the journal.
+  if (hash === '#writing') {
+    location.replace('/writing/');
     return;
   }
 

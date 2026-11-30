@@ -575,11 +575,6 @@
       "desc": "Papers, posters & projects"
     },
     {
-      "id": "writing",
-      "title": "Writing",
-      "desc": "Fiction & academic essays"
-    },
-    {
       "id": "personal",
       "title": "Personal",
       "desc": "Photographs & other interests"
@@ -603,11 +598,5 @@
     "posters": "Posters",
     "prep": "In preparation"
   },
-  "updates": "Recent updates",
-  "writing": {
-    "title": "Writing",
-    "note": "A reading archive of fiction, philosophy, cognitive science and anthropology.",
-    "door": "Open the journal",
-    "doorMeta": "6 pieces · EN / 中文 / 한국어"
-  }
+  "updates": "Recent updates"
 }

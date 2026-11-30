@@ -575,11 +575,6 @@
       "desc": "논문, 포스터, 프로젝트"
     },
     {
-      "id": "writing",
-      "title": "쓰기",
-      "desc": "소설과 학술 글"
-    },
-    {
       "id": "personal",
       "title": "개인",
       "desc": "사진과 그 밖의 관심사"
@@ -603,11 +598,5 @@
     "posters": "포스터",
     "prep": "준비 중"
   },
-  "updates": "최근 소식",
-  "writing": {
-    "title": "글쓰기",
-    "note": "소설, 철학, 인지과학, 인류학에 관한 읽기 아카이브.",
-    "door": "저널 열기",
-    "doorMeta": "여섯 편 · 한국어 / 中文 / English"
-  }
+  "updates": "최근 소식"
 }

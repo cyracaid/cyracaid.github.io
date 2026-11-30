@@ -575,11 +575,6 @@
       "desc": "论文、海报与项目"
     },
     {
-      "id": "writing",
-      "title": "写作",
-      "desc": "小说与学术论文"
-    },
-    {
       "id": "personal",
       "title": "个人",
       "desc": "摄影与其他兴趣"
@@ -603,11 +598,5 @@
     "posters": "海报",
     "prep": "撰写中"
   },
-  "updates": "最近动态",
-  "writing": {
-    "title": "写作",
-    "note": "一个关于小说、哲学、认知科学与人类学的阅读档案。",
-    "door": "进入刊物",
-    "doorMeta": "六篇 · 中文 / English / 한국어"
-  }
+  "updates": "最近动态"
 }
