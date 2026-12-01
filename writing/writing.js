@@ -314,7 +314,7 @@
       // names the language it was written in.
       var tr = translationOf(w, lang);
       var title = (tr && tr.title) || w.title;
-      var subtitle = (tr && tr.subtitle) || w.subtitle;
+      var subtitle = tr ? (tr.subtitle || '') : (w.subtitle || '');
       var titleLang = (tr && tr.titleLang) || orig;
       var longTitle = String(title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
@@ -478,14 +478,17 @@
       var words = fieldOf(work, tr, 'words');
       if (words) metaBits.push(words);
       var titleText = (tr && tr.title) || work.title;
+      // A translation without a subtitle of its own must not borrow the
+      // original's — for a piece whose subtitle is its English title, that
+      // printed the same sentence twice.
+      var subtitle = tr ? (tr.subtitle || '') : (work.subtitle || '');
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
           '<a href="../archive/">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
         '<h1 class="article-title"' + longTitle + '>' + esc(titleText) + '</h1>' +
-        (((tr && tr.subtitle) || work.subtitle)
-          ? '<p class="article-sub">' + esc((tr && tr.subtitle) || work.subtitle) + '</p>' : '') +
+        (subtitle ? '<p class="article-sub">' + esc(subtitle) + '</p>' : '') +
         '<div class="article-meta">' + metaBits.join('<span class="dot">·</span>') + '</div>' +
         (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
     }
