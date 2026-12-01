@@ -309,18 +309,21 @@
     host.innerHTML = shown.map(function (w) {
       var n = works.indexOf(w) + 1;
       var orig = w.originalLang || w.language;
-      // The row keeps its original title, but the subtitle is the one line that
-      // can follow the reader's language when a translation exists.
+      // In a language that has a published translation, the whole row speaks it:
+      // title, subtitle, and the serif that title is set in. The kicker still
+      // names the language it was written in.
       var tr = translationOf(w, lang);
+      var title = (tr && tr.title) || w.title;
       var subtitle = (tr && tr.subtitle) || w.subtitle;
-      var longTitle = String(w.title || '').length > 60 ? ' data-long' : '';
+      var titleLang = (tr && tr.titleLang) || orig;
+      var longTitle = String(title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
-        '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
+        '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(titleLang) + '">' +
           '<span class="work__n">' + String(n).padStart(2, '0') + '</span>' +
           '<span class="work__body">' +
             '<span class="work__kicker">' + esc(catLabel(w.category)) + ' · ' +
               esc(langLabel(orig)) + '</span>' +
-            '<h2 class="work__title"' + longTitle + '>' + esc(w.title) + '</h2>' +
+            '<h2 class="work__title"' + longTitle + '>' + esc(title) + '</h2>' +
             (subtitle ? '<span class="work__sub">' + esc(subtitle) + '</span>' : '') +
           '</span>' +
           '<span class="work__year">' + esc(w.year) + '</span>' +
