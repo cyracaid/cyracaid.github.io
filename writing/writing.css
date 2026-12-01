@@ -7,6 +7,8 @@
   /* Same signature as the main site: a mauve page, olive second surface, and
      chartreuse only where a mark belongs. */
   --bg:        #E8E2E6;
+  /* one seamless grain tile, the same paper as the main site */
+  --grain:     url("../assets/paper-grain.webp");
   --ink:       #484047;
   --ink-soft:  #6A5E66;
   --rule:      rgba(72, 64, 71, .18);
@@ -36,7 +38,12 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+  background-image: var(--grain);
+  background-size: 256px 256px;
+}
 
 body {
   margin: 0;
@@ -1140,3 +1147,4 @@ html[data-alang="ko"] .article-body blockquote {
   * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   .progress { display: none; }
 }
+
