@@ -1713,3 +1713,51 @@ body.project-view .top-nav { display: flex; }
   .nb { white-space: nowrap; }
   .home { overflow-x: clip; }
   .hero__portrait .deco-rose { right: -18px; }
+
+  /* ---- editions: one publication, three settings ------------------------- */
+  /* Chinese reads a little larger and looser than the Latin page; Korean sits
+     between the two. Sizes are matched optically, not numerically. */
+  html[lang^="zh"] body {
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+  }
+  html[lang^="zh"] .hero__title,
+  html[lang^="zh"] .index__title,
+  html[lang^="zh"] .section-title,
+  html[lang^="zh"] .section-title-lg,
+  html[lang^="zh"] .panel__title,
+  html[lang^="zh"] .xp__org,
+  html[lang^="zh"] .sel-title {
+    font-family: var(--font-display-zh);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  html[lang^="zh"] .index__desc,
+  html[lang^="zh"] .sel-blurb,
+  html[lang^="zh"] .hero__sub,
+  html[lang^="zh"] .xp__what { letter-spacing: 0.01em; }
+
+  html[lang="ko"] body {
+    font-family: 'Pretendard', 'Inter', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
+  }
+  html[lang="ko"] .hero__title,
+  html[lang="ko"] .index__title,
+  html[lang="ko"] .section-title,
+  html[lang="ko"] .section-title-lg,
+  html[lang="ko"] .panel__title,
+  html[lang="ko"] .xp__org,
+  html[lang="ko"] .sel-title {
+    font-family: var(--font-display-ko);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.0em;
+  }
+  html[lang="ko"] .index__desc,
+  html[lang="ko"] .sel-blurb,
+  html[lang="ko"] .hero__sub,
+  html[lang="ko"] .xp__what { letter-spacing: -0.005em; }

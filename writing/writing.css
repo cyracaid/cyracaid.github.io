@@ -943,14 +943,14 @@ html[data-alang="ko"] .article-title {
 html[data-alang="zh"] .article-body p {
   font-family: var(--cn-body);
   font-size: 19.5px;
-  line-height: 1.95;
+  line-height: 1.85;
   letter-spacing: .012em;
   margin-bottom: 1.3em;
 }
 html[data-alang="ko"] .article-body p {
   font-family: var(--ko-body);
   font-size: 19px;
-  line-height: 1.9;
+  line-height: 1.8;
   letter-spacing: .004em;
   word-break: keep-all;
   overflow-wrap: anywhere;

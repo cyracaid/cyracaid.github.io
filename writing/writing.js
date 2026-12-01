@@ -80,13 +80,24 @@
     }
   };
 
+  /* 'cn' is the home page's spelling of Chinese; accept both, and read the
+     choice made there so the journal opens in the same language. */
+  function normalizeLang(code) {
+    if (code === 'cn' || code === 'zh-CN' || code === 'zh-cn') return 'zh';
+    return code;
+  }
+
   function resolveLang() {
     var codes = ['en', 'zh', 'ko'];
     var fromUrl = '';
     try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    fromUrl = normalizeLang(fromUrl);
     if (codes.indexOf(fromUrl) !== -1) return fromUrl;
     var stored = '';
-    try { stored = localStorage.getItem('writing-ui-lang'); } catch (e) {}
+    try {
+      stored = localStorage.getItem('writing-ui-lang') || localStorage.getItem('site-lang');
+    } catch (e) {}
+    stored = normalizeLang(stored);
     if (codes.indexOf(stored) !== -1) return stored;
     var nav = (typeof navigator !== 'undefined' && navigator.language || '').toLowerCase();
     if (nav.indexOf('zh') === 0) return 'zh';
@@ -95,6 +106,11 @@
   }
 
   var lang = resolveLang();
+  // Whatever edition opened, remember it: the home page reads the same choice.
+  try {
+    localStorage.setItem('writing-ui-lang', lang);
+    localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
+  } catch (e) {}
 
   function t(key, vars) {
     var s = (UI[lang] || UI.en)[key];
@@ -200,7 +216,10 @@
         b.addEventListener('click', function () {
           if (b.dataset.lang === lang) return;
           lang = b.dataset.lang;
-          try { localStorage.setItem('writing-ui-lang', lang); } catch (e) {}
+          try {
+            localStorage.setItem('writing-ui-lang', lang);
+            localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
+          } catch (e) {}
           Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
             x.setAttribute('aria-pressed', String(x.dataset.lang === lang));
           });
@@ -541,7 +560,10 @@
             var target = back.getAttribute('data-read-original');
             if (!target || target === lang) return;
             lang = target;
-            try { localStorage.setItem('writing-ui-lang', lang); } catch (e) {}
+            try {
+            localStorage.setItem('writing-ui-lang', lang);
+            localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
+          } catch (e) {}
             var sw = document.getElementById('langswitch');
             if (sw) {
               Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {

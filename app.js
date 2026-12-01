@@ -52,14 +52,24 @@ async function loadLang(code) {
 
 /* ------------------------------------------------------------- language --- */
 
+/* The journal spells Chinese 'zh'; the home page spells it 'cn'. Both read
+   each other's choice so a language picked on one side carries to the other. */
+function fromJournal(code) {
+  return code === 'zh' ? 'cn' : code;
+}
+
 function resolveLang() {
   const codes = state.langs.map((l) => l.code);
   const fromUrl = new URLSearchParams(location.search).get('lang');
   if (codes.includes(fromUrl)) return fromUrl;
+  if (codes.includes(fromJournal(fromUrl))) return fromJournal(fromUrl);
 
   let stored = null;
-  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { /* private mode */ }
+  try {
+    stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('writing-ui-lang');
+  } catch (e) { /* private mode */ }
   if (codes.includes(stored)) return stored;
+  if (codes.includes(fromJournal(stored))) return fromJournal(stored);
 
   const nav = (navigator.language || '').toLowerCase();
   if (nav.startsWith('zh') && codes.includes('cn')) return 'cn';
@@ -72,7 +82,10 @@ async function setLang(code, { push = true } = {}) {
   const over = await loadLang(code);
   state.data = code === DEFAULT_LANG ? state.base : merge(state.base, over);
 
-  try { localStorage.setItem(STORAGE_KEY, code); } catch (e) { /* ignore */ }
+  try {
+    localStorage.setItem(STORAGE_KEY, code);
+    localStorage.setItem('writing-ui-lang', code === 'cn' ? 'zh' : code);
+  } catch (e) { /* ignore */ }
 
   if (push) {
     // Language lives in the query string, so it survives every hash route
