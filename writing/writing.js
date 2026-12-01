@@ -314,7 +314,7 @@
       // names the language it was written in.
       var tr = translationOf(w, lang);
       var title = (tr && tr.title) || w.title;
-      var subtitle = tr ? (tr.subtitle || '') : (w.subtitle || '');
+      var subtitle = (tr && tr.subtitle != null) ? tr.subtitle : (w.subtitle || '');
       var titleLang = (tr && tr.titleLang) || orig;
       var longTitle = String(title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
@@ -324,7 +324,7 @@
             '<span class="work__kicker">' + esc(catLabel(w.category)) + ' · ' +
               esc(langLabel(orig)) + '</span>' +
             '<h2 class="work__title"' + longTitle + '>' + esc(title) + '</h2>' +
-            (subtitle ? '<span class="work__sub">' + esc(subtitle) + '</span>' : '') +
+            (subtitle ? '<span class="work__sub">' + esc(subtitle).replace(/\n/g, '<br>') + '</span>' : '') +
           '</span>' +
           '<span class="work__year">' + esc(w.year) + '</span>' +
         '</a>' +
@@ -462,7 +462,7 @@
 
     document.documentElement.dataset.alang = alang;
     setDocLang(shown);
-    document.title = ((tr && tr.title) || work.title) + ' — Cai Dong';
+    document.title = ((tr && (tr.docTitle || tr.title)) || work.title) + ' — Cai Dong';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', fieldOf(work, tr, 'blurb'));
 
@@ -481,14 +481,14 @@
       // A translation without a subtitle of its own must not borrow the
       // original's — for a piece whose subtitle is its English title, that
       // printed the same sentence twice.
-      var subtitle = tr ? (tr.subtitle || '') : (work.subtitle || '');
+      var subtitle = (tr && tr.subtitle != null) ? tr.subtitle : (work.subtitle || '');
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
           '<a href="../archive/">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
         '<h1 class="article-title"' + longTitle + '>' + esc(titleText) + '</h1>' +
-        (subtitle ? '<p class="article-sub">' + esc(subtitle) + '</p>' : '') +
+        (subtitle ? '<p class="article-sub">' + esc(subtitle).replace(/\n/g, '<br>') + '</p>' : '') +
         '<div class="article-meta">' + metaBits.join('<span class="dot">·</span>') + '</div>' +
         (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
     }

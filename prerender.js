@@ -251,7 +251,7 @@ server.listen(0, async () => {
       '</div>' +
       '<h1 class="article-title"' + (String(work.title).length > 60 ? ' data-long' : '') + '>' +
         esc(work.title) + '</h1>' +
-      (work.subtitle ? '<p class="article-sub">' + esc(work.subtitle) + '</p>' : '') +
+      (work.subtitle ? '<p class="article-sub">' + esc(work.subtitle).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div class="article-meta">' + metaBits.map(esc).join('<span class="dot">·</span>') + '</div>' +
       (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
 
