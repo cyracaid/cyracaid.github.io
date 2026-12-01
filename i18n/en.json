@@ -178,82 +178,68 @@
   },
   "experience": [
     {
-      "org": "Embodied Computation Group, Aarhus University & Cambridge Psychiatry",
+      "org": "Embodied Computation Group",
+      "affil": "Aarhus University · Cambridge Psychiatry",
       "url": "https://www.the-ecg.org/",
-      "date": "Oct 2026 – Present",
-      "role": "Research Intern (remote); PI: Micah Allen, Ph.D.",
-      "bullets": [
-        "Contributing to an online interoception task with webcam-based heart-rate estimation, and developing a pilot that pairs physiological estimates with participants’ descriptions of recalled experiences."
-      ]
+      "date": "Oct 2026 —",
+      "with": "With Micah Allen",
+      "what": "Developing an online interoception task that pairs webcam-based heart-rate estimates with descriptions of recalled experiences."
     },
     {
       "org": "Stanford Psychophysiology Lab",
+      "affil": "Stanford University",
       "url": "https://spl.stanford.edu/",
-      "date": "Oct 2025 – Present",
-      "role": "Research Assistant; PIs: James Gross, Ph.D.; mentored by Maia ten Brink, Ph.D.",
-      "bullets": [
-        "Built <strong>sleepcleanr</strong>, an R package that turns messy sleep-diary data into clean, auditable records (10,000+ entries and counting).",
-        "Reading widely on interoception, psychophysiology, and emotion."
-      ]
+      "date": "Oct 2025 —",
+      "with": "With Maia ten Brink",
+      "what": "Building sleepcleanr, an R package for cleaning self-reported sleep data while preserving a transparent audit trail."
     },
     {
-      "org": "Department of Psychiatry, Penn Medicine, University of Pennsylvania",
+      "org": "Department of Psychiatry, Penn Medicine",
+      "affil": "University of Pennsylvania",
       "url": "https://www.med.upenn.edu/apps/faculty/index.php/g275/p9830738",
-      "date": "Nov 2025 – Apr 2026; Sep 2026 – Present",
-      "role": "Research Intern (remote); mentored by Tao Lin, Ph.D.",
-      "bullets": [
-        "Building a pipeline that has AI score how therapists connect with clients in teletherapy — and checking how far we can trust it.",
-        "Replicating a published study along the way, and fixing a confound in it."
-      ]
+      "date": "Nov 2025 – Apr 2026 · Sep 2026 —",
+      "with": "With Tao Lin",
+      "what": "Developing a pipeline for multimodal AI assessment of therapists’ interpersonal skills, examining what model predictions capture beyond observer ratings."
     },
     {
-      "org": "Clinical Neuroscience of Anxiety and Depression (CAD) Lab, Yonsei University",
+      "org": "Clinical Neuroscience of Anxiety and Depression Lab",
+      "affil": "Yonsei University",
       "url": "https://www.jhurlab.org/",
-      "date": "May 2026 – Present",
-      "role": "Research Assistant; PI: Juyoen Hur, Ph.D.",
-      "bullets": [
-        "Helping with fMRI studies on anxiety and depression, mostly data quality checks and preprocessing.",
-        "Side project on misophonia: is it about how the brain registers a sound, or how it feels about it?"
-      ]
+      "date": "May 2026 —",
+      "with": "With Juyoen Hur",
+      "what": "Working on fMRI quality control and preprocessing, alongside a side project exploring the relationship between sound processing and misophonia."
     },
     {
       "org": "Shanghai AI Laboratory",
+      "affil": "AI4BioSci · SciForge",
       "url": "https://github.com/AGI4Sci/SciForge",
-      "date": "May 2026 – Present",
-      "role": "AI4BioSci / SciForge Research Assistant; PI: Zhangyang Gao, Ph.D.",
-      "bullets": [
-        "Helping build and test an open-source platform that keeps humans in the loop when AI agents do research.",
-        "Added DeepSeek as a new agent runtime, and designed how the system tracks evidence and decides what people should review."
-      ]
+      "date": "May 2026 —",
+      "with": "",
+      "what": "Contributing to an open-source scientific-agent platform, with a focus on evidence tracking, agent verification, and human review."
     },
     {
-      "org": "Speech & Hearing Lab, Washington University in St. Louis",
+      "org": "Speech & Hearing Lab",
+      "affil": "Washington University in St. Louis",
       "url": "",
       "date": "Jan 2025 – Jun 2026",
-      "role": "Research Assistant; PIs: Mitchell Sommers, Ph.D.; Joe Barcroft, Ph.D.",
-      "bullets": [
-        "Built an IPA-based scheme to measure how hard English words are to learn.",
-        "Helped run a vocabulary-learning experiment: recorded stimuli, tested participants, checked the stats."
-      ]
+      "with": "With Mitchell Sommers and Joe Barcroft",
+      "what": "Studying vocabulary learning and language processing, from stimulus recording and experimental design to statistical analysis."
     },
     {
-      "org": "Social Psychology Lab, Zhejiang University of Science and Technology",
+      "org": "Social Psychology Lab",
+      "affil": "Zhejiang University of Science and Technology",
       "url": "https://www.researchgate.net/lab/Sijing-Chen-Lab/",
       "date": "Jul 2023 – Jun 2026",
-      "role": "Long-Term Research Assistant; PI: Sijing Chen, Ph.D.",
-      "bullets": [
-        "Ran the stats behind studies on inequality, AI attitudes, and pro-environmental behavior — two of them now published."
-      ]
+      "with": "With Sijing Chen",
+      "what": "Running the statistics behind studies on inequality, attitudes toward AI and pro-environmental behaviour — two of them now published."
     },
     {
-      "org": "Brain and Mind Institute, The Chinese University of Hong Kong",
+      "org": "Brain and Mind Institute",
+      "affil": "The Chinese University of Hong Kong",
       "url": "",
       "date": "Jun 2024 – Aug 2024",
-      "role": "Research Assistant; PI: Xin Zhou, Ph.D.",
-      "bullets": [
-        "Helped with fNIRS hyperscanning experiments (two brains, one conversation) and learned inter-brain analysis.",
-        "Presented a poster on neural fatigue from listening in noise."
-      ]
+      "with": "With Xin Zhou",
+      "what": "Running fNIRS hyperscanning sessions — two people, one conversation — and learning the inter-brain analysis that follows."
     }
   ],
   "education": [

@@ -178,82 +178,68 @@
   },
   "experience": [
     {
-      "org": "具身计算组，奥胡斯大学与剑桥大学精神病学系",
+      "org": "具身计算组",
+      "affil": "奥胡斯大学 · 剑桥大学精神病学系",
       "url": "https://www.the-ecg.org/",
-      "date": "2026 年 10 月 – 至今",
-      "role": "研究实习生（远程）；PI: Micah Allen, Ph.D.",
-      "bullets": [
-        "参与一个基于网络摄像头估计心率的在线内感受任务，并开发一个预实验，将生理估计与参与者对回忆经历的描述配对。"
-      ]
+      "date": "2026 年 10 月 —",
+      "with": "与 Micah Allen",
+      "what": "开发一个在线内感受任务：把网络摄像头估计的心率，与参与者对回忆经历的描述配对。"
     },
     {
       "org": "斯坦福心理生理学实验室",
+      "affil": "斯坦福大学",
       "url": "https://spl.stanford.edu/",
-      "date": "2025 年 10 月 – 至今",
-      "role": "研究助理；PI: James Gross, Ph.D.；导师: Maia ten Brink, Ph.D.",
-      "bullets": [
-        "做了 <strong>sleepcleanr</strong>：一个 R 包，能把乱糟糟的睡眠日记数据整理成干净、可追溯的记录（已处理 1 万多条）。",
-        "同时大量阅读内感受、心理生理学和情绪方面的文献。"
-      ]
+      "date": "2025 年 10 月 —",
+      "with": "与 Maia ten Brink",
+      "what": "做 sleepcleanr——一个清理自陈睡眠日记、同时保留可追溯审计痕迹的 R 包。"
     },
     {
-      "org": "宾夕法尼亚大学医学院（Penn Medicine）精神医学系",
+      "org": "宾夕法尼亚大学医学院精神医学系",
+      "affil": "宾夕法尼亚大学",
       "url": "https://www.med.upenn.edu/apps/faculty/index.php/g275/p9830738",
-      "date": "2025 年 11 月 – 2026 年 4 月；2026 年 9 月 – 至今",
-      "role": "研究实习生（远程）；导师: Tao Lin, Ph.D.",
-      "bullets": [
-        "搭了一条流水线，让 AI 给远程治疗里治疗师与来访者的互动打分，再检验这个分数到底能信几分。",
-        "顺便复现了一项已发表的研究，还修掉了原研究里的一个混淆因素。"
-      ]
+      "date": "2025 年 11 月 – 2026 年 4 月 · 2026 年 9 月 —",
+      "with": "与 Tao Lin",
+      "what": "搭建一条多模态 AI 评估治疗师人际技能的流程，考察模型预测在观察者评分之外还能捕捉到什么。"
     },
     {
-      "org": "焦虑与抑郁临床神经科学（CAD）实验室，延世大学",
+      "org": "焦虑与抑郁临床神经科学实验室",
+      "affil": "延世大学",
       "url": "https://www.jhurlab.org/",
-      "date": "2026 年 5 月 – 至今",
-      "role": "研究助理；PI: Juyoen Hur, Ph.D.",
-      "bullets": [
-        "参与焦虑与抑郁的 fMRI 研究，主要做数据质量检查和预处理。",
-        "还有个自己的小项目：恐音症（misophonia）到底是大脑对声音的「接收」出了问题，还是对声音的「感受」出了问题？"
-      ]
+      "date": "2026 年 5 月 —",
+      "with": "与 Juyoen Hur",
+      "what": "参与 fMRI 的质量检查与预处理，另有一个小课题：声音加工与恐音症之间的关系。"
     },
     {
       "org": "上海人工智能实验室",
+      "affil": "AI4BioSci · SciForge",
       "url": "https://github.com/AGI4Sci/SciForge",
-      "date": "2026 年 5 月 – 至今",
-      "role": "AI4BioSci / SciForge 研究助理；PI: Zhangyang Gao, Ph.D.",
-      "bullets": [
-        "参与搭建和测试一个开源平台，让 AI 智能体做科研时始终有人把关。",
-        "把 DeepSeek 接进来当作新的智能体运行环境，还设计了系统怎么追踪证据、哪些环节要交给人来审。"
-      ]
+      "date": "2026 年 5 月 —",
+      "with": "",
+      "what": "参与一个开源科学智能体平台，关注证据追踪、智能体验证与人工复核。"
     },
     {
-      "org": "言语与听力实验室，华盛顿大学圣路易斯分校",
+      "org": "言语与听觉实验室",
+      "affil": "圣路易斯华盛顿大学",
       "url": "",
       "date": "2025 年 1 月 – 2026 年 6 月",
-      "role": "研究助理；PI: Mitchell Sommers, Ph.D.; Joe Barcroft, Ph.D.",
-      "bullets": [
-        "用 IPA 设计了一套方法，衡量英语单词有多难学。",
-        "参与词汇学习实验：录刺激音频、带被试做实验、核对统计结果。"
-      ]
+      "with": "与 Mitchell Sommers、Joe Barcroft",
+      "what": "研究词汇学习与语言加工，从刺激录制、实验设计一直做到统计分析。"
     },
     {
-      "org": "社会心理学实验室，浙江科技大学",
+      "org": "社会心理学实验室",
+      "affil": "浙江科技学院",
       "url": "https://www.researchgate.net/lab/Sijing-Chen-Lab/",
       "date": "2023 年 7 月 – 2026 年 6 月",
-      "role": "长期研究助理；PI: Sijing Chen, Ph.D.",
-      "bullets": [
-        "负责几项研究背后的统计分析，主题包括不平等、对 AI 的态度和环保行为，其中两篇已经发表。"
-      ]
+      "with": "与 Sijing Chen",
+      "what": "负责不平等、AI 态度与亲环境行为研究中的统计工作——其中两篇已经发表。"
     },
     {
-      "org": "脑与心智研究所，香港中文大学",
+      "org": "脑与心智研究所",
+      "affil": "香港中文大学",
       "url": "",
       "date": "2024 年 6 月 – 2024 年 8 月",
-      "role": "研究助理；PI: Xin Zhou, Ph.D.",
-      "bullets": [
-        "参与 fNIRS 超扫描实验（两个大脑，一场对话），顺便学了脑间同步分析。",
-        "还做了一张关于噪声中听觉神经疲劳的海报。"
-      ]
+      "with": "与 Xin Zhou",
+      "what": "参与 fNIRS 超扫描实验（两个大脑、一段对话），并学习随后的脑间同步分析。"
     }
   ],
   "education": [

@@ -221,15 +221,14 @@ function renderHome() {
     <div class="section" id="experience">
       ${header(s.experience)}
       ${d.experience.map((e) => `
-        <div class="entry">
-          <div class="entry-header">
-            <span class="entry-org">${e.url
-              ? `<a href="${attr(e.url)}" target="_blank" rel="noopener">${e.org}</a>` : e.org}</span>
-            <span class="entry-date">${e.date}</span>
-          </div>
-          <div class="entry-role">${e.role}</div>
-          <ul class="entry-bullets">${e.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
-        </div>`).join('')}
+        <article class="xp">
+          <h3 class="xp__org">${e.url
+            ? `<a href="${attr(e.url)}" target="_blank" rel="noopener">${e.org}</a>` : e.org}</h3>
+          <p class="xp__when">${e.date}</p>
+          ${e.affil ? `<p class="xp__affil">${e.affil}</p>` : ''}
+          ${e.with ? `<p class="xp__with">${e.with}</p>` : ''}
+          ${e.what ? `<p class="xp__what">${e.what}</p>` : ''}
+        </article>`).join('')}
     </div>`;
 
   const education = `
