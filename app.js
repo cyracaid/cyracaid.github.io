@@ -600,9 +600,9 @@ function makeNameListenable(d) {
   btn.title = label;
   btn.setAttribute('aria-label', label);
   btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' +
-    '<rect x="2.4" y="6.2" width="1.6" height="3.6" rx=".8"/>' +
-    '<rect x="7.2" y="3.4" width="1.6" height="9.2" rx=".8"/>' +
-    '<rect x="12" y="5.4" width="1.6" height="5.2" rx=".8"/></svg>';
+    '<rect x="2.2" y="5.9" width="1.9" height="4.2" rx=".95"/>' +
+    '<rect x="7.05" y="3" width="1.9" height="10" rx=".95"/>' +
+    '<rect x="11.9" y="5.1" width="1.9" height="5.8" rx=".95"/></svg>';
   el.appendChild(btn);
 
   btn.addEventListener('click', () => {

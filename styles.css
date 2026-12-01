@@ -1342,15 +1342,15 @@ body.project-view .top-nav { display: flex; }
     width: 20px;
     height: 20px;
     margin-left: 8px;
-    vertical-align: -0.14em;
+    vertical-align: -0.1em;
     cursor: pointer;
     opacity: 0.45;
     border-radius: 2px;
     transition: opacity 0.2s ease;
   }
-  .name-listen:hover { opacity: 0.85; }
-  .name-listen:focus-visible { opacity: 0.85; outline: 1px solid var(--accent); outline-offset: 3px; }
-  .name-listen svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+  .name-listen:hover { opacity: 0.8; }
+  .name-listen:focus-visible { opacity: 0.8; outline: 1px solid var(--accent); outline-offset: 3px; }
+  .name-listen svg { width: 15px; height: 15px; display: block; fill: currentColor; }
   .name-listen rect { transform-box: fill-box; transform-origin: 50% 50%; }
   .name-listen.playing rect { animation: nameWave 900ms ease-in-out infinite; }
   .name-listen.playing rect:nth-child(2) { animation-delay: 120ms; }
