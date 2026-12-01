@@ -15,7 +15,10 @@
   --index-w:   820px;
   --pad:       64px;
 
-  --en-head:   'EB Garamond', 'Times New Roman', serif;
+  /* Song for CJK inside a Latin-set title: 幻夢 should be set, not dropped into
+     whatever the system picks for a fallback. The system Song face comes first
+     because the webfont may be unreachable. */
+  --en-head:   'EB Garamond', 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', 'Times New Roman', serif;
   --en-body:   'Source Serif 4', 'Source Serif Pro', Georgia, serif;
   --cn-body:   'Noto Serif SC', 'Songti SC', 'STSong', serif;
   --ko-body:   'Noto Serif KR', 'Apple SD Gothic Neo', 'Nanum Myeongjo', serif;

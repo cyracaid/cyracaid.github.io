@@ -86,7 +86,7 @@ window.WORKS = [
     /* One paper, three titles. The archive and the reading page pick the row
        for the reader's interface language. */
     titles: {
-      en: 'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
+      en: 'Parallel Dreams (幻夢): Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
       zh: '平行幻夢：禅、华严哲学与作为世俗化方便的八字',
       ko: '평행의 환몽（幻夢）: 선(禪)과 화엄 철학, 그리고 세속화된 방편으로서의 사주'
     },
@@ -239,7 +239,7 @@ translation('2022', '2022.en.md', '2022', {
 translation(
   'seon-bulgyo',
   'seon-bulgyo.en.md',
-  'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
+  'Parallel Dreams (幻夢): Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
   {
     subtitle: 'On Where Language Halts and Secularized Upāya'
   }
