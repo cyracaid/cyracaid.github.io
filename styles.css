@@ -1404,11 +1404,22 @@ body.project-view .top-nav { display: flex; }
     max-width: 14em;
   }
   .hero__title em { font-style: italic; }
+  /* The two phrases that carry the argument, ruled in chartreuse: a 2px line
+     set just below the baseline, the way a proofreader would mark them. */
   .hero__accent {
-    background: linear-gradient(transparent 58%, var(--lavender) 58%, var(--lavender) 92%, transparent 92%);
-    padding-inline: 0.06em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+    background: none;
+    text-decoration: underline;
+    text-decoration-color: var(--chartreuse);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+    text-decoration-skip-ink: auto;
+    -webkit-text-decoration-color: var(--chartreuse);
+    -webkit-text-decoration-skip-ink: auto;
+  }
+  /* CJK sits on a different baseline; the rule comes in a touch closer */
+  html[lang^="zh"] .hero__accent,
+  html[lang="ko"] .hero__accent {
+    text-underline-offset: 0.12em;
   }
   .hero__fields {
     font-family: var(--font-mono);
