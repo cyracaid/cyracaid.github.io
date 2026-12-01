@@ -91,7 +91,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@300;400&family=Inter:wght@350;400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8965f628">
+<link rel="stylesheet" href="styles.css?v=3776e70c">
 <noscript><style>
   /* Without JavaScript the drawers cannot open, so they are simply laid out
      one after another and the index links become plain anchors. */
@@ -135,13 +135,13 @@
     <div class="hero__portrait">
       <div class="photo-frame">
       <div class="photo-carousel" id="photo-carousel">
-        <div class="carousel-track" id="carousel-track">
-          <img class="carousel-slide" src="assets/portrait-main.jpg?v=2" alt="Cai (“Cyra”) Dong">
-          <img class="carousel-slide" src="assets/smile-frame.jpg" alt="Cai (“Cyra”) Dong smiling">
+        <img class="photo-under" id="photo-under" alt="" aria-hidden="true">
+        <div class="photo-flip" id="photo-flip">
+          <img class="photo-face" id="photo-front" src="assets/portrait-main.jpg?v=2" alt="Cai (“Cyra”) Dong">
+          <img class="photo-face photo-face--back" id="photo-back" src="assets/smile-frame.jpg" alt="Cai (“Cyra”) Dong smiling">
         </div>
-        <button class="carousel-btn carousel-prev" id="carousel-prev" type="button">‹</button>
-        <button class="carousel-btn carousel-next" id="carousel-next" type="button">›</button>
-        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="photo-hit photo-hit--prev" type="button" data-photo="prev" aria-label="Previous photo"></button>
+        <button class="photo-hit photo-hit--next" type="button" data-photo="next" aria-label="Next photo"></button>
       </div>
         <img class="deco deco-rose" src="assets/deco-rose.webp?v=20261011b" alt="" aria-hidden="true" decoding="async">
       </div>
@@ -548,6 +548,6 @@
   <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
 </div>
 
-<script src="app.js?v=ea127ea8"></script>
+<script src="app.js?v=0031e1ec"></script>
 </body>
 </html>

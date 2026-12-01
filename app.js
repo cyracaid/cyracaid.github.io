@@ -121,8 +121,9 @@ function renderChrome() {
   makeNameListenable(d);
   $('#sb-affil').textContent = d.profile.affiliation;
   renderHero(d.hero);
-  $('#carousel-prev').setAttribute('aria-label', d.a11y.prevPhoto);
-  $('#carousel-next').setAttribute('aria-label', d.a11y.nextPhoto);
+  document.querySelectorAll('.photo-hit').forEach((b) => {
+    b.setAttribute('aria-label', b.dataset.photo === 'prev' ? d.a11y.prevPhoto : d.a11y.nextPhoto);
+  });
 }
 
 function renderHero(h) {
@@ -407,7 +408,7 @@ function renderAll() {
   renderChrome();
   renderHome();
   renderFooter();
-  initCarousel();
+  initPhotoTurn();
 }
 
 /* -------------------------------------------------------------- routing --- */
@@ -534,38 +535,89 @@ function handleRoute({ scroll = true } = {}) {
   }
 }
 
-/* ------------------------------------------------------------- carousel --- */
+/* --------------------------------------------------------- photo turning --- */
+/* One photograph inside a fixed frame. The left half turns to the previous
+   picture, the right half to the next; the sheet rotates 180° about Y and the
+   next image is already on its back, so the swap happens edge-on. No arrows,
+   no dots: the photograph is the control. */
 
-let currentSlide = 0;
+function initPhotoTurn() {
+  const stage = $('#photo-carousel');
+  const flip = $('#photo-flip');
+  const front = $('#photo-front');
+  const back = $('#photo-back');
+  const under = $('#photo-under');
+  if (!stage || !flip || !front || !back) return;
 
-function goToSlide(n) {
-  const track = $('#carousel-track');
-  const dots = $('#carousel-dots');
-  if (!track) return;
-  const slides = track.querySelectorAll('.carousel-slide');
-  if (!slides.length) return;
-  if (n < 0) n = slides.length - 1;
-  if (n >= slides.length) n = 0;
-  currentSlide = n;
-  track.style.transform = `translateX(-${n * 100}%)`;
-  if (dots) dots.querySelectorAll('.carousel-dot')
-    .forEach((d, i) => d.classList.toggle('active', i === n));
-}
+  const photos = [
+    { src: front.getAttribute('src'), alt: front.getAttribute('alt') || '' },
+    { src: back.getAttribute('src'), alt: back.getAttribute('alt') || '' },
+  ].filter((p) => p.src);
+  if (photos.length < 2) return;
 
-function initCarousel() {
-  const track = $('#carousel-track');
-  const dots = $('#carousel-dots');
-  if (!track || !dots || dots.childElementCount) return;
-  const slides = track.querySelectorAll('.carousel-slide');
-  if (slides.length < 2) return;
-  dots.innerHTML = '';
-  slides.forEach((_, i) => {
-    const dot = document.createElement('span');
-    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    dot.addEventListener('click', () => goToSlide(i));
-    dots.appendChild(dot);
+  // Touch screens and reduced-motion readers get a cross-fade instead.
+  const calm = !!(window.matchMedia &&
+    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+     window.matchMedia('(hover: none)').matches));
+
+  let index = 0;
+  let busy = false;
+
+  function settle() {
+    flip.style.transition = 'none';
+    front.src = photos[index].src;
+    front.alt = photos[index].alt;
+    flip.style.transform = '';
+    void flip.offsetWidth;           // flush the reset before transitions return
+    flip.style.transition = '';
+    back.alt = '';
+    if (under) { stage.classList.remove('is-turning'); under.removeAttribute('src'); }
+    busy = false;
+  }
+
+  function turn(step) {
+    if (busy) return;
+    const next = (index + step + photos.length) % photos.length;
+    if (next === index) return;
+    busy = true;
+
+    if (calm) {
+      front.style.transition = 'opacity 200ms ease';
+      front.style.opacity = '0';
+      window.setTimeout(() => {
+        index = next;
+        front.src = photos[index].src;
+        front.alt = photos[index].alt;
+        front.style.opacity = '1';
+        window.setTimeout(() => { front.style.transition = ''; busy = false; }, 220);
+      }, 200);
+      return;
+    }
+
+    back.src = photos[next].src;
+    back.alt = photos[next].alt;
+    if (under) { under.src = photos[next].src; stage.classList.add('is-turning'); }
+    flip.style.transform = step > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+    index = next;
+
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      flip.removeEventListener('transitionend', onEnd);
+      settle();
+    };
+    const onEnd = (e) => { if (e.propertyName === 'transform') done(); };
+    flip.addEventListener('transitionend', onEnd);
+    window.setTimeout(done, 900);    // in case transitionend never arrives
+  }
+
+  stage.addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-photo]');
+    if (!hit) return;
+    e.preventDefault();
+    turn(hit.dataset.photo === 'prev' ? -1 : 1);
   });
-  goToSlide(0);
 }
 
 /* ------------------------------------------------------- cat companion --- */
@@ -724,19 +776,6 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#lb-prev')) { lbShow(lbIndex - 1); return; }
   if (e.target.closest('#lb-next')) { lbShow(lbIndex + 1); return; }
   if (e.target.closest('#lb-close') || e.target.id === 'lightbox') { lbHide(); return; }
-
-  const slide = e.target.closest('.carousel-slide');
-  if (slide) {
-    const slides = [...document.querySelectorAll('#carousel-track .carousel-slide')];
-    // lightbox over the two framed portraits
-    lbShow(slides.indexOf(slide), slides.map((el) => el.getAttribute('src')));
-    return;
-  }
-
-  const prev = e.target.closest('#carousel-prev');
-  if (prev) { goToSlide(currentSlide - 1); return; }
-  const next = e.target.closest('#carousel-next');
-  if (next) { goToSlide(currentSlide + 1); return; }
 
   // A link inside a publication card must not also trigger the card itself.
   if (e.target.closest('[data-stop]')) return;

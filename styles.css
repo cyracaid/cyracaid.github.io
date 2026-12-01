@@ -181,7 +181,9 @@
     gap: 16px;
   }
 
-  /* Photo Carousel */
+  /* One photograph, framed. There is no carousel chrome: the left half of the
+     picture turns back, the right half turns forward, and the sheet itself
+     rotates about Y so the next image arrives edge-on. */
   .photo-carousel {
     position: relative;
     width: 260px;
@@ -192,15 +194,19 @@
     border: 2px solid var(--surface-float);
     box-shadow: var(--shadow-lg), 0 0 0 5px rgba(252,251,249,0.6);
     flex-shrink: 0;
+    perspective: 1200px;
   }
-  /* Vintage lace frame around the carousel (oval window cut-out) */
+  /* Vintage lace frame around the photograph (oval window cut-out) */
   .photo-frame {
     position: relative;
     width: 290px;
     max-width: 100%;
     aspect-ratio: 1004 / 1445;
     margin: 0 auto 6px;
+    transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
+  /* a couple of millimetres of lift, nothing more */
+  .photo-frame:hover { transform: translateY(-3px); }
   .photo-frame .photo-carousel {
     position: absolute;
     left: 21.71%;
@@ -220,68 +226,63 @@
     pointer-events: none;
     z-index: 3;
   }
-  .carousel-track {
-    display: flex;
-    transition: transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
-    height: 100%;
-  }
-  .carousel-slide {
+  /* The next print is already lying underneath: as the top sheet turns
+     edge-on you see it, instead of the white of the mounting card. */
+  .photo-under {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    flex-shrink: 0;
     object-fit: cover;
     object-position: center 30%;
     display: block;
-  }
-  .carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 0.5px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    transition: all 0.2s;
     opacity: 0;
-    z-index: 2;
+    pointer-events: none;
   }
-  .photo-carousel:hover .carousel-btn {
-    opacity: 1;
+  .photo-carousel.is-turning .photo-under { opacity: 1; }
+  .photo-flip {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  .carousel-btn:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: var(--surface-float);
-  }
-  .carousel-prev { left: 4px; }
-  .carousel-next { right: 4px; }
-  .carousel-dots {
+  .photo-face {
     position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 4px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
-  .carousel-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.6);
-    transition: all 0.25s;
+  .photo-face--back { transform: rotateY(180deg); }
+  /* Two invisible halves: the photograph is the control. */
+  .photo-hit {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: none;
     cursor: pointer;
-    border: none;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
   }
-  .carousel-dot.active {
-    background: white;
-    transform: scale(1.2);
+  .photo-hit--prev { left: 0; }
+  .photo-hit--next { right: 0; }
+  .photo-hit:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -4px;
+  }
+  @media (prefers-reduced-motion: reduce), (hover: none) {
+    .photo-flip { transition: none; }
+    .photo-frame:hover { transform: none; }
+    .photo-frame { transition: none; }
   }
 
   .sidebar-name {
@@ -1492,7 +1493,6 @@ body.project-view .top-nav { display: flex; }
   .hero__portrait { position: relative; justify-self: end; width: 320px; max-width: 100%; }
   .hero__portrait .photo-frame { width: 100%; margin: 0; }
   .hero__portrait .cat-companion { top: auto; bottom: -6px; left: -14px; width: 96px; height: 96px; z-index: 7; }
-  .carousel-slide { cursor: zoom-in; }
 
   .index { border-top: 0.5px solid var(--rule); }
   .index__row {
