@@ -18,7 +18,8 @@
   "a11y": {
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
-    "close": "Close"
+    "close": "Close",
+    "listenName": "Listen to pronunciation"
   },
   "profile": {
     "name": "Cai (“Cyra”) Dong",
@@ -32,7 +33,7 @@
       },
       {
         "cls": "tag tag-green",
-        "text": "Writer (in progress) 😋"
+        "text": "Writer, allegedly"
       }
     ]
   },

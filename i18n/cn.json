@@ -18,7 +18,8 @@
   "a11y": {
     "prevPhoto": "上一张",
     "nextPhoto": "下一张",
-    "close": "关闭"
+    "close": "关闭",
+    "listenName": "听发音"
   },
   "profile": {
     "name": "Cai (“Cyra”) Dong",

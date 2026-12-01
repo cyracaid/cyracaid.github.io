@@ -18,7 +18,8 @@
   "a11y": {
     "prevPhoto": "이전 사진",
     "nextPhoto": "다음 사진",
-    "close": "닫기"
+    "close": "닫기",
+    "listenName": "발음 듣기"
   },
   "profile": {
     "name": "Cai (“Cyra”) Dong",
@@ -32,7 +33,7 @@
       },
       {
         "cls": "tag tag-green",
-        "text": "작가 (진행 중) 😋"
+        "text": "작가, 듣기로는"
       }
     ]
   },

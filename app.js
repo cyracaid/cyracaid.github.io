@@ -118,7 +118,7 @@ function renderChrome() {
   });
   $('#sb-name').textContent = d.profile.name;
   $('#sb-alt').textContent = d.profile.alt;
-  makeNamesSpeakable();
+  makeNameListenable(d);
   $('#sb-affil').textContent = d.profile.affiliation;
   renderHero(d.hero);
   $('#carousel-prev').setAttribute('aria-label', d.a11y.prevPhoto);
@@ -570,24 +570,53 @@ function initCarousel() {
 
 /* ------------------------------------------------------- cat companion --- */
 
-/* Click a name to hear it. Audio files live in assets/audio/; a name only
-   becomes clickable once its file actually exists, so nothing looks broken
-   before the recordings are added. */
-const SAY = [
-  { sel: '#sb-name', text: 'Cyra',   file: 'assets/audio/cyra.m4a?v=2' },
-  { sel: '#sb-alt',  text: '董猜',   file: 'assets/audio/dongcai.m4a?v=2' },
-  { sel: '#sb-alt',  text: '동채하', file: 'assets/audio/dongchaeha.m4a?v=2' },
+/* The name is typography; the way to hear it is a mark, not a button. One
+   micro-icon sits after the name, silent until hovered. The clip is picked at
+   runtime, so dropping assets/audio/cai-dong.m4a in place upgrades it without
+   touching this file. */
+const NAME_AUDIO = [
+  'assets/audio/cai-dong.m4a?v=1',   // if a clip of the full name is added
+  'assets/audio/cyra.m4a?v=2',       // today's English recording
 ];
-let sayAudio = null;
-function makeNamesSpeakable() {
-  SAY.forEach(({ sel, text, file }) => {
-    const el = document.querySelector(sel);
-    if (!el || !el.textContent.includes(text) || el.querySelector(`[data-say="${file}"]`)) return;
-    fetch(file, { method: 'HEAD' }).then((r) => {
-      if (!r.ok || !el.textContent.includes(text)) return;
-      el.innerHTML = el.innerHTML.replace(text,
-        `<button type="button" class="say" data-say="${file}" title="🔊" aria-label="Play pronunciation: ${text}">${text}</button>`);
-    }).catch(() => {});
+let nameAudio = null;
+let nameFile = null;
+
+(function findNameClip(i) {
+  if (i >= NAME_AUDIO.length) return;
+  fetch(NAME_AUDIO[i], { method: 'HEAD' })
+    .then((r) => { if (r.ok) nameFile = NAME_AUDIO[i]; else findNameClip(i + 1); })
+    .catch(() => findNameClip(i + 1));
+})(0);
+
+function makeNameListenable(d) {
+  const el = document.querySelector('#sb-name');
+  if (!el) return;
+  el.querySelectorAll('.name-listen').forEach((n) => n.remove());
+
+  const label = (d && d.a11y && d.a11y.listenName) || 'Listen to pronunciation';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'name-listen';
+  btn.title = label;
+  btn.setAttribute('aria-label', label);
+  btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' +
+    '<rect x="2.4" y="6.2" width="1.6" height="3.6" rx=".8"/>' +
+    '<rect x="7.2" y="3.4" width="1.6" height="9.2" rx=".8"/>' +
+    '<rect x="12" y="5.4" width="1.6" height="5.2" rx=".8"/></svg>';
+  el.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    if (!nameFile) return;
+    if (nameAudio && !nameAudio.paused) {
+      nameAudio.pause();
+      nameAudio.currentTime = 0;
+      btn.classList.remove('playing');
+      return;
+    }
+    nameAudio = new Audio(nameFile);
+    btn.classList.add('playing');
+    nameAudio.addEventListener('ended', () => btn.classList.remove('playing'), { once: true });
+    nameAudio.play().catch(() => btn.classList.remove('playing'));
   });
 }
 
