@@ -82,8 +82,8 @@ window.WORKS = [
   },
   {
     slug: 'seon-bulgyo',
-    title: '《원인론》에서 화엄, 그리고 선으로',
-    subtitle: 'From the Yuanren lun to Huayan, and Onward to Seon',
+    title: '〈원인론〉에서 화엄, 그리고 선으로',
+    subtitle: '언어가 멈추는 자리와 세속화된 방편에 대하여',
     category: 'philosophy',
     language: 'ko',
     year: '2025',
@@ -100,8 +100,8 @@ window.WORKS = [
         + 'secularised upāya—a path for speaking where language has failed.',
       zh: '从《原人论》出发，经华严的「事事无碍」走到禅的「本来面目」，最后把八字读作'
         + '一种被世俗化的方便——一条关于如何在语言失效处仍能言说的路径。',
-      ko: '《원인론》에서 출발해 화엄의 「사사무애」를 거쳐 선의 「본래면목」에 이르고, '
-        + '마지막으로 사주八字를 세속화된 방편으로 읽는다—언어가 실패한 자리에서 다시 '
+      ko: '〈원인론〉에서 출발해 화엄의 「사사무애」를 거쳐 선의 「본래면목」에 이르고, '
+        + '마지막으로 사주팔자를 세속화된 방편으로 읽는다—언어가 멈춘 자리에서 다시 '
         + '말하는 길에 관한 하나의 경로.'
     },
     content: 'essays/seon-bulgyo.md'
@@ -225,6 +225,8 @@ translation('2022', '2022.en.md', '2022', {
   words: '2,040 characters',
   meta: ['Fiction']
 });
-translation('seon-bulgyo', 'seon-bulgyo.en.md', 'From the Yuanren lun to Huayan, and Onward to Seon');
+translation('seon-bulgyo', 'seon-bulgyo.en.md', 'From the Yuanren lun to Huayan, and Onward to Seon', {
+  subtitle: 'On Where Language Halts and Secularized Upāya'
+});
 translation('huayan-gender', 'huayan-gender.en.md',
   'The Huayan Worldview and Gender Identity in Contemporary Society');

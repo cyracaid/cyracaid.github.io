@@ -309,6 +309,10 @@
     host.innerHTML = shown.map(function (w) {
       var n = works.indexOf(w) + 1;
       var orig = w.originalLang || w.language;
+      // The row keeps its original title, but the subtitle is the one line that
+      // can follow the reader's language when a translation exists.
+      var tr = translationOf(w, lang);
+      var subtitle = (tr && tr.subtitle) || w.subtitle;
       var longTitle = String(w.title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
         '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(orig) + '">' +
@@ -317,7 +321,7 @@
             '<span class="work__kicker">' + esc(catLabel(w.category)) + ' · ' +
               esc(langLabel(orig)) + '</span>' +
             '<h2 class="work__title"' + longTitle + '>' + esc(w.title) + '</h2>' +
-            (w.subtitle ? '<span class="work__sub">' + esc(w.subtitle) + '</span>' : '') +
+            (subtitle ? '<span class="work__sub">' + esc(subtitle) + '</span>' : '') +
           '</span>' +
           '<span class="work__year">' + esc(w.year) + '</span>' +
         '</a>' +
