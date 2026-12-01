@@ -4,11 +4,15 @@
    ========================================================================== */
 
 :root {
-  --bg:        #FAF9F7;
-  --ink:       #302D30;
-  --ink-soft:  #858087;
-  --rule:      #E7E3DF;
-  --accent:    #A99BB9;
+  /* Same signature as the main site: a mauve page, olive second surface, and
+     chartreuse only where a mark belongs. */
+  --bg:        #DCD5D8;
+  --ink:       #484047;
+  --ink-soft:  #6A5E66;
+  --rule:      rgba(72, 64, 71, .18);
+  --accent:    #B7BE75;
+  --accent-ink: #4E5227;
+  --olive:     #E6E5DC;
 
   --page-max:  1120px;
   --measure:   680px;
@@ -46,7 +50,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-::selection { background: #EBE5F0; }
+::selection { background: rgba(183, 190, 117, .38); }
 
 /* ---------- masthead ---------------------------------------------------- */
 
@@ -54,7 +58,7 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 249, 247, .88);
+  background: rgba(220, 213, 216, .88);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
@@ -99,7 +103,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-soft);
   transition: color .25s var(--ease);
 }
-.masthead__mark:hover .mark__en { color: var(--accent); }
+.masthead__mark:hover .mark__en { color: var(--accent-ink); }
 
 .masthead__nav {
   display: flex;
@@ -654,7 +658,7 @@ body:has(.door[data-phase="dive"]) .masthead {
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1.9;
-  color: #B4AEB6;
+  color: var(--accent);
   padding-top: 1px;
 }
 
@@ -863,7 +867,7 @@ html[data-alang="ko"] .article-title {
   transition: text-decoration-color .24s var(--ease);
   white-space: nowrap;
 }
-.colophon__link:hover { text-decoration-color: var(--accent); }
+.colophon__link:hover { text-decoration-color: var(--accent-ink); }
 .colophon__link span { display: inline-block; transition: transform .24s var(--ease); }
 .colophon__link:hover span { transform: translateX(2px); }
 
@@ -913,11 +917,11 @@ html[data-alang="ko"] .article-title {
   transition: color .22s var(--ease);
   display: inline-block;
 }
-.toc a:hover { color: var(--accent); }
+.toc a:hover { color: var(--accent-ink); }
 .toc .n {
   font-family: var(--mono);
   font-size: 10.5px;
-  color: #B4AEB6;
+  color: var(--accent);
   margin-right: 8px;
 }
 
@@ -1056,7 +1060,7 @@ html[data-alang="ko"] .article-body blockquote {
   color: var(--ink-soft);
   transition: color .24s var(--ease);
 }
-.pager a:hover { color: var(--accent); }
+.pager a:hover { color: var(--accent-ink); }
 .pager .dir {
   display: block;
   font-size: 9.5px;
