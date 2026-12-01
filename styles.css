@@ -3,22 +3,22 @@
   :root {
     /* A smoky-mauve publication with chartreuse details: mauve is the paper,
        olive the second surface, chartreuse only ever a mark. */
-    --paper: #DCD5D8;        /* Dusty Mauve */
-    --olive: #E6E5DC;        /* Olive Mist */
+    --paper: #E8E2E6;        /* Soft Dusty Mauve */
+    --olive: #EEEDE6;        /* Olive Mist, lightened */
     --ink: #484047;          /* Aubergine Charcoal */
     --mauve: #94858D;        /* Muted Mauve */
     --chartreuse: #B7BE75;   /* Electric Chartreuse — marks only */
     --chartreuse-ink: #4E5227; /* the same hue, dark enough to read */
 
     /* older aliases, kept so components keep inheriting */
-    --lavender: #DCD5D8;
+    --lavender: #E8E2E6;
     --lavender-soft: #E3DCDF;
     --sage: #DDE0CC;
     --warm-grey: #D6D3C8;
 
     --bg: var(--paper);
     --surface: var(--olive);
-    --surface-float: #EFEEE6;
+    --surface-float: #F4F3EB;
     --border: rgba(72, 64, 71, 0.16);
     --border-light: rgba(72, 64, 71, 0.10);
     --text: var(--ink);
@@ -73,7 +73,7 @@
 
   .top-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(220, 213, 216, 0.84);
+    background: rgba(232, 226, 230, 0.86);
     backdrop-filter: blur(16px) saturate(1.3);
     -webkit-backdrop-filter: blur(16px) saturate(1.3);
     border-bottom: 0.5px solid var(--border);
@@ -196,7 +196,7 @@
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid var(--surface-float);
-    box-shadow: var(--shadow-lg), 0 0 0 5px rgba(230, 229, 220, 0.7);
+    box-shadow: var(--shadow-lg), 0 0 0 5px rgba(238, 237, 230, 0.75);
     flex-shrink: 0;
     perspective: 1200px;
   }
@@ -1519,7 +1519,7 @@ body.project-view .top-nav { display: flex; }
   @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .panel__bar {
     position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
-    height: 60px; padding: 0 max(24px, calc((100vw - 760px) / 2)); background: rgba(220, 213, 216, 0.94); border-bottom: 0.5px solid var(--rule);
+    height: 60px; padding: 0 max(24px, calc((100vw - 760px) / 2)); background: rgba(232, 226, 230, 0.94); border-bottom: 0.5px solid var(--rule);
   }
   .panel__title { font-family: var(--font-display); font-size: 22px; color: var(--text); }
   .panel__no { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); margin-right: 10px; }

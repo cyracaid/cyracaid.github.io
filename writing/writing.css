@@ -6,13 +6,13 @@
 :root {
   /* Same signature as the main site: a mauve page, olive second surface, and
      chartreuse only where a mark belongs. */
-  --bg:        #DCD5D8;
+  --bg:        #E8E2E6;
   --ink:       #484047;
   --ink-soft:  #6A5E66;
   --rule:      rgba(72, 64, 71, .18);
   --accent:    #B7BE75;
   --accent-ink: #4E5227;
-  --olive:     #E6E5DC;
+  --olive:     #EEEDE6;
 
   --page-max:  1120px;
   --measure:   680px;
@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(220, 213, 216, .88);
+  background: rgba(232, 226, 230, .9);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
