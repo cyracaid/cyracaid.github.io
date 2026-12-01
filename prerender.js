@@ -232,7 +232,14 @@ server.listen(0, async () => {
     }
 
     const md = fs.readFileSync(src, 'utf8');
-    const { html: bodyHtml, heads } = markdown(md);
+    const parsed = markdown(md);
+    let bodyHtml = parsed.html;
+    let heads = parsed.heads;
+    // mirror writing.js: a leading heading that repeats the title is dropped
+    if (heads.length && heads[0].title.trim().toLowerCase() === String(work.title).trim().toLowerCase()) {
+      bodyHtml = bodyHtml.replace(/^<h2[^>]*>[\s\S]*?<\/h2>\s*/, '');
+      heads = heads.slice(1);
+    }
     const endNote = work.endNote && (work.endNote[original] || work.endNote.en);
     const bodyWithNote = endNote
       ? bodyHtml + '\n<p class="article-endnote">' + esc(endNote) + '</p>'

@@ -313,9 +313,10 @@
       // title, subtitle, and the serif that title is set in. The kicker still
       // names the language it was written in.
       var tr = translationOf(w, lang);
-      var title = (tr && tr.title) || w.title;
-      var subtitle = (tr && tr.subtitle != null) ? tr.subtitle : (w.subtitle || '');
-      var titleLang = (tr && tr.titleLang) || orig;
+      var title = (tr && tr.title) || (w.titles && w.titles[lang]) || w.title;
+      var subtitle = (tr && tr.subtitle !== undefined) ? tr.subtitle
+        : ((w.subtitles && w.subtitles[lang]) || w.subtitle || '');
+      var titleLang = (tr && tr.titleLang) || ((w.titles && w.titles[lang]) ? lang : orig);
       var longTitle = String(title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
         '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(titleLang) + '">' +
@@ -458,11 +459,16 @@
 
     var shown = readingLang(work);
     var tr = shown === work.originalLang ? null : translationOf(work, shown);
-    var alang = (tr && tr.titleLang) || work.originalLang;
+    // A work may carry its title in several languages even when only one of
+    // them has a published edition; the reader's language picks the row.
+    var titleText = (tr && tr.title) || (work.titles && work.titles[lang]) || work.title;
+    var subtitle = (tr && tr.subtitle !== undefined) ? tr.subtitle
+      : ((work.subtitles && work.subtitles[lang]) || work.subtitle || '');
+    var alang = (tr && tr.titleLang) || ((work.titles && work.titles[lang]) ? lang : work.originalLang);
 
     document.documentElement.dataset.alang = alang;
     setDocLang(shown);
-    document.title = ((tr && (tr.docTitle || tr.title)) || work.title) + ' — Cai Dong';
+    document.title = ((tr && (tr.docTitle || tr.title)) || titleText) + ' — Cai Dong';
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', fieldOf(work, tr, 'blurb'));
 
@@ -477,11 +483,7 @@
       metaBits = metaBits.filter(Boolean);
       var words = fieldOf(work, tr, 'words');
       if (words) metaBits.push(words);
-      var titleText = (tr && tr.title) || work.title;
-      // A translation without a subtitle of its own must not borrow the
-      // original's — for a piece whose subtitle is its English title, that
-      // printed the same sentence twice.
-      var subtitle = (tr && tr.subtitle != null) ? tr.subtitle : (work.subtitle || '');
+
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
         '<div class="article-head__kicker">' +
@@ -507,15 +509,28 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (text) {
         var r = renderMarkdown(text);
+        // The essay opens with its own title; the head already carries it, so
+        // the duplicate line and its contents entry are dropped. Compared
+        // against every title the work has, because the heading shown may be
+        // a translation of the heading printed in the body.
+        var heads = r.heads;
+        var bodyHtml = r.html;
+        var allTitles = [titleText, work.title, tr && tr.title]
+          .filter(Boolean)
+          .map(function (x) { return String(x).trim().toLowerCase(); });
+        if (heads.length && allTitles.indexOf(heads[0].title.trim().toLowerCase()) !== -1) {
+          bodyHtml = bodyHtml.replace(/^<h2[^>]*>[\s\S]*?<\/h2>\s*/, '');
+          heads = heads.slice(1);
+        }
         var endNote = '';
         if (work.endNote) {
           endNote = work.endNote[lang] || work.endNote[work.originalLang] || work.endNote.en || '';
         }
-        bodyEl.innerHTML = colophonFor(work, shown) + r.html +
+        bodyEl.innerHTML = colophonFor(work, shown) + bodyHtml +
           (endNote ? '<p class="article-endnote">' + esc(endNote) + '</p>' : '');
 
         currentWork = work;
-        currentHeads = r.heads;
+        currentHeads = heads;
         renderReadingUI();
 
         // "Read original" — put the source text back on screen.

@@ -82,9 +82,20 @@ window.WORKS = [
   },
   {
     slug: 'seon-bulgyo',
-    title: '〈원인론〉에서 화엄, 그리고 선으로',
-    subtitle: '언어가 멈추는 자리와 세속화된 방편에 대하여\n'
-            + 'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
+    title: '평행의 환몽（幻夢）: 선(禪)과 화엄 철학, 그리고 세속화된 방편으로서의 사주',
+    /* One paper, three titles. The archive and the reading page pick the row
+       for the reader's interface language. */
+    titles: {
+      en: 'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
+      zh: '平行幻夢：禅、华严哲学与作为世俗化方便的八字',
+      ko: '평행의 환몽（幻夢）: 선(禪)과 화엄 철학, 그리고 세속화된 방편으로서의 사주'
+    },
+    subtitle: '언어가 멈추는 자리와 세속화된 방편에 대하여',
+    subtitles: {
+      en: 'On Where Language Halts and Secularized Upāya',
+      zh: '论语言止步之处与世俗化的方便',
+      ko: '언어가 멈추는 자리와 세속화된 방편에 대하여'
+    },
     category: 'philosophy',
     language: 'ko',
     year: '2025',
@@ -102,7 +113,7 @@ window.WORKS = [
       zh: '从《原人论》出发，经华严的「事事无碍」走到禅的「本来面目」，最后把八字读作'
         + '一场与人生互为镜像的幻梦与世俗化方便——一条关于如何在语言失效处仍能言说的路径。',
       ko: '〈원인론〉에서 출발해 화엄의 「사사무애」를 거쳐 선의 「본래면목」에 이르고, '
-        + '마지막으로 사주팔자를 인생과 서로 비추는 몽환이자 세속화된 방편으로 읽는다.'
+        + '마지막으로 사주팔자를 인생과 서로 비추는 환몽이자 세속화된 방편으로 읽는다.'
     },
     content: 'essays/seon-bulgyo.md'
   },
@@ -225,13 +236,14 @@ translation('2022', '2022.en.md', '2022', {
   words: '2,040 characters',
   meta: ['Fiction']
 });
-/* This paper is titled in Korean and in English at once, so its heading stays
-   Korean in every language — the English title is the second subtitle line.
-   docTitle is what the browser tab says on the English edition. */
-translation('seon-bulgyo', 'seon-bulgyo.en.md', '〈원인론〉에서 화엄, 그리고 선으로', {
-  titleLang: 'ko',
-  docTitle: 'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means'
-});
+translation(
+  'seon-bulgyo',
+  'seon-bulgyo.en.md',
+  'Parallel Dreams （幻夢）: Zen, Huayan Philosophy, and Bazi as Secularized Skillful Means',
+  {
+    subtitle: 'On Where Language Halts and Secularized Upāya'
+  }
+);
 translation('huayan-gender', 'huayan-gender.en.md',
   'The Huayan Worldview and Gender Identity in Contemporary Society', {
   /* its subtitle is that same English title — do not print it twice */
