@@ -52,7 +52,8 @@
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.75;
   }
   a { color: var(--accent-ink); text-decoration: none; transition: color 0.2s; }
   a:hover { color: var(--accent-hover); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
@@ -98,7 +99,7 @@
   }
   .nav-links { display: flex; gap: 18px; }
   .nav-links a {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 450;
     color: var(--text-secondary);
     letter-spacing: 0.06em;
@@ -389,7 +390,7 @@
   }
 
   .tag {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 450;
     padding: 4px 12px;
     border-radius: 100px;
@@ -674,9 +675,9 @@
   .pub-showcase.compact:hover { transform: none; box-shadow: none; border-color: var(--border); }
   .pub-showcase.compact .pub-showcase-inner { padding: 12px 18px; }
   .pub-showcase.compact .pub-body-title { font-size: 16.5px; line-height: 1.35; margin-bottom: 3px; }
-  .pub-showcase.compact .pub-body-authors { font-size: 11px; margin-bottom: 2px; }
-  .pub-showcase.compact .pub-body-venue { font-size: 10.5px; margin-bottom: 0; }
-  .pub-showcase.compact .pub-body-venue .venue-tag { font-size: 9.5px; padding: 1px 6px; }
+  .pub-showcase.compact .pub-body-authors { font-size: 13px; margin-bottom: 2px; }
+  .pub-showcase.compact .pub-body-venue { font-size: 13px; margin-bottom: 0; }
+  .pub-showcase.compact .pub-body-venue .venue-tag { font-size: 12px; padding: 1px 6px; }
   .pub-showcase.compact .pub-body-snip { display: none; }
   .pub-showcase.clickable::after {
     content: '→';
@@ -723,24 +724,24 @@
   .xp__org a:focus-visible::after { opacity: 1; }
   .xp__when {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14.5px;
     letter-spacing: 0.06em;
     color: var(--text-secondary);
     margin: 9px 0 0;
   }
   .xp__affil {
-    font-size: 14px;
+    font-size: 14.5px;
     font-style: italic;
     color: var(--text-secondary);
     margin: 10px 0 0;
   }
   .xp__with {
-    font-size: 13.5px;
+    font-size: 14.5px;
     color: var(--text-secondary);
     margin: 6px 0 0;
   }
   .xp__what {
-    font-size: 16.5px;
+    font-size: 18px;
     line-height: 1.72;
     color: var(--text);
     margin: 13px 0 0;
@@ -1095,7 +1096,7 @@
     .honors-grid { grid-template-columns: 1fr; }
     .top-nav { padding: 0 16px; height: 48px; }
     .nav-links { gap: 12px; }
-    .nav-links a { font-size: 12px; letter-spacing: 0.05em; }
+    .nav-links a { font-size: 13px; letter-spacing: 0.05em; }
     .section { margin: 32px 0; }
     .entry, .edu-card, .pub-card { padding: 14px 16px; }
   }
@@ -1399,7 +1400,7 @@ body.project-view .top-nav { display: flex; }
     font-size: 13px; letter-spacing: 0.1em; color: var(--text-secondary);
   }
   .hero__sub {
-    font-size: 17px; line-height: 1.7; color: var(--text-secondary); max-width: 32em;
+    font-size: 18px; line-height: 1.7; color: var(--text-secondary); max-width: 32em;
     margin-top: -12px;
   }
   .hero__foot {
@@ -1439,7 +1440,7 @@ body.project-view .top-nav { display: flex; }
     line-height: 1.15; color: var(--text); transition: color 180ms ease;
   }
   .sel-head:hover .sel-title { color: var(--accent-ink); }
-  .sel-blurb { grid-column: 1; font-size: 16.5px; color: var(--text-secondary); }
+  .sel-blurb { grid-column: 1; font-size: 18px; color: var(--text-secondary); }
   .sel-plus {
     grid-column: 2; grid-row: 1 / span 3; align-self: center;
     font-family: var(--font-mono); font-size: 20px; color: var(--muted);
@@ -1497,9 +1498,9 @@ body.project-view .top-nav { display: flex; }
     padding: 26px 2px; border-bottom: 0.5px solid var(--rule); color: var(--text);
   }
   .index__row:hover { text-decoration: none; }
-  .index__no { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.1em; color: var(--accent); }
+  .index__no { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--accent); }
   .index__title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); line-height: 1.1; transition: color 180ms ease; }
-  .index__desc { font-size: 16.5px; color: var(--text-secondary); }
+  .index__desc { font-size: 18px; color: var(--text-secondary); }
   .index__arrow { font-family: var(--font-mono); color: var(--muted); transition: transform 180ms ease, color 180ms ease; justify-self: end; }
   .index__row:hover .index__title, .index__row:focus-visible .index__title { color: var(--accent-ink); }
   .index__row:hover .index__arrow { transform: translateX(4px); color: var(--accent-ink); }

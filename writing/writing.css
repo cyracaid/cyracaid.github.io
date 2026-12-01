@@ -110,7 +110,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 22px;
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -202,7 +202,7 @@ html[data-alang="ko"] .door__lede {
 .door__fallback { margin: 16px 0 0; }
 .door__fallback a {
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -392,7 +392,7 @@ html[data-alang="ko"] .door__lede {
 
 .door__label {
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -560,7 +560,7 @@ body:has(.door[data-phase="dive"]) .masthead {
 
 .index__kicker {
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -595,7 +595,7 @@ body:has(.door[data-phase="dive"]) .masthead {
   align-items: baseline;
   gap: 0 22px;
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -656,7 +656,7 @@ body:has(.door[data-phase="dive"]) .masthead {
 
 .work__n {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--accent);
   padding-top: 1px;
@@ -667,7 +667,7 @@ body:has(.door[data-phase="dive"]) .masthead {
 .work__kicker {
   display: block;
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -676,7 +676,7 @@ html[data-alang="zh"] .work__kicker,
 html[data-alang="ko"] .work__kicker {
   letter-spacing: .06em;
   text-transform: none;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .work__title {
@@ -719,7 +719,7 @@ html[data-alang="ko"] .work__kicker {
 
 .work__year {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.9;
   color: var(--ink-soft);
   padding-top: 1px;
@@ -738,7 +738,7 @@ html[data-alang="ko"] .work__kicker {
 .works__empty {
   padding: 34px 0;
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .06em;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--rule);
@@ -773,7 +773,7 @@ html[data-alang="ko"] .work__kicker {
 
 .article-head__kicker {
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -812,7 +812,7 @@ html[data-alang="ko"] .article-title {
 .article-sub {
   font-family: var(--en-body);
   font-style: italic;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.55;
   color: var(--ink-soft);
   margin: 14px 0 0;
@@ -821,7 +821,7 @@ html[data-alang="ko"] .article-title {
 .article-meta {
   margin: 30px 0 0;
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 14px;
   letter-spacing: .05em;
   color: var(--ink-soft);
   display: flex;
@@ -893,7 +893,7 @@ html[data-alang="ko"] .article-title {
 }
 .toc__label {
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -908,7 +908,7 @@ html[data-alang="ko"] .article-title {
 }
 .toc li {
   font-family: var(--ui);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--ink-soft);
   break-inside: avoid;
@@ -920,7 +920,7 @@ html[data-alang="ko"] .article-title {
 .toc a:hover { color: var(--accent-ink); }
 .toc .n {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--accent);
   margin-right: 8px;
 }
@@ -934,23 +934,23 @@ html[data-alang="ko"] .article-title {
 .article-body > * { max-width: var(--measure); }
 
 .article-body p {
-  margin: 0 0 1.4em;
-  font-size: 18px;
-  line-height: 1.8;
+  margin: 0 0 1.3em;
+  font-size: 19.5px;
+  line-height: 1.75;
   hanging-punctuation: first;
 }
 
 html[data-alang="zh"] .article-body p {
   font-family: var(--cn-body);
-  font-size: 18px;
-  line-height: 2.0;
+  font-size: 19.5px;
+  line-height: 1.95;
   letter-spacing: .012em;
-  margin-bottom: 1.4em;
+  margin-bottom: 1.3em;
 }
 html[data-alang="ko"] .article-body p {
   font-family: var(--ko-body);
-  font-size: 17.5px;
-  line-height: 1.95;
+  font-size: 19px;
+  line-height: 1.9;
   letter-spacing: .004em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -984,7 +984,7 @@ html[data-alang="ko"] .article-body h2 {
   padding-top: 1.6em;
   border-top: 1px solid var(--rule);
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -994,7 +994,7 @@ html[data-alang="ko"] .article-body h2 {
 html[data-alang="zh"] .article-endnote,
 html[data-alang="ko"] .article-endnote {
   font-family: var(--cn-body);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.8;
   letter-spacing: .18em;
   text-transform: none;
@@ -1034,7 +1034,7 @@ html[data-alang="ko"] .article-body blockquote {
 }
 .article-foot__note {
   font-family: var(--ui);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--ink-soft);
   margin: 0 0 34px;
@@ -1042,7 +1042,7 @@ html[data-alang="ko"] .article-body blockquote {
 }
 .note-label {
   display: block;
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .18em;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -1052,7 +1052,7 @@ html[data-alang="ko"] .article-body blockquote {
   gap: 28px;
   justify-content: space-between;
   font-family: var(--ui);
-  font-size: 11.5px;
+  font-size: 13px;
   letter-spacing: .05em;
 }
 .pager a, .pager span {
@@ -1120,15 +1120,15 @@ html[data-alang="ko"] .article-body blockquote {
   .work__link[data-alang="zh"] .work__title,
   .work__link[data-alang="ko"] .work__title { font-size: 18.5px; }
   .work__sub { font-size: 12.5px; }
-  .work__year { font-size: 10px; }
+  .work__year { font-size: 13px; }
 
   /* reading */
   .reading-page { padding-bottom: 96px; }
   .article-head { padding: 52px 0 32px; }
-  .article-sub { font-size: 16px; }
+  .article-sub { font-size: 18px; }
   .toc ol { columns: 1; }
-  .article-body p { font-size: 17px; line-height: 1.8; }
-  html[data-alang="zh"] .article-body p { font-size: 17px; line-height: 1.95; }
+  .article-body p { font-size: 18px; line-height: 1.78; }
+  html[data-alang="zh"] .article-body p { font-size: 18px; line-height: 1.95; }
   html[data-alang="ko"] .article-body p { font-size: 16.5px; }
   .article-foot { margin-top: 64px; }
   .pager { flex-direction: column; gap: 22px; }
