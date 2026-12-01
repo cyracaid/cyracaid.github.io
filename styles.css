@@ -39,6 +39,11 @@
     --glow-strong: rgba(183, 190, 117, 0.30);
     --muted: #94858D;          /* Muted Mauve — decoration, not copy */
 
+    /* THE FACES. Approved by Cai on 1 Dec 2026 — this exact pair of a humanist
+       serif for headings and Inter for everything else, at these sizes. Do not
+       swap them for another family, do not "improve" the scale.
+       They are variables, not decoration: if --font-body goes missing the whole
+       page silently falls back to Times and nobody notices for hours. */
     /* the three faces the site is set in */
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
     --font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
