@@ -3,85 +3,59 @@
 
 window.WORKS = [
   {
-    slug: '2022',
-    title: '2022',
+    slug: 'why-the-shake',
+    title: 'Why the Shake? An Exploratory fNIRS Study of Action Understanding in Humans and Dogs',
+    titles: { zh: '为何摇晃？一项关于人和狗的动作理解的探索性 fNIRS 研究', ko: '왜 흔드는가? 인간과 개의 행동 이해에 관한 탐색적 fNIRS 연구' },
     subtitle: null,
-    category: 'fiction',
-    language: 'zh',
-    year: '2025',
-    type: 'Fiction — unfinished',
-    template: 'literary',
-    words: '2,040 characters',
-    blurb: '哈尔滨，冬天。一个正在准备考试的人在一间自习室与一座澡堂之间活着，'
-         + '与世界互为陌生。',
-    blurbs: {
-      en: 'Harbin, winter. Someone preparing for an exam lives between a study room and '
-        + 'a public bathhouse, a stranger to the world and the world to her.',
-      ko: '하얼빈의 겨울. 시험을 준비하는 한 사람이 자습실과 목욕탕 사이에서 살아간다. '
-        + '세계와도, 세계에게도 낯선 사람.'
-    },
-    note: 'The character is Chen Min. She is not me.',
-    notes: { zh: '小说里的人是陈旻。她不是我。', ko: '등장인물은 천민이다. 그는 내가 아니다.' },
-    /* Said at the foot of the text, not in the metadata: the reader should
-       arrive at the last line and be told there is no more of it. */
-    endNote: {
-      zh: '未完待续……',
-      en: 'To be continued…',
-      ko: '다음에 계속…'
-    },
-    content: 'essays/2022.md'
-  },
-  {
-    slug: 'rural-women',
-    title: "Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women",
-    titles: { zh: '中国农村社会的复杂运行机制与农村女性面临的挑战', ko: '중국 농촌 사회의 복합적 작동 방식과 농촌 여성이 직면한 과제' },
-    subtitle: null,
-    category: 'anthropology',
+    category: 'cognitive-science',
     language: 'en',
-    year: '2023',
-    type: 'Course essay',
+    year: '2026',
+    type: 'Final research report',
     template: 'academic',
-    meta: ['Gender and Culture', 'Dept. of Philosophy'],
-    metaByLang: { en: ['Gender and Culture', 'Dept. of Philosophy'], zh: ['性别与文化', '哲学系'], ko: ['젠더와 문화', '철학과'] },
-    words: '2,622 words',
-    blurb: '以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态'
-         + '不可比较的地步——而父权制最先确立的地方是家庭，不是市场。',
-    blurbs: {
-      en: 'Taking trafficked women as a symbolic epitome, the essay argues that the predicament '
-        + 'of “ordinary” rural women has already reached a point that cannot be compared with '
-        + 'illegality at all—and that patriarchy established itself first in the household, '
-        + 'not in the market.',
-      zh: '以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态'
-        + '不可比较的地步——而父权制最先确立的地方是家庭，不是市场。',
-      ko: '인신매매된 여성을 상징적 축약으로 삼아, “정상적인” 농촌 여성의 처지 자체가 이미 '
-        + '불법 상태와 비교할 수 없는 지점에 이르렀음을 논증한다—그리고 가부장제가 가장 먼저 '
-        + '확립된 곳은 시장이 아니라 가정이었다.'
+    meta: ['Data Analysis in Brain and Cognitive Science', 'June 2026'],
+    metaByLang: {
+      zh: ['脑与认知科学中的数据分析', '2026 年 6 月'],
+      ko: ['뇌인지과학 데이터 분석', '2026년 6월']
     },
-    content: 'essays/rural-women.md'
+    words: '5,464 words',
+    blurb: 'A pilot study of four participants: whether intention clarity, imitability and '
+         + 'prefrontal fNIRS responses differ by agent and by familiarity. The analysis '
+         + 'pipeline was written from scratch.',
+    blurbs: {
+      zh: '一项四名被试的预实验：意图清晰度、可模仿性与前额叶 fNIRS 反应，是否随施动者'
+        + '（人／狗）与熟悉度而变化。分析流程从零写起。',
+      ko: '네 명의 참가자를 대상으로 한 예비 연구: 의도 명료성, 모방 가능성, 전전두엽 fNIRS '
+        + '반응이 행위자(인간／개)와 친숙도에 따라 달라지는가. 분석 파이프라인은 처음부터 직접 작성했다.'
+    },
+    content: 'essays/why-the-shake.md'
   },
   {
-    slug: 'hermeneutics',
-    title: 'Hermeneutics and Second-Person Philosophy',
-    titles: { zh: '诠释学与第二人称哲学', ko: '해석학과 2인칭 철학' },
+    slug: 'huayan-gender',
+    title: '화엄경 세계관과 현대 사회의 젠더 정체성',
+    titles: { zh: '华严经的世界观与当代社会的性别认同', ko: '화엄경 세계관과 현대 사회의 젠더 정체성' },
     subtitle: null,
     category: 'philosophy',
-    language: 'en',
-    year: '2024',
-    type: 'Final examination essay',
+    language: 'ko',
+    year: '2025',
+    type: 'Final term paper',
     template: 'academic',
-    meta: ['Spring 2024', 'Dept. of Philosophy'],
-    metaByLang: { zh: ['2024 年春', '哲学系'], ko: ['2024년 봄', '철학과'] },
-    words: '2,709 words',
-    blurb: 'Heidegger’s inheritance and criticism of Husserl’s phenomenological method, '
-         + 'and second-person philosophy as a framework that cannot be derived from either '
-         + 'first- or third-person premises.',
+    meta: ['화엄철학', '철학과'],
+    metaByLang: { en: ['Huayan philosophy', 'Dept. of Philosophy'], zh: ['华严哲学', '哲学系'] },
+    quote: '“We live in a house of mirrors and think we are looking out the windows.” — Fritz Perls',
+    words: '14,382 characters',
+    blurb: '以华严的十宗判教与「性空缘起」重读性别：如果「我」本无自性，那么性别认同是在'
+         + '哪一种意义上被构成的，又是在哪一种意义上可以不被构成。',
     blurbs: {
-      zh: '海德格尔对胡塞尔现象学方法的继承与批判，以及「第二人称哲学」作为一个既不能由'
-        + '第一人称、也不能由第三人称前提推导出来的框架。',
-      ko: '후설의 현상학적 방법에 대한 하이데거의 계승과 비판, 그리고 1인칭 전제에서도 '
-        + '3인칭 전제에서도 도출될 수 없는 틀로서의 “2인칭 철학”.'
+      en: 'Reading gender through Huayan’s tenfold classification of teachings and dependent '
+        + 'origination by nature-emptiness: if the “I” has no own-nature, in what sense is '
+        + 'gender identity constituted—and in what sense can it fail to be constituted at all?',
+      zh: '以华严的十宗判教与「性空缘起」重读性别：如果「我」本无自性，那么性别认同是在'
+        + '哪一种意义上被构成的，又是在哪一种意义上可以不被构成。',
+      ko: '화엄의 십종判教와 「성공연기性空緣起」로 젠더를 다시 읽는다: 「나」에 본래 '
+        + '자성이 없다면, 젠더 정체성은 어떤 의미에서 구성되며 또 어떤 의미에서 '
+        + '구성되지 않을 수 있는가.'
     },
-    content: 'essays/hermeneutics.md'
+    content: 'essays/huayan-gender.md'
   },
   {
     slug: 'seon-bulgyo',
@@ -121,59 +95,85 @@ window.WORKS = [
     content: 'essays/seon-bulgyo.md'
   },
   {
-    slug: 'huayan-gender',
-    title: '화엄경 세계관과 현대 사회의 젠더 정체성',
-    titles: { zh: '华严经的世界观与当代社会的性别认同', ko: '화엄경 세계관과 현대 사회의 젠더 정체성' },
+    slug: 'hermeneutics',
+    title: 'Hermeneutics and Second-Person Philosophy',
+    titles: { zh: '诠释学与第二人称哲学', ko: '해석학과 2인칭 철학' },
     subtitle: null,
     category: 'philosophy',
-    language: 'ko',
-    year: '2025',
-    type: 'Final term paper',
+    language: 'en',
+    year: '2024',
+    type: 'Final examination essay',
     template: 'academic',
-    meta: ['화엄철학', '철학과'],
-    metaByLang: { en: ['Huayan philosophy', 'Dept. of Philosophy'], zh: ['华严哲学', '哲学系'] },
-    quote: '“We live in a house of mirrors and think we are looking out the windows.” — Fritz Perls',
-    words: '14,382 characters',
-    blurb: '以华严的十宗判教与「性空缘起」重读性别：如果「我」本无自性，那么性别认同是在'
-         + '哪一种意义上被构成的，又是在哪一种意义上可以不被构成。',
+    meta: ['Spring 2024', 'Dept. of Philosophy'],
+    metaByLang: { zh: ['2024 年春', '哲学系'], ko: ['2024년 봄', '철학과'] },
+    words: '2,709 words',
+    blurb: 'Heidegger’s inheritance and criticism of Husserl’s phenomenological method, '
+         + 'and second-person philosophy as a framework that cannot be derived from either '
+         + 'first- or third-person premises.',
     blurbs: {
-      en: 'Reading gender through Huayan’s tenfold classification of teachings and dependent '
-        + 'origination by nature-emptiness: if the “I” has no own-nature, in what sense is '
-        + 'gender identity constituted—and in what sense can it fail to be constituted at all?',
-      zh: '以华严的十宗判教与「性空缘起」重读性别：如果「我」本无自性，那么性别认同是在'
-        + '哪一种意义上被构成的，又是在哪一种意义上可以不被构成。',
-      ko: '화엄의 십종判教와 「성공연기性空緣起」로 젠더를 다시 읽는다: 「나」에 본래 '
-        + '자성이 없다면, 젠더 정체성은 어떤 의미에서 구성되며 또 어떤 의미에서 '
-        + '구성되지 않을 수 있는가.'
+      zh: '海德格尔对胡塞尔现象学方法的继承与批判，以及「第二人称哲学」作为一个既不能由'
+        + '第一人称、也不能由第三人称前提推导出来的框架。',
+      ko: '후설의 현상학적 방법에 대한 하이데거의 계승과 비판, 그리고 1인칭 전제에서도 '
+        + '3인칭 전제에서도 도출될 수 없는 틀로서의 “2인칭 철학”.'
     },
-    content: 'essays/huayan-gender.md'
+    content: 'essays/hermeneutics.md'
   },
   {
-    slug: 'why-the-shake',
-    title: 'Why the Shake? An Exploratory fNIRS Study of Action Understanding in Humans and Dogs',
-    titles: { zh: '为何摇晃？一项关于人和狗的动作理解的探索性 fNIRS 研究', ko: '왜 흔드는가? 인간과 개의 행동 이해에 관한 탐색적 fNIRS 연구' },
+    slug: 'rural-women',
+    title: "Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women",
+    titles: { zh: '中国农村社会的复杂运行机制与农村女性面临的挑战', ko: '중국 농촌 사회의 복합적 작동 방식과 농촌 여성이 직면한 과제' },
     subtitle: null,
-    category: 'cognitive-science',
+    category: 'anthropology',
     language: 'en',
-    year: '2026',
-    type: 'Final research report',
+    year: '2023',
+    type: 'Course essay',
     template: 'academic',
-    meta: ['Data Analysis in Brain and Cognitive Science', 'June 2026'],
-    metaByLang: {
-      zh: ['脑与认知科学中的数据分析', '2026 年 6 月'],
-      ko: ['뇌인지과학 데이터 분석', '2026년 6월']
-    },
-    words: '5,464 words',
-    blurb: 'A pilot study of four participants: whether intention clarity, imitability and '
-         + 'prefrontal fNIRS responses differ by agent and by familiarity. The analysis '
-         + 'pipeline was written from scratch.',
+    meta: ['Gender and Culture', 'Dept. of Philosophy'],
+    metaByLang: { en: ['Gender and Culture', 'Dept. of Philosophy'], zh: ['性别与文化', '哲学系'], ko: ['젠더와 문화', '철학과'] },
+    words: '2,622 words',
+    blurb: '以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态'
+         + '不可比较的地步——而父权制最先确立的地方是家庭，不是市场。',
     blurbs: {
-      zh: '一项四名被试的预实验：意图清晰度、可模仿性与前额叶 fNIRS 反应，是否随施动者'
-        + '（人／狗）与熟悉度而变化。分析流程从零写起。',
-      ko: '네 명의 참가자를 대상으로 한 예비 연구: 의도 명료성, 모방 가능성, 전전두엽 fNIRS '
-        + '반응이 행위자(인간／개)와 친숙도에 따라 달라지는가. 분석 파이프라인은 처음부터 직접 작성했다.'
+      en: 'Taking trafficked women as a symbolic epitome, the essay argues that the predicament '
+        + 'of “ordinary” rural women has already reached a point that cannot be compared with '
+        + 'illegality at all—and that patriarchy established itself first in the household, '
+        + 'not in the market.',
+      zh: '以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态'
+        + '不可比较的地步——而父权制最先确立的地方是家庭，不是市场。',
+      ko: '인신매매된 여성을 상징적 축약으로 삼아, “정상적인” 농촌 여성의 처지 자체가 이미 '
+        + '불법 상태와 비교할 수 없는 지점에 이르렀음을 논증한다—그리고 가부장제가 가장 먼저 '
+        + '확립된 곳은 시장이 아니라 가정이었다.'
     },
-    content: 'essays/why-the-shake.md'
+    content: 'essays/rural-women.md'
+  },
+  {
+    slug: '2022',
+    title: '2022',
+    subtitle: null,
+    category: 'fiction',
+    language: 'zh',
+    year: '2025',
+    type: 'Fiction — unfinished',
+    template: 'literary',
+    words: '2,040 characters',
+    blurb: '哈尔滨，冬天。一个正在准备考试的人在一间自习室与一座澡堂之间活着，'
+         + '与世界互为陌生。',
+    blurbs: {
+      en: 'Harbin, winter. Someone preparing for an exam lives between a study room and '
+        + 'a public bathhouse, a stranger to the world and the world to her.',
+      ko: '하얼빈의 겨울. 시험을 준비하는 한 사람이 자습실과 목욕탕 사이에서 살아간다. '
+        + '세계와도, 세계에게도 낯선 사람.'
+    },
+    note: 'The character is Chen Min. She is not me.',
+    notes: { zh: '小说里的人是陈旻。她不是我。', ko: '등장인물은 천민이다. 그는 내가 아니다.' },
+    /* Said at the foot of the text, not in the metadata: the reader should
+       arrive at the last line and be told there is no more of it. */
+    endNote: {
+      zh: '未完待续……',
+      en: 'To be continued…',
+      ko: '다음에 계속…'
+    },
+    content: 'essays/2022.md'
   }
 ];
 
