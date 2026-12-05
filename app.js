@@ -128,6 +128,7 @@ function renderChrome() {
   document.querySelectorAll('[data-nav]').forEach((a) => {
     const key = a.dataset.nav;
     if (d.nav[key]) a.textContent = d.nav[key];
+    if (key === 'writing') a.href = '/writing/?lang=' + state.lang;
   });
   $('#sb-name').textContent = d.profile.name;
   $('#sb-alt').textContent = d.profile.alt;
@@ -157,7 +158,7 @@ function renderHero(h) {
     const w = state.data.writingRow || { title: 'Writing', desc: '' };
     const at = rows.findIndex((r) => r.id === 'personal');
     rows.splice(at < 0 ? rows.length : at, 0,
-      { id: 'writing', href: '/writing/', title: w.title, desc: w.desc });
+      { id: 'writing', href: '/writing/?lang=' + state.lang, title: w.title, desc: w.desc });
     return rows;
   };
   set('#index', indexRows().map((it, i) =>
@@ -533,7 +534,7 @@ function handleRoute({ scroll = true } = {}) {
   // Writing used to open a panel here; it is now a page of its own. Old
   // bookmarks and links that still carry #writing go straight to the journal.
   if (hash === '#writing') {
-    location.replace('/writing/');
+    location.replace('/writing/?lang=' + state.lang);
     return;
   }
 

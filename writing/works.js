@@ -21,6 +21,7 @@ window.WORKS = [
         + '세계와도, 세계에게도 낯선 사람.'
     },
     note: 'The character is Chen Min. She is not me.',
+    notes: { zh: '小说里的人是陈旻。她不是我。', ko: '등장인물은 천민이다. 그는 내가 아니다.' },
     /* Said at the foot of the text, not in the metadata: the reader should
        arrive at the last line and be told there is no more of it. */
     endNote: {
@@ -33,6 +34,7 @@ window.WORKS = [
   {
     slug: 'rural-women',
     title: "Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women",
+    titles: { zh: '中国农村的复杂变迁与农村女性面临的挑战', ko: '중국 농촌의 복합적 변화와 농촌 여성이 직면한 문제' },
     subtitle: null,
     category: 'anthropology',
     language: 'en',
@@ -60,6 +62,7 @@ window.WORKS = [
   {
     slug: 'hermeneutics',
     title: 'Hermeneutics and Second-Person Philosophy',
+    titles: { zh: '诠释学与第二人称哲学', ko: '해석학과 2인칭 철학' },
     subtitle: null,
     category: 'philosophy',
     language: 'en',
@@ -101,7 +104,7 @@ window.WORKS = [
     year: '2025',
     type: 'Final term paper',
     template: 'academic',
-    meta: ['선불교', 'Dept. of Philosophy'],
+    meta: ['선불교', '철학과'],
     metaByLang: { en: ['Zen Buddhism', 'Dept. of Philosophy'], zh: ['禅佛教', '哲学系'] },
     words: '6,490 characters',
     blurb: '从《原人论》出发，经华严的「事事无碍」走到禅的「本来面目」，最后把八字读作'
@@ -120,13 +123,14 @@ window.WORKS = [
   {
     slug: 'huayan-gender',
     title: '화엄경 세계관과 현대 사회의 젠더 정체성',
-    subtitle: 'The Huayan Worldview and Gender Identity in Contemporary Society',
+    titles: { zh: '华严经的世界观与当代社会的性别认同', ko: '화엄경 세계관과 현대 사회의 젠더 정체성' },
+    subtitle: null,
     category: 'philosophy',
     language: 'ko',
     year: '2025',
     type: 'Final term paper',
     template: 'academic',
-    meta: ['화엄철학', 'Dept. of Philosophy'],
+    meta: ['화엄철학', '철학과'],
     metaByLang: { en: ['Huayan philosophy', 'Dept. of Philosophy'], zh: ['华严哲学', '哲学系'] },
     quote: '“We live in a house of mirrors and think we are looking out the windows.” — Fritz Perls',
     words: '14,382 characters',
@@ -147,6 +151,7 @@ window.WORKS = [
   {
     slug: 'why-the-shake',
     title: 'Why the Shake? An Exploratory fNIRS Study of Action Understanding in Humans and Dogs',
+    titles: { zh: '为何摇晃？一项关于人和狗的动作理解的探索性 fNIRS 研究', ko: '왜 흔드는가? 인간과 개의 행동 이해에 관한 탐색적 fNIRS 연구' },
     subtitle: null,
     category: 'cognitive-science',
     language: 'en',
@@ -214,17 +219,17 @@ window.WORKS.forEach(function (w) {
   if (!w.translations) w.translations = {};
 });
 
-function translation(slug, file, title, extra) {
+function translation(slug, file, title, extra, lang) {
+  lang = lang || 'en';
   var w = window.WORKS.filter(function (x) { return x.slug === slug; })[0];
   if (!w) throw new Error('works.js: unknown slug ' + slug);
-  w.translations.en = {
+  w.translations[lang] = {
     content: 'translations/' + file,
     translator: 'Gemini',
     title: title,
-    /* The English pages carry their own <html lang>, set to en. */
-    titleLang: 'en'
+    titleLang: lang
   };
-  if (extra) for (var k in extra) if (extra.hasOwnProperty(k)) w.translations.en[k] = extra[k];
+  if (extra) for (var k in extra) if (extra.hasOwnProperty(k)) w.translations[lang][k] = extra[k];
 }
 
 translation('2022', '2022.en.md', '2022', {
@@ -247,5 +252,11 @@ translation(
 translation('huayan-gender', 'huayan-gender.en.md',
   'The Huayan Worldview and Gender Identity in Contemporary Society', {
   /* its subtitle is that same English title — do not print it twice */
-  subtitle: ''
+  subtitle: '',
+  translator: 'Gemini / Codex'
 });
+
+translation('2022', '2022.ko.md', '2022', {
+  translator: 'Codex',
+  type: '미완성 소설'
+}, 'ko');

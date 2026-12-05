@@ -18,6 +18,8 @@
       all: 'All',
       empty: 'Nothing in this discipline yet.',
       indexTitle: 'Index',
+      writingTitle: 'Writing',
+      interfaceLanguage: 'Interface language',
       selectedLabel: 'Selected writings',
       indexLink: 'Index',
       journalLink: 'Journal',
@@ -41,6 +43,9 @@
       all: '全部',
       empty: '这一学科暂时还没有作品。',
       indexTitle: '目录',
+      writingTitle: '写作',
+      interfaceLanguage: '界面语言',
+      types: {'Fiction — unfinished': '未完小说', 'Course essay': '课程论文', 'Final examination essay': '期末考试论文', 'Final term paper': '期末论文', 'Final research report': '期末研究报告'},
       selectedLabel: '选篇',
       indexLink: '目录',
       journalLink: '手记',
@@ -62,6 +67,9 @@
       all: '전체',
       empty: '이 분과에는 아직 글이 없습니다.',
       indexTitle: '목차',
+      writingTitle: '글쓰기',
+      interfaceLanguage: '인터페이스 언어',
+      types: {'Fiction — unfinished': '미완성 소설', 'Course essay': '수업 에세이', 'Final examination essay': '기말시험 에세이', 'Final term paper': '기말 논문', 'Final research report': '최종 연구 보고서'},
       selectedLabel: '선집',
       indexLink: '목차',
       journalLink: '저널',
@@ -95,7 +103,7 @@
     if (codes.indexOf(fromUrl) !== -1) return fromUrl;
     var stored = '';
     try {
-      stored = localStorage.getItem('writing-ui-lang') || localStorage.getItem('site-lang');
+      stored = localStorage.getItem('site-lang') || localStorage.getItem('writing-ui-lang');
     } catch (e) {}
     stored = normalizeLang(stored);
     if (codes.indexOf(stored) !== -1) return stored;
@@ -194,13 +202,43 @@
   // reading-page state, kept so a UI-language switch can re-render the chrome
   var currentWork = null;
   var currentHeads = [];
+  var readingRequest = 0;
+
+  function selectLanguage(code) {
+    lang = code;
+    try {
+      localStorage.setItem('writing-ui-lang', lang);
+      localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
+    } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  }
+
+  function withLang(path) {
+    return path + '?lang=' + lang;
+  }
+
+  function localizedTitle(work) {
+    var tr = translationOf(work, lang);
+    return (tr && tr.title) || (work.titles && work.titles[lang]) || work.title;
+  }
 
   // The one navigation word that differs between the two writing pages.
   function labelNav() {
+    var sw = document.getElementById('langswitch');
+    if (sw) sw.setAttribute('aria-label', t('interfaceLanguage'));
+    var masthead = document.getElementById('masthead');
+    if (masthead) masthead.lang = BCP47[lang];
+    document.querySelectorAll('.masthead__mark').forEach(function (link) {
+      link.href = withLang('../../');
+      var label = link.querySelector('.mark__en');
+      if (label) label.textContent = t('writingTitle');
+    });
     var a = document.getElementById('nav-index');
-    if (a) a.textContent = t('indexLink');
+    if (a) { a.textContent = t('indexLink'); a.href = withLang('archive/'); }
     var b = document.getElementById('nav-journal');
-    if (b) b.textContent = t('journalLink');
+    if (b) { b.textContent = t('journalLink'); b.href = withLang('../'); }
   }
 
   function initChrome() {
@@ -215,11 +253,7 @@
         b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
         b.addEventListener('click', function () {
           if (b.dataset.lang === lang) return;
-          lang = b.dataset.lang;
-          try {
-            localStorage.setItem('writing-ui-lang', lang);
-            localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
-          } catch (e) {}
+          selectLanguage(b.dataset.lang);
           Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
             x.setAttribute('aria-pressed', String(x.dataset.lang === lang));
           });
@@ -289,6 +323,7 @@
   }
 
   function labelIndex() {
+    document.title = t('indexTitle') + ' — Cai Dong';
     var title = document.getElementById('index-title');
     if (title) title.textContent = t('indexTitle');
     var kicker = document.getElementById('index-kicker');
@@ -332,13 +367,13 @@
       // title, subtitle, and the serif that title is set in. The kicker still
       // names the language it was written in.
       var tr = translationOf(w, lang);
-      var title = (tr && tr.title) || (w.titles && w.titles[lang]) || w.title;
+      var title = localizedTitle(w);
       var subtitle = (tr && tr.subtitle !== undefined) ? tr.subtitle
         : ((w.subtitles && w.subtitles[lang]) || w.subtitle || '');
       var titleLang = (tr && tr.titleLang) || ((w.titles && w.titles[lang]) ? lang : orig);
       var longTitle = String(title || '').length > 60 ? ' data-long' : '';
       return '<li class="work">' +
-        '<a class="work__link" href="../' + esc(w.slug) + '/" data-alang="' + esc(titleLang) + '">' +
+        '<a class="work__link" href="../' + esc(w.slug) + '/?lang=' + lang + '" data-alang="' + esc(titleLang) + '">' +
           '<span class="work__n">' + String(n).padStart(2, '0') + '</span>' +
           '<span class="work__body">' +
             '<span class="work__kicker">' + esc(catLabel(w.category)) + ' · ' +
@@ -430,14 +465,14 @@
   /* Colophon: only rendered when the reader is not looking at the source text.
      Returns '' for the original, so the article body stays untouched. */
   function colophonFor(work, shownLang) {
-    if (shownLang === work.originalLang) return '';
     var orig = work.originalLang;
-    var tr = translationOf(work, shownLang);
+    if (shownLang === orig && lang === orig) return '';
+    var tr = shownLang === orig ? null : translationOf(work, shownLang);
 
     if (!tr) {
       // No translation published for this language: say so rather than pretend.
-      return '<aside class="colophon colophon--fallback">' +
-        '<p>' + esc(t('noTranslation', { lang: langLabel(shownLang) })) + '</p>' +
+      return '<aside class="colophon colophon--fallback" lang="' + BCP47[lang] + '">' +
+        '<p>' + esc(t('noTranslation', { lang: langLabel(lang) })) + '</p>' +
         '</aside>';
     }
 
@@ -447,7 +482,7 @@
     // used to point at a "#orig" anchor that existed nowhere; switching the
     // edition is what the reader actually wants, and it keeps them on the
     // page they were reading.
-    return '<aside class="colophon">' +
+    return '<aside class="colophon" lang="' + BCP47[lang] + '">' +
       '<p>' + body + ' ' +
         '<a class="colophon__link" href="#" data-read-original="' + esc(orig) + '">'
         + esc(t('readOriginal')) + ' <span aria-hidden="true">&rarr;</span></a>' +
@@ -476,11 +511,16 @@
     var work = workArg || works[idx];
     if (!work) return;
 
+    currentWork = work;
+    var request = ++readingRequest;
+    labelNav();
+    var nav = document.querySelector('.masthead__nav > a');
+    if (nav) { nav.textContent = catLabel(work.category); nav.href = withLang('../archive/'); }
     var shown = readingLang(work);
     var tr = shown === work.originalLang ? null : translationOf(work, shown);
     // A work may carry its title in several languages even when only one of
     // them has a published edition; the reader's language picks the row.
-    var titleText = (tr && tr.title) || (work.titles && work.titles[lang]) || work.title;
+    var titleText = localizedTitle(work);
     var subtitle = (tr && tr.subtitle !== undefined) ? tr.subtitle
       : ((work.subtitles && work.subtitles[lang]) || work.subtitle || '');
     var alang = (tr && tr.titleLang) || ((work.titles && work.titles[lang]) ? lang : work.originalLang);
@@ -494,23 +534,24 @@
     // head content
     var head = document.getElementById('article-head');
     if (head) {
-      var metaBits = [work.year, t('readingIn', { lang: langLabel(shown) }), fieldOf(work, tr, 'type')]
+      var metaBits = [work.year, t('readingIn', { lang: langLabel(shown) }), (UI[lang].types || {})[fieldOf(work, tr, 'type')] || fieldOf(work, tr, 'type')]
         .concat(fieldOf(work, tr, 'meta'));
       // Source language is a fact about the piece, so it is stated even when
       // the reader is already reading the original — just said plainly.
       if (shown !== work.originalLang) metaBits.push(t('sourceLang', { lang: langShort(work.originalLang) }));
       metaBits = metaBits.filter(Boolean);
       var words = fieldOf(work, tr, 'words');
-      if (words) metaBits.push(words);
+      if (words) metaBits.push(words.replace(/ words$/, lang === 'zh' ? ' 词' : lang === 'ko' ? '단어' : ' words')
+        .replace(/ characters$/, lang === 'zh' ? ' 字' : lang === 'ko' ? '자' : ' characters'));
 
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       head.innerHTML = '' +
-        '<div class="article-head__kicker">' +
-          '<a href="../archive/">Writing</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
+        '<div class="article-head__kicker" lang="' + BCP47[lang] + '">' +
+          '<a href="' + withLang('../archive/') + '">' + esc(t('writingTitle')) + '</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
         '</div>' +
-        '<h1 class="article-title"' + longTitle + '>' + esc(titleText) + '</h1>' +
+        '<h1 class="article-title" lang="' + BCP47[alang] + '"' + longTitle + '>' + esc(titleText) + '</h1>' +
         (subtitle ? '<p class="article-sub">' + esc(subtitle).replace(/\n/g, '<br>') + '</p>' : '') +
-        '<div class="article-meta">' + metaBits.join('<span class="dot">·</span>') + '</div>' +
+        '<div class="article-meta" lang="' + BCP47[lang] + '">' + metaBits.map(esc).join('<span class="dot">·</span>') + '</div>' +
         (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
     }
 
@@ -527,6 +568,7 @@
     fetch(mdUrl, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (text) {
+        if (request !== readingRequest) return;
         var r = renderMarkdown(text);
         // The essay opens with its own title; the head already carries it, so
         // the duplicate line and its contents entry are dropped. Compared
@@ -559,11 +601,7 @@
             e.preventDefault();
             var target = back.getAttribute('data-read-original');
             if (!target || target === lang) return;
-            lang = target;
-            try {
-            localStorage.setItem('writing-ui-lang', lang);
-            localStorage.setItem('site-lang', lang === 'zh' ? 'cn' : lang);
-          } catch (e) {}
+            selectLanguage(target);
             var sw = document.getElementById('langswitch');
             if (sw) {
               Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) {
@@ -579,6 +617,7 @@
         initFadeIn(bodyEl);
       })
       .catch(function (err) {
+        if (request !== readingRequest) return;
         try { console.error('journal: could not render', src, err && err.stack || err); } catch (e) {}
         bodyEl.innerHTML = '<p style="color:var(--ink-soft)">This text could not be loaded. ' +
           'It is kept at <code>' + esc(src) + '</code>.</p>';
@@ -612,9 +651,10 @@
       var noteHtml = '';
       if (work.note) {
         noteHtml += '<span class="note-label">' + esc(t('authorNote')) + '</span>'
-          + esc(work.note);
+          + esc((work.notes && work.notes[lang]) || work.note);
       }
       if (noteHtml) {
+        noteEl.lang = BCP47[lang];
         noteEl.style.display = '';
         noteEl.innerHTML = noteHtml;
       }
@@ -626,13 +666,14 @@
     var next = idx < works.length - 1 ? works[idx + 1] : null;
     var pager = document.getElementById('pager');
     if (pager) {
-      var ph = prev ? '<a class="prev" href="../' + esc(prev.slug) + '/">' +
+      pager.lang = BCP47[lang];
+      var ph = prev ? '<a class="prev" href="../' + esc(prev.slug) + '/?lang=' + lang + '">' +
           '<span class="dir">' + esc(t('previous')) + '</span>' +
-          '<span class="t">' + esc(prev.title) + '</span></a>'
+          '<span class="t">' + esc(localizedTitle(prev)) + '</span></a>'
         : '<span></span>';
-      var nh = next ? '<a class="next" href="../' + esc(next.slug) + '/">' +
+      var nh = next ? '<a class="next" href="../' + esc(next.slug) + '/?lang=' + lang + '">' +
           '<span class="dir">' + esc(t('next')) + '</span>' +
-          '<span class="t">' + esc(next.title) + '</span></a>'
+          '<span class="t">' + esc(localizedTitle(next)) + '</span></a>'
         : '<span></span>';
       pager.innerHTML = ph + nh;
     }
@@ -688,6 +729,9 @@
   // UI language — so it has to be re-stated whenever that changes, not only at
   // boot.
   function labelDoor() {
+    document.title = t('writingTitle') + ' — Cai Dong';
+    var title = document.getElementById('door-title');
+    if (title) title.textContent = t('writingTitle');
     var stage = document.getElementById('door-stage');
     var label = document.getElementById('door-label');
     if (label) label.textContent = t('openJournal');
@@ -722,7 +766,7 @@
     }
 
     function toArchive() {
-      window.location.assign('archive/');
+      window.location.assign(withLang('archive/'));
     }
 
     // Reduced motion: no theatre, but the journal is still the way in, so the
