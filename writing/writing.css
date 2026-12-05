@@ -869,12 +869,13 @@ html[data-alang="ko"] .article-title {
 .colophon__link {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--rule);
+  text-decoration-color: var(--accent-ink);
   text-underline-offset: 3px;
-  transition: text-decoration-color .24s var(--ease);
+  transition: color .24s var(--ease);
   white-space: nowrap;
 }
-.colophon__link:hover { text-decoration-color: var(--accent-ink); }
+.colophon__link:is(:hover, :focus-visible),
+.refs a:is(:hover, :focus-visible) { color: var(--accent-ink); }
 .colophon__link span { display: inline-block; transition: transform .24s var(--ease); }
 .colophon__link:hover span { transform: translateX(2px); }
 
@@ -1058,9 +1059,10 @@ html[data-alang="ko"] .article-body blockquote {
 }
 .refs__marker { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .refs a {
-  color: var(--accent-ink);
+  color: var(--ink);
   overflow-wrap: anywhere;
   text-decoration: underline;
+  text-decoration-color: var(--accent-ink);
   text-underline-offset: 0.15em;
 }
 
