@@ -42,6 +42,7 @@ window.WORKS = [
     meta: ['화엄철학', '철학과'],
     metaByLang: { en: ['Huayan philosophy', 'Dept. of Philosophy'], zh: ['华严哲学', '哲学系'] },
     quote: '“We live in a house of mirrors and think we are looking out the windows.” — Fritz Perls',
+    quotes: { zh: '“我们住在一间满是镜子的房子里，却以为自己正透过窗户向外看。”——弗里茨·珀尔斯' },
     words: '14,382 characters',
     blurb: '以华严的十宗判教与「性空缘起」重读性别：如果「我」本无自性，那么性别认同是在'
          + '哪一种意义上被构成的，又是在哪一种意义上可以不被构成。',
@@ -260,3 +261,11 @@ translation('2022', '2022.ko.md', '2022', {
   translator: 'Codex',
   type: '미완성 소설'
 }, 'ko');
+
+window.WORKS.forEach(function (work) {
+  if (work.originalLang === 'zh') return;
+  translation(work.slug, work.slug + '.zh.md', work.titles.zh, {
+    translator: 'Codex',
+    words: ''
+  }, 'zh');
+});

@@ -1022,6 +1022,16 @@ html[data-alang="ko"] .article-body blockquote {
 .article-body blockquote p { margin-bottom: .6em; }
 .article-body blockquote p:last-child { margin-bottom: 0; }
 
+.article-table { overflow-x: auto; margin: 1.5rem 0; }
+.article-table table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.article-table th, .article-table td {
+  padding: 0.5rem 0.65rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.article-table th { font-weight: 600; }
+
 .article-body .refs p {
   font-size: 14.5px;
   line-height: 1.6;

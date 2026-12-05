@@ -24,6 +24,8 @@
       indexLink: 'Index',
       journalLink: 'Journal',
       contents: 'Contents',
+      loading: 'Loading article…',
+      loadError: 'This article could not be loaded.',
       previous: 'Previous',
       next: 'Next',
       authorNote: 'Author’s note',
@@ -50,6 +52,8 @@
       indexLink: '目录',
       journalLink: '手记',
       contents: '目录',
+      loading: '正在加载正文…',
+      loadError: '正文加载失败。',
       previous: '上一篇',
       next: '下一篇',
       authorNote: '作者附记',
@@ -74,6 +78,8 @@
       indexLink: '목차',
       journalLink: '저널',
       contents: '목차',
+      loading: '본문을 불러오는 중…',
+      loadError: '본문을 불러오지 못했습니다.',
       previous: '이전 글',
       next: '다음 글',
       authorNote: '글쓴이의 말',
@@ -410,17 +416,26 @@
 
   function renderMarkdown(md) {
     var lines = md.replace(/\r\n/g, '\n').split('\n');
-    var out = [], buf = [], inRefs = false, refs = [];
+    var out = [], buf = [], inRefs = false;
     var hIndex = 0, heads = [];
 
     function flush() {
       if (!buf.length) return;
       var text = buf.join(' ').trim();
-      if (text) {
-        if (inRefs) refs.push('<p>' + inline(text) + '</p>');
-        else out.push('<p>' + inline(text) + '</p>');
-      }
+      if (text) out.push('<p>' + inline(text) + '</p>');
       buf = [];
+    }
+
+    function cells(line) {
+      if (!line || !line.trim().startsWith('|') || !line.trim().endsWith('|')) return [];
+      return line.trim().slice(1, -1).split('|').map(function (cell) { return cell.trim(); });
+    }
+
+    function tableRow(row, tag) {
+      var attr = tag === 'th' ? ' scope="col"' : '';
+      return '<tr>' + row.map(function (cell) {
+        return '<' + tag + attr + '>' + inline(cell) + '</' + tag + '>';
+      }).join('') + '</tr>';
     }
 
     for (var i = 0; i < lines.length; i++) {
@@ -428,6 +443,26 @@
       var trimmed = ln.trim();
 
       if (!trimmed) { flush(); continue; }
+
+      if (trimmed.startsWith('|')) {
+        var header = cells(trimmed);
+        var delimiter = cells(lines[i + 1]);
+        if (header.length && delimiter.length === header.length &&
+            delimiter.every(function (cell) { return /^:?-{3,}:?$/.test(cell); })) {
+          flush();
+          out.push('<div class="article-table"><table><thead>' + tableRow(header, 'th') +
+            '</thead><tbody>');
+          i++;
+          var row = cells(lines[i + 1]);
+          while (row.length === header.length) {
+            out.push(tableRow(row, 'td'));
+            i++;
+            row = cells(lines[i + 1]);
+          }
+          out.push('</tbody></table></div>');
+          continue;
+        }
+      }
 
       var h = trimmed.match(/^(#{2,3})\s+(.*)$/);
       if (h) {
@@ -538,13 +573,17 @@
         .concat(fieldOf(work, tr, 'meta'));
       // Source language is a fact about the piece, so it is stated even when
       // the reader is already reading the original — just said plainly.
-      if (shown !== work.originalLang) metaBits.push(t('sourceLang', { lang: langShort(work.originalLang) }));
+      if (shown !== work.originalLang) {
+        var original = lang === 'zh' ? langLabel(work.originalLang) : langShort(work.originalLang);
+        metaBits.push(t('sourceLang', { lang: original }));
+      }
       metaBits = metaBits.filter(Boolean);
       var words = fieldOf(work, tr, 'words');
       if (words) metaBits.push(words.replace(/ words$/, lang === 'zh' ? ' 词' : lang === 'ko' ? '단어' : ' words')
         .replace(/ characters$/, lang === 'zh' ? ' 字' : lang === 'ko' ? '자' : ' characters'));
 
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
+      var quote = (work.quotes && work.quotes[lang]) || work.quote;
       head.innerHTML = '' +
         '<div class="article-head__kicker" lang="' + BCP47[lang] + '">' +
           '<a href="' + withLang('../archive/') + '">' + esc(t('writingTitle')) + '</a><span class="dot">·</span>' + esc(catLabel(work.category)) +
@@ -552,13 +591,20 @@
         '<h1 class="article-title" lang="' + BCP47[alang] + '"' + longTitle + '>' + esc(titleText) + '</h1>' +
         (subtitle ? '<p class="article-sub">' + esc(subtitle).replace(/\n/g, '<br>') + '</p>' : '') +
         '<div class="article-meta" lang="' + BCP47[lang] + '">' + metaBits.map(esc).join('<span class="dot">·</span>') + '</div>' +
-        (work.quote ? '<p class="article-quote">' + esc(work.quote) + '</p>' : '');
+        (quote ? '<p class="article-quote">' + esc(quote) + '</p>' : '');
     }
 
     // body
     var bodyEl = document.getElementById('article-body');
     if (!bodyEl) return;
     var src = (tr && tr.content) || work.content;
+    var currentEdition = bodyEl.dataset.edition || work.originalLang;
+    if (shown !== currentEdition || bodyEl.getAttribute('aria-busy') === 'true') {
+      bodyEl.setAttribute('aria-busy', 'true');
+      bodyEl.innerHTML = '<p role="status" lang="' + BCP47[lang] + '">' + esc(t('loading')) + '</p>';
+      currentHeads = [];
+      renderReadingUI();
+    }
 
     // Reading pages live at /writing/<slug>/, so the markdown sits one level up.
     // `src` is already stored as a writing/-relative path (essays/… or
@@ -590,6 +636,8 @@
         bodyEl.innerHTML = colophonFor(work, shown) + bodyHtml +
           (endNote ? '<p class="article-endnote">' + esc(endNote) + '</p>' : '');
 
+        bodyEl.dataset.edition = shown;
+        bodyEl.removeAttribute('aria-busy');
         currentWork = work;
         currentHeads = heads;
         renderReadingUI();
@@ -619,8 +667,8 @@
       .catch(function (err) {
         if (request !== readingRequest) return;
         try { console.error('journal: could not render', src, err && err.stack || err); } catch (e) {}
-        bodyEl.innerHTML = '<p style="color:var(--ink-soft)">This text could not be loaded. ' +
-          'It is kept at <code>' + esc(src) + '</code>.</p>';
+        bodyEl.removeAttribute('aria-busy');
+        bodyEl.innerHTML = '<p role="alert" lang="' + BCP47[lang] + '">' + esc(t('loadError')) + '</p>';
       });
   }
 
@@ -641,6 +689,9 @@
           return '<li><a href="#' + h.id + '"><span class="n">' +
             String(n + 1).padStart(2, '0') + '</span>' + esc(h.title) + '</a></li>';
         }).join('') + '</ol>';
+    } else if (tocEl) {
+      tocEl.style.display = 'none';
+      tocEl.textContent = '';
     }
 
     // author note. The original was submitted as a PDF, but the piece lives
