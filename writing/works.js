@@ -34,7 +34,7 @@ window.WORKS = [
   {
     slug: 'rural-women',
     title: "Analyzing the Complex Dynamics of China's Rural Areas and the Challenges Faced by Rural Women",
-    titles: { zh: '中国农村的复杂变迁与农村女性面临的挑战', ko: '중국 농촌의 복합적 변화와 농촌 여성이 직면한 문제' },
+    titles: { zh: '中国农村社会的复杂运行机制与农村女性面临的挑战', ko: '중국 농촌 사회의 복합적 작동 방식과 농촌 여성이 직면한 과제' },
     subtitle: null,
     category: 'anthropology',
     language: 'en',
