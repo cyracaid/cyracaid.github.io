@@ -414,6 +414,18 @@
       .replace(/(^|[\s(])_([^_]+)_/g, '$1<em>$2</em>');
   }
 
+  function referenceText(text) {
+    return text.split(/(https?:\/\/[^\s<>"“”]+|\bDOI:\s*10\.\d{4,9}\/[^\s<>"“”]+)/gi)
+      .map(function (part, index) {
+        if (index % 2 === 0) return inline(part);
+        var prefix = (part.match(/^DOI:\s*/i) || [''])[0];
+        var value = part.slice(prefix.length).replace(/[.,;。；，]+$/, '');
+        var href = prefix ? 'https://doi.org/' + value : value;
+        return esc(prefix) + '<a href="' + esc(href) + '">' + esc(value) + '</a>' +
+          esc(part.slice(prefix.length + value.length));
+      }).join('');
+  }
+
   function renderMarkdown(md) {
     var lines = md.replace(/\r\n/g, '\n').split('\n');
     var out = [], buf = [], inRefs = false;
@@ -422,7 +434,16 @@
     function flush() {
       if (!buf.length) return;
       var text = buf.join(' ').trim();
-      if (text) out.push('<p>' + inline(text) + '</p>');
+      if (text && inRefs) {
+        var marker = text.match(/^(\[\d+\]|\d+[\].)])\s*/);
+        var entry = text.slice(marker ? marker[0].length : 0).replace(/^[-*+]\s+/, '');
+        out.push(marker
+          ? '<li class="refs__numbered"><span class="refs__marker">' + esc(marker[1]) +
+            '</span><span>' + referenceText(entry) + '</span></li>'
+          : '<li>' + referenceText(entry) + '</li>');
+      } else if (text) {
+        out.push('<p>' + inline(text) + '</p>');
+      }
       buf = [];
     }
 
@@ -444,7 +465,7 @@
 
       if (!trimmed) { flush(); continue; }
 
-      if (trimmed.startsWith('|')) {
+      if (!inRefs && trimmed.startsWith('|')) {
         var header = cells(trimmed);
         var delimiter = cells(lines[i + 1]);
         if (header.length && delimiter.length === header.length &&
@@ -472,18 +493,21 @@
         var isRefs = /^(References|Works Cited|Bibliography|참고\s*문헌|参考文献|引用文献)[:：]?$/i.test(title);
         var id = (title.toLowerCase().replace(/[^\w\u4e00-\u9fa5\uac00-\ud7a3]+/g, '-')
                   .replace(/^-+|-+$/g, '')) || ('s' + hIndex);
+        if (inRefs) out.push('</ul></section>');
+        inRefs = isRefs;
         if (isRefs) {
-          inRefs = true;
-          out.push('<h2 id="' + id + '">' + inline(title) + '</h2><div class="refs">');
+          out.push('<section class="references" aria-labelledby="' + id + '"><h2 id="' + id + '">' +
+            inline(title) + '</h2><ul class="refs" role="list">');
         } else {
-          if (inRefs) { out.push('</div>'); inRefs = false; }
           out.push('<h2 id="' + id + '">' + inline(title) + '</h2>');
         }
         heads.push({ id: id, title: title });
         continue;
       }
 
-      if (trimmed.charAt(0) === '>') {
+      if (inRefs && /^(?:[-*+]\s+|\[\d+\]|\d+[\].)]\s*)/.test(trimmed)) flush();
+
+      if (!inRefs && trimmed.charAt(0) === '>') {
         flush();
         out.push('<blockquote><p>' + inline(trimmed.replace(/^>\s?/, '')) + '</p></blockquote>');
         continue;
@@ -492,7 +516,7 @@
       buf.push(trimmed);
     }
     flush();
-    if (inRefs) out.push('</div>');
+    if (inRefs) out.push('</ul></section>');
 
     return { html: out.join('\n'), heads: heads };
   }

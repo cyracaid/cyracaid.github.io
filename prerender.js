@@ -72,63 +72,6 @@ const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Minimal Markdown -> HTML. Must match writing.js renderMarkdown() output, since
-// the client re-renders the same source on load and the two should not differ.
-function inlineMd(s) {
-  return esc(s)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[\s(])\*([^*]+)\*/g, '$1<em>$2</em>')
-    .replace(/(^|[\s(])_([^_]+)_/g, '$1<em>$2</em>');
-}
-
-function markdown(md) {
-  const lines = md.replace(/\r\n/g, '\n').split('\n');
-  const out = [], heads = [];
-  let buf = [], inRefs = false, hIndex = 0;
-
-  const flush = () => {
-    if (!buf.length) return;
-    const text = buf.join(' ').trim();
-    if (text) out.push('<p>' + inlineMd(text) + '</p>');
-    buf = [];
-  };
-
-  for (const raw of lines) {
-    const trimmed = raw.trim();
-    if (!trimmed) { flush(); continue; }
-
-    const h = trimmed.match(/^(#{2,3})\s+(.*)$/);
-    if (h) {
-      flush();
-      hIndex++;
-      const title = h[2].trim();
-      const isRefs = /^(References|Works Cited|Bibliography|참고\s*문헌|参考文献|引用文献)[:：]?$/i.test(title);
-      const id = (title.toLowerCase().replace(/[^\w\u4e00-\u9fa5\uac00-\ud7a3]+/g, '-')
-        .replace(/^-+|-+$/g, '')) || ('s' + hIndex);
-      if (isRefs) {
-        inRefs = true;
-        out.push('<h2 id="' + id + '">' + inlineMd(title) + '</h2><div class="refs">');
-      } else {
-        if (inRefs) { out.push('</div>'); inRefs = false; }
-        out.push('<h2 id="' + id + '">' + inlineMd(title) + '</h2>');
-      }
-      heads.push({ id, title });
-      continue;
-    }
-
-    if (trimmed.charAt(0) === '>') {
-      flush();
-      out.push('<blockquote><p>' + inlineMd(trimmed.replace(/^>\s?/, '')) + '</p></blockquote>');
-      continue;
-    }
-
-    buf.push(trimmed);
-  }
-  flush();
-  if (inRefs) out.push('</div>');
-  return { html: out.join('\n'), heads };
-}
-
 const LANGS = { en: 'English', zh: '中文', ko: '한국어' };
 // Discipline labels as the index shows them. The baked head used to print the
 // raw key, so a crawler read "philosophy" and a reader saw it for a moment.
@@ -209,6 +152,7 @@ server.listen(0, async () => {
   // byte sequences).
   const sandbox = new JSDOM('', { url: base + 'writing/', runScripts: 'dangerously' }).window;
   sandbox.eval(fs.readFileSync(path.join(WRITING, 'works.js'), 'utf8'));
+  sandbox.eval(fs.readFileSync(path.join(WRITING, 'writing.js'), 'utf8'));
   const works = sandbox.WORKS;
 
   if (!Array.isArray(works) || !works.length) {
@@ -232,7 +176,7 @@ server.listen(0, async () => {
     }
 
     const md = fs.readFileSync(src, 'utf8');
-    const parsed = markdown(md);
+    const parsed = sandbox.WRITING.renderMarkdown(md);
     let bodyHtml = parsed.html;
     let heads = parsed.heads;
     // mirror writing.js: a leading heading that repeats the title is dropped

@@ -56,7 +56,9 @@ As mentioned earlier, within the context of rural women experiencing bullying, i
 
 2] On the Chinese Spirit in Hegel’s Philosophy of History, Beilei Shi, Advances in Philosophy, 2022, 11(4), 813-819
 
-3] The Oral History of the Trafficked Women to Marriage (被拐卖婚迁妇女访谈实录), Wang Jinling, Social Sciences Academic Press(China) 2018, ISBN 9787520123341 4]中国农村妇女情感自述, 郑荣昌, 贵州人民出版, 2000, ISBN 9787221051158
+3] The Oral History of the Trafficked Women to Marriage (被拐卖婚迁妇女访谈实录), Wang Jinling, Social Sciences Academic Press(China) 2018, ISBN 9787520123341
+
+4] 中国农村妇女情感自述, 郑荣昌, 贵州人民出版, 2000, ISBN 9787221051158
 
 5] ‘A room of one's own’: the meaning of spatial autonomy for unmarried women in neoliberal South Korea, Jesook Song, Gender, Place & Culture, 17:2, 131-149, 2010, DOI: 10.1080/09663691003600264
 

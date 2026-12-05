@@ -1032,13 +1032,36 @@ html[data-alang="ko"] .article-body blockquote {
 }
 .article-table th { font-weight: 600; }
 
-.article-body .refs p {
-  font-size: 14.5px;
-  line-height: 1.6;
-  margin-bottom: .7em;
-  padding-left: 22px;
-  text-indent: -22px;
-  color: #4A454C;
+.article-body .references {
+  margin-block-start: 3.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+.article-body .references h2 { margin: 0 0 1.1rem; }
+.refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.refs li + li { margin-block-start: 0.64rem; }
+.refs li:not(.refs__numbered) {
+  padding-inline-start: 1.45em;
+  text-indent: -1.45em;
+}
+.refs__numbered {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  gap: 0.35em;
+}
+.refs__marker { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.refs a {
+  color: var(--accent-ink);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* author note + pagination ------------------------------------------- */

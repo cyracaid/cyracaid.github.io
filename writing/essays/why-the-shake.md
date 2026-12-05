@@ -106,7 +106,9 @@ Bekoff, M. (1995). Play signals as punctuation: The structure of social play in 
 
 Bhat, A. N., Hoffman, M. D., Trost, S. L., Culotta, M. L., Eilbott, J., Tsuzuki, D., & Pelphrey, K. A. (2017). Cortical activation during action observation, action execution, and interpersonal synchrony in adults: A functional near-infrared spectroscopy (fNIRS) study. Frontiers in Human Neuroscience, 11, 431. https://doi.org/10.3389/fnhum.2017.00431
 
-Bryce, A., Nurkin, P., & Horowitz, A. (2024). Shake it off: Investigating the function of a domestic dog behavior in social contexts. Animals, 14(22), 3248. https://doi.org/10.3390/ani14223248 d'Ascoli, S., Rapin, J., Benchetrit, Y., Brookes, T., Begany, K., Raugel, J., Banville, H., & King, J.-R. (2026). A foundation model of vision, audition, and language for in-silico neuroscience. arXiv. https://arxiv.org/abs/2605.04326
+Bryce, A., Nurkin, P., & Horowitz, A. (2024). Shake it off: Investigating the function of a domestic dog behavior in social contexts. Animals, 14(22), 3248. https://doi.org/10.3390/ani14223248
+
+d'Ascoli, S., Rapin, J., Benchetrit, Y., Brookes, T., Begany, K., Raugel, J., Banville, H., & King, J.-R. (2026). A foundation model of vision, audition, and language for in-silico neuroscience. arXiv. https://arxiv.org/abs/2605.04326
 
 Fox, R., Charles, N., Smith, H., & Miele, M. (2023). 'Imagine you are a dog': Embodied learning in multi-species research. Cultural Geographies, 30(3), 429–452. https://doi.org/10.1177/14744740221102907
 
@@ -116,9 +118,9 @@ Gu, X., Yang, B., Gao, S., Yan, L. F., Xu, D., & Wang, W. (2021). Prefrontal fNI
 
 Hobson, H. M., & Bishop, D. V. M. (2017). The interpretation of mu suppression as an index of mirror neuron activity: Past, present and future. Royal Society Open Science, 4, 160662. https://doi.org/10.1098/rsos.160662
 
-Hooker, C. I., & Knight, R. T. (2006). The role of the orbitofrontal cortex in the perception of emotion. In D. H. Zald & S. L. Rauch (Eds.), The orbitofrontal cortex (pp. 297–326).
+Hooker, C. I., & Knight, R. T. (2006). The role of the orbitofrontal cortex in the perception of emotion. In D. H. Zald & S. L. Rauch (Eds.), The orbitofrontal cortex (pp. 297–326). Oxford University Press.
 
-Oxford University Press. Huang, L., Du, F., Huang, W., Ren, H., Qiu, W., Zhang, J., & Wang, Y. (2024). Three-stage dynamic brain-cognitive model of understanding action intention. Brain Topography, 37, 1055–1067. https://doi.org/10.1007/s10548-024-01061-3
+Huang, L., Du, F., Huang, W., Ren, H., Qiu, W., Zhang, J., & Wang, Y. (2024). Three-stage dynamic brain-cognitive model of understanding action intention. Brain Topography, 37, 1055–1067. https://doi.org/10.1007/s10548-024-01061-3
 
 Hurley, S. (2008). The shared circuits model: How control, mirroring, and simulation can enable imitation, deliberation, and mindreading. Behavioral and Brain Sciences, 31(1), 1–22.
 
@@ -126,7 +128,9 @@ Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulati
 
 Lee, D. K. (2016). Alternatives to P value: Confidence interval and effect size. Korean Journal of Anesthesiology, 69(6), 555–562. https://doi.org/10.4097/kjae.2016.69.6.555
 
-Liew, S.-L., Han, S., & Aziz-Zadeh, L. (2011). Familiarity modulates mirror neuron and mentalizing regions during intention understanding. Human Brain Mapping, 32(11), 1986–1997. OBELAB (2020). NIRSIT Lite User Manual. OBELAB Inc.
+Liew, S.-L., Han, S., & Aziz-Zadeh, L. (2011). Familiarity modulates mirror neuron and mentalizing regions during intention understanding. Human Brain Mapping, 32(11), 1986–1997.
+
+OBELAB (2020). NIRSIT Lite User Manual. OBELAB Inc.
 
 Peirce, J. W., Gray, J. R., Simpson, S., MacAskill, M. R., Höchenberger, R., Sogo, H., Kastman, E., & Lindeløv, J. (2019). PsychoPy2: Experiments in behavior made easy. Behavior Research Methods, 51(1), 195–203.
 
