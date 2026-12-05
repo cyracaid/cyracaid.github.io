@@ -166,7 +166,7 @@ window.WORKS = [
         + '세계와도, 세계에게도 낯선 사람.'
     },
     note: 'The character is Chen Min. She is not me.',
-    notes: { zh: '小说里的人是陈旻。她不是我。', ko: '등장인물은 천민이다. 그는 내가 아니다.' },
+    notes: { zh: '小说里的人是陈旻。她不是我。', ko: '소설 속 인물은 천민이다. 천민은 내가 아니다.' },
     /* Said at the foot of the text, not in the metadata: the reader should
        arrive at the last line and be told there is no more of it. */
     endNote: {
@@ -259,13 +259,21 @@ translation('huayan-gender', 'huayan-gender.en.md',
 
 translation('2022', '2022.ko.md', '2022', {
   translator: 'Codex',
-  type: '미완성 소설'
+  type: '미완성 소설',
+  words: ''
 }, 'ko');
 
 window.WORKS.forEach(function (work) {
-  if (work.originalLang === 'zh') return;
-  translation(work.slug, work.slug + '.zh.md', work.titles.zh, {
-    translator: 'Codex',
-    words: ''
-  }, 'zh');
+  if (work.originalLang === 'en') {
+    translation(work.slug, work.slug + '.ko.md', work.titles.ko, {
+      translator: 'Codex',
+      words: ''
+    }, 'ko');
+  }
+  if (work.originalLang !== 'zh') {
+    translation(work.slug, work.slug + '.zh.md', work.titles.zh, {
+      translator: 'Codex',
+      words: ''
+    }, 'zh');
+  }
 });
