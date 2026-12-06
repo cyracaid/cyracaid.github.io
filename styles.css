@@ -72,7 +72,7 @@
   }
   a { color: var(--accent-ink); text-decoration: none; transition: color 0.2s; }
   a:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); text-underline-offset: 3px; }
-  ::selection { background: var(--accent); color: white; }
+  ::selection { background: var(--chartreuse); color: var(--ink); }
 
   /* noise texture overlay from reference aesthetic */
   body::before {
@@ -1486,7 +1486,6 @@ body.project-view .top-nav { display: flex; }
   }
   .sel-body dd { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); max-width: 38em; margin: 2px 0 0; }
 
-  ::selection { background: var(--lavender); color: var(--ink); }
   .section { scroll-margin-top: 72px; }
   .section-lg { scroll-margin-top: 72px; }
 
