@@ -1442,7 +1442,7 @@ body.project-view .top-nav { display: flex; }
   .hero__scroll { color: var(--muted); }
   html[lang^="zh"] .hero__title, html[lang="ko"] .hero__title {
     font-family: 'Songti SC', 'Noto Serif SC', 'Noto Serif KR', 'AppleMyungjo', serif;
-    font-size: clamp(30px, 5.6vw, 62px); line-height: 1.25; letter-spacing: 0;
+    font-size: clamp(30px, 5.6vw, 62px); line-height: 1.45; letter-spacing: 0;
   }
   html[lang^="zh"] .hero__title em, html[lang="ko"] .hero__title em { font-style: normal; }
   @media (max-width: 840px) { .hero__foot { border-top-width: 0.5px; } }
