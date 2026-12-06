@@ -1278,7 +1278,7 @@ body.project-view .top-nav { display: flex; }
     display: block;
     width: 170px; height: 115px;
     margin: 6px auto 14px;
-    background: url("assets/deco-dog.webp?v=20261011b") center / cover no-repeat;
+    background: url("assets/deco-dog.webp?v=1d6cebb9") center / cover no-repeat;
     border-radius: 16px;
     pointer-events: none;
   }
