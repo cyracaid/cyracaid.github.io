@@ -55,7 +55,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+a[href]:is(:hover, :focus-visible) {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-ink);
+}
 
 ::selection { background: rgba(183, 190, 117, .38); }
 
@@ -110,7 +115,8 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-soft);
   transition: color .25s var(--ease);
 }
-.masthead__mark:hover .mark__en { color: var(--accent-ink); }
+a.masthead__mark:is(:hover, :focus-visible) { text-decoration: none; }
+.masthead__mark:is(:hover, :focus-visible) .mark__en { color: var(--accent-ink); }
 
 .masthead__nav {
   display: flex;
@@ -214,7 +220,7 @@ html[data-alang="ko"] .door__lede {
   text-transform: uppercase;
   color: var(--ink-soft);
   text-decoration: underline;
-  text-decoration-color: var(--rule);
+  text-decoration-color: var(--accent-ink);
   text-underline-offset: 4px;
 }
 
@@ -733,9 +739,10 @@ html[data-alang="ko"] .work__kicker {
 }
 
 /* Hover: the row steps three pixels toward the reader and the title darkens.
-   Nothing changes face or weight, so no line ever reflows under the cursor. */
+   The title carries the hover color while the row keeps its layout. */
 .work__link:hover { transform: translateX(3px); }
-.work__link:hover .work__title { color: #17151A; }
+a.work__link:is(:hover, :focus-visible) { text-decoration: none; }
+.work__link:is(:hover, :focus-visible) .work__title { color: var(--accent-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .work__link, .work__title { transition: none; }
@@ -874,8 +881,6 @@ html[data-alang="ko"] .article-title {
   transition: color .24s var(--ease);
   white-space: nowrap;
 }
-.colophon__link:is(:hover, :focus-visible),
-.refs a:is(:hover, :focus-visible) { color: var(--accent-ink); }
 .colophon__link span { display: inline-block; transition: transform .24s var(--ease); }
 .colophon__link:hover span { transform: translateX(2px); }
 
@@ -925,7 +930,6 @@ html[data-alang="ko"] .article-title {
   transition: color .22s var(--ease);
   display: inline-block;
 }
-.toc a:hover { color: var(--accent-ink); }
 .toc .n {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -1102,7 +1106,6 @@ html[data-alang="ko"] .article-body blockquote {
   color: var(--ink-soft);
   transition: color .24s var(--ease);
 }
-.pager a:hover { color: var(--accent-ink); }
 .pager .dir {
   display: block;
   font-size: 9.5px;
