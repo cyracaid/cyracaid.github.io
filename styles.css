@@ -71,7 +71,7 @@
     line-height: 1.6;
   }
   a { color: var(--accent-ink); text-decoration: none; transition: color 0.2s; }
-  a:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   ::selection { background: var(--accent); color: white; }
 
   /* noise texture overlay from reference aesthetic */
@@ -127,17 +127,17 @@
     position: absolute;
     bottom: -4px; left: 0;
     width: 0; height: 1.5px;
-    background: var(--accent-ink);
+    background: var(--lavender);
     height: 2px;
     transition: width 0.25s ease;
   }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
   .nav-links a.current { color: var(--text); }
-  .nav-links a:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: none; }
   .nav-links a.current::before {
     content: ''; position: absolute; left: -9px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
     border-radius: 50%; background: var(--accent);
   }
-  .nav-links a:is(:hover, :focus-visible)::after { width: 100%; }
+  .nav-links a:hover::after { width: 100%; }
   .nav-right { display: flex; align-items: center; gap: 6px; }
   .lang-btn {
     font-size: 11px;
@@ -419,7 +419,7 @@
   .tag-gold  { background: rgba(184, 150, 90, 0.1); color: var(--accent-gold); border-color: rgba(184, 150, 90, 0.2); }
 
   .sidebar-icon-link { color: var(--text-muted); font-size: 12px; transition: color 0.2s; }
-  .sidebar-icon-link:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: none; }
+  .sidebar-icon-link:hover { color: var(--accent-ink); text-decoration: none; }
 
   /* Section */
   .section { margin: 40px 0; }
@@ -680,7 +680,7 @@
     position: relative;
     z-index: 2;
   }
-  .pub-body-links a:is(:hover, :focus-visible) {
+  .pub-body-links a:hover {
     background: rgba(123, 106, 140, 0.12);
     border-color: rgba(123, 106, 140, 0.3);
     text-decoration: none;
@@ -734,6 +734,7 @@
     opacity: 0;
     transition: opacity 0.2s ease;
   }
+  .xp__org a:hover { color: var(--accent-deep); }
   .xp__org a:hover::after,
   .xp__org a:focus-visible::after { opacity: 1; }
   .xp__when {
@@ -878,6 +879,7 @@
     font-style: italic;
     text-decoration: none;
   }
+  .repo-footnote a:hover { color: var(--accent-hover); text-decoration: underline; }
 
   /* ========== Project Detail View ========== */
   #view-project { display: none; }
@@ -906,7 +908,7 @@
     transition: all 0.2s;
     text-decoration: none;
   }
-  .back-link:is(:hover, :focus-visible) {
+  .back-link:hover {
     color: var(--accent-ink);
     border-color: var(--accent-ink);
     background: var(--glow);
@@ -961,7 +963,7 @@
     border: 0.5px solid rgba(123, 106, 140, 0.15);
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
-  .project-links-bar a:is(:hover, :focus-visible) {
+  .project-links-bar a:hover {
     background: rgba(123, 106, 140, 0.12);
     border-color: rgba(123, 106, 140, 0.3);
     transform: translateY(-1px);
@@ -1402,16 +1404,16 @@ body.project-view .top-nav { display: flex; }
     max-width: 14em;
   }
   .hero__title em { font-style: italic; }
-  /* The two phrases that carry the argument, ruled in green: a 2px line
+  /* The two phrases that carry the argument, ruled in chartreuse: a 2px line
      set just below the baseline, the way a proofreader would mark them. */
   .hero__accent {
     background: none;
     text-decoration: underline;
-    text-decoration-color: var(--accent-ink);
+    text-decoration-color: var(--chartreuse);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.14em;
     text-decoration-skip-ink: auto;
-    -webkit-text-decoration-color: var(--accent-ink);
+    -webkit-text-decoration-color: var(--chartreuse);
     -webkit-text-decoration-skip-ink: auto;
   }
   /* CJK sits on a different baseline; the rule comes in a touch closer */
@@ -1434,7 +1436,7 @@ body.project-view .top-nav { display: flex; }
   }
   .hero__links { display: flex; gap: 22px; flex-wrap: wrap; }
   .hero__links a { color: var(--text); }
-  .hero__links a:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: none; }
+  .hero__links a:hover { color: var(--accent-ink); text-decoration: none; }
   .hero__arrow { display: inline-block; transition: transform 180ms ease; }
   .hero__links a:hover .hero__arrow { transform: translate(3px, -3px); }
   .hero__scroll { color: var(--muted); }
@@ -1498,7 +1500,7 @@ body.project-view .top-nav { display: flex; }
   body.panel-open, body.lb-open { overflow: hidden; }
   body.project-view .home, body.project-view #resume { display: none; }
   .nav-logo { text-decoration: none; }
-  .nav-logo:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: none; }
+  .nav-logo:hover { color: var(--accent-ink); text-decoration: none; }
   #view-project { max-width: 1120px; margin: 0 auto; padding: 72px 24px 60px; }
 
   .home { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; }
@@ -1521,7 +1523,7 @@ body.project-view .top-nav { display: flex; }
     display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1fr) 24px; align-items: baseline; gap: 16px;
     padding: 26px 2px; border-bottom: 0.5px solid var(--rule); color: var(--text);
   }
-  .index__row:is(:hover, :focus-visible) { text-decoration: none; }
+  .index__row:hover { text-decoration: none; }
   .index__no { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent); }
   .index__title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); line-height: 1.1; transition: color 180ms ease; }
   .index__desc { font-size: 13.5px; color: var(--text-secondary); }
@@ -1534,7 +1536,7 @@ body.project-view .top-nav { display: flex; }
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
   }
   .home-foot .hero__links a { color: var(--text); }
-  .home-foot .hero__links a:is(:hover, :focus-visible) { color: var(--accent-ink); text-decoration: none; }
+  .home-foot .hero__links a:hover { color: var(--accent-ink); text-decoration: none; }
 
   /* ---- panels ---- */
   .panel {
