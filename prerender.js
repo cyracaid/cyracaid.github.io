@@ -107,6 +107,8 @@ server.listen(0, async () => {
     virtualConsole: vc,
     beforeParse(w) {
       w.fetch = (input, init) => globalThis.fetch(new URL(input, base).href, init);
+      // Bake a fixed fallback illustration. The live page picks on arrival.
+      w.Math.random = () => 0;
       w.scrollTo = () => {};
       w.HTMLElement.prototype.scrollIntoView = () => {};
     },

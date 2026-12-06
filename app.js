@@ -13,6 +13,30 @@
 const DEFAULT_LANG = 'en';
 const STORAGE_KEY = 'site-lang';
 
+const CONTACT_ART = [
+  'assets/deco-dog.webp?v=1d6cebb9',
+  'assets/deco-violets.webp?v=238d77de',
+  'assets/deco-clouds.webp?v=f6f2eaac',
+  'assets/deco-clover.webp?v=f2674b9b',
+  'assets/deco-gate.webp?v=7ec93716',
+  'assets/deco-lotusbud.webp?v=5f28aa40',
+  'assets/deco-orchids.webp?v=702f121d',
+  'assets/deco-skylark.webp?v=f80f68ab',
+  'assets/deco-sparrows.webp?v=2602e08f'
+];
+
+function pickContactArt() {
+  const key = 'contact-art';
+  let previous = null;
+  try { previous = sessionStorage.getItem(key); } catch {}
+  const choices = CONTACT_ART.filter((src) => src !== previous);
+  const selected = choices[Math.floor(Math.random() * choices.length)];
+  try { sessionStorage.setItem(key, selected); } catch {}
+  return selected;
+}
+
+const contactArt = pickContactArt();
+
 const state = { lang: DEFAULT_LANG, langs: [], data: null, base: null, cache: {} };
 
 /* ----------------------------------------------------------------- utils -- */
@@ -316,13 +340,11 @@ function renderHome() {
       <div class="repo-footnote">${d.repos}</div>
     </div>`;
 
-  // Personal: bio, photographs (lightbox), ephemera, contact
+  // Personal: bio, photographs (lightbox), contact
   const photos = ['photo-mirror.jpg', '0a75c77d16a473605375f1a25f370422.jpg', '1a86998663c2306c857f7e0c50525be5.jpg',
     '2f4142c66f59bec4093fe65c86e9337a.jpg', '4018941fbd273a3c47ced7e0d4728a4d.jpg', '666dbca41af39f23eda74ede8f5f20d7.jpg',
     'photo-cafe.jpg', 'photo-glasses.jpg', 'photo-night.jpg', 'photo-sunset.jpg', 'photo-graffiti.jpg', 'photo-lighthouse.jpg']
     .map((n) => `assets/${n}`);
-  const ephemera = ['violets', 'clouds', 'clover', 'gate', 'lotusbud', 'orchids', 'skylark', 'sparrows', 'lichen']
-    .map((n) => `<img src="assets/deco-${n}.webp?v=20261130a" alt="" loading="lazy">`).join('');
   const personal = `
     <div class="section" id="personal">
       <p class="personal-bio">${d.profile.bio}</p>
@@ -332,8 +354,6 @@ function renderHome() {
         `<img src="${attr(u)}" alt="" loading="lazy" data-lightbox="${i}">`).join('')}</div>
       ${header(d.personal.cat)}
       <div class="cats">${[1, 3].map((n) => `<img src="assets/video/cat-${n}.webp?v=2" alt="Guagua" loading="lazy">`).join('')}<img src="assets/guagua_cutout.gif" alt="Guagua" loading="lazy"></div>
-      ${header(d.personal.ephemera)}
-      <div class="ephemera">${ephemera}</div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>
@@ -405,6 +425,7 @@ function renderFooter() {
         <path d="M70 23.5L70 33"/><path d="M65 28L75 28"/>
       </svg>
     </div>
+    <img class="footer-art" src="${attr(contactArt)}" width="170" height="115" alt="" loading="lazy" decoding="async">
     <h2 class="footer-heading">${f.heading}</h2>
     <p class="footer-text">${f.text}</p>
     ${f.tagline ? `<p class="footer-tagline">${f.tagline}</p>` : ''}
