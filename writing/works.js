@@ -30,13 +30,30 @@ window.WORKS = [
     content: 'essays/why-the-shake.md'
   },
   {
+    slug: 'queer-lit',
+    title: 'Am I the Realest Asian Writer/Critic Yet?',
+    titles: { zh: '我算得上最地道的亚裔作家或评论家了吗？', ko: '나는 이제 가장 진짜다운 아시아계 작가이자 비평가인가?' },
+    subtitle: null,
+    category: 'literary-criticism',
+    language: 'en',
+    year: '2025',
+    type: 'Course essay',
+    template: 'academic',
+    blurb: 'A reading of Maxine Hong Kingston’s “White Tigers” and Frank Chin’s argument about authenticity in Asian American literature.',
+    blurbs: {
+      zh: '细读汤婷婷的〈白虎〉，重访 Frank Chin 对亚裔美国文学「真实性」的争论。',
+      ko: '맥신 홍 킹스턴의 「백호」를 읽으며 아시아계 미국 문학의 진정성에 관한 프랭크 친의 주장을 다시 살핀다.'
+    },
+    content: 'essays/queer-lit.md'
+  },
+  {
     slug: 'huayan-gender',
     title: '화엄경 세계관과 현대 사회의 젠더 정체성',
     titles: { zh: '华严经的世界观与当代社会的性别认同', ko: '화엄경 세계관과 현대 사회의 젠더 정체성' },
     subtitle: null,
     category: 'philosophy',
     language: 'ko',
-    year: '2025',
+    year: '2024',
     type: 'Final term paper',
     template: 'academic',
     meta: ['화엄철학', '철학과'],
@@ -76,7 +93,7 @@ window.WORKS = [
     },
     category: 'philosophy',
     language: 'ko',
-    year: '2025',
+    year: '2024',
     type: 'Final term paper',
     template: 'academic',
     meta: ['선불교', '철학과'],
@@ -179,6 +196,7 @@ window.WORKS = [
 ];
 
 window.CATEGORIES = [
+  { key: 'literary-criticism', en: 'Literary Criticism', zh: '文学评论', ko: '문학 비평' },
   { key: 'fiction',           en: 'Fiction',           zh: '小说',   ko: '소설' },
   { key: 'philosophy',        en: 'Philosophy',        zh: '哲学',   ko: '철학' },
   { key: 'cognitive-science', en: 'Cognitive Science', zh: '认知科学', ko: '인지과학' },

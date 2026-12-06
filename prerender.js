@@ -77,6 +77,7 @@ const LANGS = { en: 'English', zh: '中文', ko: '한국어' };
 // raw key, so a crawler read "philosophy" and a reader saw it for a moment.
 const CATEGORY = {
   fiction: 'Fiction',
+  'literary-criticism': 'Literary Criticism',
   philosophy: 'Philosophy',
   'cognitive-science': 'Cognitive Science',
   anthropology: 'Anthropology',
