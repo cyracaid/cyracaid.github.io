@@ -162,6 +162,14 @@ server.listen(0, async () => {
     process.exit(1);
   }
 
+  const doorFile = path.join(WRITING, 'index.html');
+  sandbox.WRITING.setLang('en');
+  const intro = sandbox.WRITING.introText(works);
+  const doorPage = fs.readFileSync(doorFile, 'utf8').replace(
+    /(<p class="door__lede" id="entrance-lede">)[\s\S]*?(<\/p>)/,
+    (_, open, close) => open + esc(intro) + close);
+  fs.writeFileSync(doorFile, doorPage);
+
   for (const work of works) {
     const pageFile = path.join(WRITING, work.slug, 'index.html');
     if (!fs.existsSync(pageFile)) {

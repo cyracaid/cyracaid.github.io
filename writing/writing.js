@@ -14,7 +14,7 @@
 
   var UI = {
     en: {
-      intro: '{n} pieces written in {langs} languages — wherever a question happened to find its words.',
+      intro: '{n} {pieceLabel} in {langs} {languageLabel}.',
       all: 'All',
       empty: 'Nothing in this discipline yet.',
       indexTitle: 'Index',
@@ -41,7 +41,7 @@
       backToOriginal: 'Back to the original'
     },
     zh: {
-      intro: '{n} 篇写于 {langs} 种语言里的文字——问题在哪里长出来，就用哪里的语言写下。',
+      intro: '{n} 篇文章，{langs} 种语言。',
       all: '全部',
       empty: '这一学科暂时还没有作品。',
       indexTitle: '目录',
@@ -67,7 +67,7 @@
       backToOriginal: '返回原文'
     },
     ko: {
-      intro: '{langs}개 언어로 쓴 {n}편의 글 — 질문이 자라난 자리의 언어로 적었습니다.',
+      intro: '{langs}개 언어로 쓴 글 {n}편.',
       all: '전체',
       empty: '이 분과에는 아직 글이 없습니다.',
       indexTitle: '목차',
@@ -306,11 +306,22 @@
     return { pieces: works.length, langs: nl, disciplines: nd };
   }
 
+  function introText(works) {
+    var s = stats(works);
+    if (lang !== 'en') return t('intro', { n: s.pieces, langs: s.langs });
+    var numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    var count = numbers[s.pieces] || String(s.pieces);
+    return t('intro', {
+      n: count.charAt(0).toUpperCase() + count.slice(1),
+      pieceLabel: s.pieces === 1 ? 'piece' : 'pieces',
+      langs: numbers[s.langs] || String(s.langs),
+      languageLabel: s.langs === 1 ? 'language' : 'languages'
+    });
+  }
+
   function renderIntro(works) {
     var el = document.getElementById('entrance-lede');
-    if (!el) return;
-    var s = stats(works);
-    el.textContent = t('intro', { n: s.pieces, langs: s.langs });
+    if (el) el.textContent = introText(works);
   }
 
   /* ---------------- the archive ---------------- */
@@ -906,6 +917,7 @@
     renderMarkdown: renderMarkdown,
     colophonFor: colophonFor,
     stats: stats,
+    introText: introText,
     getLang: function () { return lang; }
   };
 
