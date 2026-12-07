@@ -45,8 +45,8 @@
        They are variables, not decoration: if --font-body goes missing the whole
        page silently falls back to Times and nobody notices for hours. */
     /* the three faces the site is set in */
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-    --font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    --font-display: 'EB Garamond', 'EB Garamond Fallback', Georgia, 'Times New Roman', serif;
     --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
 
     --shadow-sm: 0 1px 3px rgba(41,39,44,0.06), 0 1px 2px rgba(41,39,44,0.04);
@@ -74,24 +74,19 @@
   a:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); text-underline-offset: 3px; }
   ::selection { background: rgba(183, 190, 117, .38); color: var(--ink); }
 
-  /* noise texture overlay from reference aesthetic */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 256px 256px;
-  }
+  /* The archival grain is already in assets/paper-grain.webp, tiled by the body
+     and panel backgrounds. This used to be a second, fixed full-viewport layer
+     holding a live SVG feTurbulence filter at z-index 9999 — the browser had to
+     keep compositing that layer over every scroll frame, for 2.5% opacity of
+     texture nobody could see. It is gone; keep the grain in the tile only. */
 
   .top-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(232, 226, 230, 0.86);
-    backdrop-filter: blur(16px) saturate(1.3);
-    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    /* Nearly opaque paper, no backdrop-filter. A live blur behind a fixed bar
+       has to be re-computed under every scroll frame (worst in Safari and on
+       integrated GPUs) and this bar covers a flat paper background anyway, so
+       the blur bought nothing but dropped frames. */
+    background: rgba(232, 226, 230, 0.97);
     border-bottom: 0.5px solid var(--border);
     padding: 0 24px;
     display: flex;
@@ -104,7 +99,7 @@
      journal uses. Kept as a mark, not a logotype: one word, generous tracking,
      a hair of negative margin so the tracking does not open a gap after it. */
   .nav-logo {
-    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
     font-size: 20px;
     font-weight: 300;
     line-height: 1;
@@ -242,7 +237,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: url("assets/photo-frame-green.webp?v=20261120a") center / 100% 100% no-repeat;
+    background: url("assets/photo-frame-green.webp?v=20261207a") center / 100% 100% no-repeat;
     pointer-events: none;
     z-index: 3;
   }
@@ -1257,7 +1252,7 @@ body.project-view .top-nav { display: flex; }
     position: absolute;
     right: 4px; top: -36px;
     width: 150px; height: 150px;
-    background: url("assets/deco-clouds.webp?v=f6f2eaac") center / contain no-repeat;
+    background: url("assets/deco-clouds.webp?v=20261207a") center / contain no-repeat;
     pointer-events: none;
     z-index: -1;
   }
@@ -1268,7 +1263,7 @@ body.project-view .top-nav { display: flex; }
     position: absolute;
     right: 0; top: -24px;
     width: 170px; height: 100px;
-    background: url("assets/deco-sparrows.webp?v=2602e08f") center / contain no-repeat;
+    background: url("assets/deco-sparrows.webp?v=20261207a") center / contain no-repeat;
     pointer-events: none;
     z-index: -1;
   }
@@ -1299,9 +1294,9 @@ body.project-view .top-nav { display: flex; }
     background-position: right bottom;
     background-size: contain;
   }
-  #experience::after   { background-image: url("assets/deco-gate.webp?v=7ec93716");    right: 4px; top: -92px; width: 112px; height: 120px; }
-  #publications::after { background-image: url("assets/deco-orchids.webp?v=702f121d"); right: 0;   top: -62px; width: 200px; height: 98px; }
-  #education::after    { background-image: url("assets/deco-clover.webp?v=f2674b9b");  right: 4px; top: -122px; width: 200px; height: 146px; }
+  #experience::after   { background-image: url("assets/deco-gate.webp?v=20261207a");    right: 4px; top: -92px; width: 112px; height: 120px; }
+  #publications::after { background-image: url("assets/deco-orchids.webp?v=20261207a"); right: 0;   top: -62px; width: 200px; height: 98px; }
+  #education::after    { background-image: url("assets/deco-clover.webp?v=20261207a");  right: 4px; top: -122px; width: 200px; height: 146px; }
   @media (max-width: 560px) {
     #experience::after, #publications::after, #education::after { display: none; }
   }
@@ -1313,7 +1308,7 @@ body.project-view .top-nav { display: flex; }
     position: absolute;
     right: 6px; top: -86px;
     width: 150px; height: 112px;
-    background: url("assets/deco-lotusbud.webp?v=5f28aa40") center / cover no-repeat;
+    background: url("assets/deco-lotusbud.webp?v=20261207a") center / cover no-repeat;
     border-radius: 14px;
     pointer-events: none;
     z-index: -1;
@@ -1331,7 +1326,7 @@ body.project-view .top-nav { display: flex; }
     position: absolute;
     right: 4px; top: -88px;
     width: 150px; height: 114px;
-    background: url("assets/deco-skylark.webp?v=f80f68ab") center / contain no-repeat;
+    background: url("assets/deco-skylark.webp?v=20261207a") center / contain no-repeat;
     border-radius: 6px;
     pointer-events: none;
     z-index: -1;
@@ -1571,8 +1566,12 @@ body.project-view .top-nav { display: flex; }
 
   .personal-bio { font-size: 14.5px; line-height: 1.75; color: var(--text-secondary); margin-bottom: 14px; }
   #personal .sidebar-tags { justify-content: flex-start; margin-bottom: 40px; }
+  /* Two/three columns, loaded lazily. Every <img> carries width and height, so
+     the column flow knows each photo's height before the bytes arrive — without
+     that the whole gallery re-flowed on every image decode, which is what made
+     scrolling this panel stutter. */
   .gallery { columns: 2; column-gap: 12px; }
-  .gallery img { width: 100%; display: block; margin: 0 0 12px; cursor: zoom-in; break-inside: avoid; border-radius: 2px; transition: opacity 250ms ease; }
+  .gallery img { width: 100%; height: auto; display: block; margin: 0 0 12px; cursor: zoom-in; break-inside: avoid; border-radius: 2px; transition: opacity 250ms ease; }
   .gallery img:hover { opacity: 0.88; }
   @media (min-width: 700px) { .gallery { columns: 3; } }
 

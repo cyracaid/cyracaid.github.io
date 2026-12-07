@@ -14,15 +14,15 @@ const DEFAULT_LANG = 'en';
 const STORAGE_KEY = 'site-lang';
 
 const CONTACT_ART = [
-  'assets/deco-dog.webp?v=1d6cebb9',
-  'assets/deco-violets.webp?v=238d77de',
-  'assets/deco-clouds.webp?v=f6f2eaac',
-  'assets/deco-clover.webp?v=f2674b9b',
-  'assets/deco-gate.webp?v=7ec93716',
-  'assets/deco-lotusbud.webp?v=5f28aa40',
-  'assets/deco-orchids.webp?v=702f121d',
-  'assets/deco-skylark.webp?v=f80f68ab',
-  'assets/deco-sparrows.webp?v=2602e08f'
+  'assets/deco-dog.webp?v=20261207a',
+  'assets/deco-violets.webp?v=20261207a',
+  'assets/deco-clouds.webp?v=20261207a',
+  'assets/deco-clover.webp?v=20261207a',
+  'assets/deco-gate.webp?v=20261207a',
+  'assets/deco-lotusbud.webp?v=20261207a',
+  'assets/deco-orchids.webp?v=20261207a',
+  'assets/deco-skylark.webp?v=20261207a',
+  'assets/deco-sparrows.webp?v=20261207a'
 ];
 
 function pickContactArt() {
@@ -340,20 +340,34 @@ function renderHome() {
       <div class="repo-footnote">${d.repos}</div>
     </div>`;
 
-  // Personal: bio, photographs (lightbox), contact
-  const photos = ['photo-mirror.jpg', '0a75c77d16a473605375f1a25f370422.jpg', '1a86998663c2306c857f7e0c50525be5.jpg',
-    '2f4142c66f59bec4093fe65c86e9337a.jpg', '4018941fbd273a3c47ced7e0d4728a4d.jpg', '666dbca41af39f23eda74ede8f5f20d7.jpg',
-    'photo-cafe.jpg', 'photo-glasses.jpg', 'photo-night.jpg', 'photo-sunset.jpg', 'photo-graffiti.jpg', 'photo-lighthouse.jpg']
-    .map((n) => `assets/${n}`);
+  // Personal: bio, photographs (lightbox), ephemera, contact
+  // `src` is a 700px WebP for the grid; `full` is the untouched original that
+  // only the lightbox asks for, when someone actually clicks a photo.
+  const PHOTOS = [
+    ['photo-mirror', 935], ['0a75c77d16a473605375f1a25f370422', 879],
+    ['1a86998663c2306c857f7e0c50525be5', 917], ['2f4142c66f59bec4093fe65c86e9337a', 865],
+    ['4018941fbd273a3c47ced7e0d4728a4d', 920], ['666dbca41af39f23eda74ede8f5f20d7', 858],
+    ['photo-cafe', 934], ['photo-glasses', 934],
+    ['photo-night', 934], ['photo-sunset', 934],
+    ['photo-graffiti', 934], ['photo-lighthouse', 934],
+  ];
+  const photos = PHOTOS.map(([n]) => `assets/${n}.jpg`);
+  // The ephemera strip shows these at 64px tall, so it gets one still frame
+  // each instead of nine looping animations (~700KB of animated WebP that
+  // nobody is watching at that size).
+  const ephemera = ['violets', 'clouds', 'clover', 'gate', 'lotusbud', 'orchids', 'skylark', 'sparrows', 'lichen']
+    .map((n) => `<img src="assets/deco-${n}-static.webp?v=20261207a" alt="" loading="lazy" decoding="async">`).join('');
   const personal = `
     <div class="section" id="personal">
       <p class="personal-bio">${d.profile.bio}</p>
       <div class="sidebar-tags">${d.profile.tags.map((t) => `<span class="${attr(t.cls)}">${t.text}</span>`).join('')}</div>
       ${header(d.personal.photos)}
-      <div class="gallery">${photos.map((u, i) =>
-        `<img src="${attr(u)}" alt="" loading="lazy" data-lightbox="${i}">`).join('')}</div>
+      <div class="gallery">${PHOTOS.map(([n, h], i) =>
+        `<img src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
       ${header(d.personal.cat)}
-      <div class="cats">${[1, 3].map((n) => `<img src="assets/video/cat-${n}.webp?v=2" alt="Guagua" loading="lazy">`).join('')}<img src="assets/guagua_cutout.gif" alt="Guagua" loading="lazy"></div>
+      <div class="cats">${[[1, 300, 239], [3, 243, 340]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=3" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261207a" width="192" height="343" alt="Guagua" loading="lazy" decoding="async"></div>
+      ${header(d.personal.ephemera)}
+      <div class="ephemera">${ephemera}</div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>

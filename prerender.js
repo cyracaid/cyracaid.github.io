@@ -67,6 +67,17 @@ function replaceInner(html, openMarker, tag, inner) {
   return html.slice(0, from) + '\n' + inner + '\n' + html.slice(stop);
 }
 
+// Same as replaceInner, but without the padding newlines: for inline elements
+// (spans, h1) a stray whitespace text node is a visible leading space.
+function replaceInline(html, openMarker, tag, inner) {
+  const start = html.indexOf(openMarker);
+  if (start === -1) throw new Error(`marker not found: ${openMarker}`);
+  const from = start + openMarker.length;
+  const stop = findClose(html, from, tag);
+  if (stop === -1) throw new Error(`no matching </${tag}> for ${openMarker}`);
+  return html.slice(0, from) + inner + html.slice(stop);
+}
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -143,6 +154,28 @@ server.listen(0, async () => {
   const nav = langs.map((l) =>
     `<a class="lang-btn${l.code === 'en' ? ' active' : ''}" href="?lang=${l.code}">${l.label}</a>`).join('');
   html = html.replace(/(<div class="nav-right" id="lang-switch">)[\s\S]*?(<\/div>)/, `$1${nav}$2`);
+
+  // The hero is also rewritten by app.js once i18n/en.json arrives, so an empty
+  // <p class="hero__sub"></p> here meant the headline block grew after ~1s and
+  // pushed the whole first screen (and the index map) down — a 0.18 layout shift
+  // on the most-viewed screen. Bake it: first paint and hydration agree.
+  const HERO = [
+    ['<span id="hero-place">', 'span'],
+    ['<span id="hero-roles">', 'span'],
+    ['<h1 class="hero__title" id="hero-title">', 'h1'],
+    ['<div class="hero__fields" id="hero-fields">', 'div'],
+    ['<p class="hero__sub" id="hero-sub">', 'p'],
+    ['<span id="foot-place">', 'span'],
+    ['<div class="hero__links" id="hero-links">', 'div'],
+  ];
+  for (const [marker, tag] of HERO) {
+    const el = doc.querySelector('#' + marker.match(/id="([^"]+)"/)[1]);
+    if (!el) { console.warn('  ! hero part missing:', marker); continue; }
+    html = replaceInline(html, marker, tag, el.innerHTML.trim());
+  }
+  const sbn = doc.querySelector('#sb-name .name-listen');
+  if (sbn) sbn.remove();               // runtime-only mark, never baked
+  console.log('baked hero', `(${HERO.length} parts)`);
 
   fs.writeFileSync(FILE, html);
   console.log('index.html updated —', html.split('\n').length, 'lines');
