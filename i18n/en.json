@@ -284,9 +284,10 @@
       "thumbs": [],
       "links": [
         {
-          "label": "Original study (DOI)",
+          "label": "Original study",
           "href": "https://doi.org/10.1037/pst0000561",
-          "ext": true
+          "ext": true,
+          "cite": "Aafjes-van Doorn, K., Cicconet, M., Bate, J., Cohn, J. F., & Aafjes, M. (2025). Development of an artificial intelligence-based measure of therapists’ skills: A multimodal proof of concept. <em>Psychotherapy, 62</em>(3), 301–314."
         }
       ],
       "inprep": true

@@ -301,8 +301,9 @@ function renderHome() {
               `<img src="${attr(t.src)}" alt="${attr(t.alt)}" loading="lazy">`).join('')}</div>`
           : '';
         const links = p.links.length
-          ? `<div class="pub-body-links">${p.links.map((l) =>
-              `<a href="${attr(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''} data-stop>${l.label}</a>`
+          ? `<div class="pub-body-links">${p.links.map((l) => l.cite
+              ? `<details class="pub-ref" data-stop><summary>${l.label}</summary><div class="pub-ref-body">${l.cite} <a href="${attr(l.href)}" target="_blank" rel="noopener">DOI${EXT_ARROW}</a></div></details>`
+              : `<a href="${attr(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''} data-stop>${l.label}${l.ext ? EXT_ARROW : ''}</a>`
             ).join('')}</div>`
           : '';
         return `
@@ -463,13 +464,15 @@ function renderAll() {
 
 const BACK_ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
 
+const EXT_ARROW = '<svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"/></svg>';
+
 function renderProjectPage(slug) {
   const p = state.data.projects[slug];
   if (!p) return false;
   const t = state.data.project;
 
   const links = Object.entries(p.links || {}).map(([key, href]) =>
-    `<a href="${attr(href)}" target="_blank" rel="noopener">${key.toUpperCase()} ↗</a>`).join('');
+    `<a href="${attr(href)}" target="_blank" rel="noopener">${key.toUpperCase()}${EXT_ARROW}</a>`).join('');
 
   const kindLabel = { concept: t.figConcept, poster: t.figPoster, photo: t.figPhoto };
   const fig = (f, cls = '') => `
@@ -494,21 +497,41 @@ function renderProjectPage(slug) {
     .filter(([k]) => p[k])
     .map(([k, h]) => `<details class="pf-more"><summary>${h}</summary><p>${p[k]}</p></details>`).join('');
 
-  $('#view-project').innerHTML = `
-    <div class="project-detail pf-page">
-      <a class="back-link" href="#publications">${BACK_ARROW}${t.back}</a>
-      ${p.hero ? fig(p.hero, 'pf-hero') : ''}
+  const headerHtml = `
       <div class="project-detail-header">
         <div class="project-detail-title">${p.title}</div>
         <div class="project-detail-meta"><strong>${p.authors}</strong></div>
         <div class="project-detail-meta">${p.venue} · ${p.year}</div>
         <div class="project-detail-tags">${(p.tags || []).map((x) => `<span class="tag tag-accent">${x}</span>`).join('')}</div>
         ${links ? `<div class="project-links-bar">${links}</div>` : ''}
-      </div>
+      </div>`;
+  const moreHtml = more ? `<div class="pf-mores"><h3 class="pf-mores-h">${t.details}</h3>${more}</div>` : '';
+  const back = (extra = '') => `<a class="back-link" href="#publications"${extra}>${BACK_ARROW}${extra ? t.backHome : t.back}</a>`;
+
+  // A tall poster beside its text, so neither leaves empty bands around it.
+  if (p.hero && p.hero.tall) {
+    $('#view-project').innerHTML = `
+      <div class="project-detail pf-page">
+        ${back()}
+        <div class="pf-split">
+          ${fig(p.hero)}
+          <div class="pf-side">${headerHtml}${text}${moreHtml}</div>
+        </div>
+        ${figs.map((f) => fig(f, 'pf-wide')).join('')}
+        ${back(' style="margin-top: 8px;"')}
+      </div>`;
+    return true;
+  }
+
+  $('#view-project').innerHTML = `
+    <div class="project-detail pf-page">
+      ${back()}
+      ${p.hero ? fig(p.hero, 'pf-hero') : ''}
+      ${headerHtml}
       ${row}
       ${figs.slice(1).map((f) => fig(f, 'pf-wide')).join('')}
-      ${more ? `<div class="pf-mores"><h3 class="pf-mores-h">${t.details}</h3>${more}</div>` : ''}
-      <a class="back-link" href="#publications" style="margin-top: 8px;">${BACK_ARROW}${t.backHome}</a>
+      ${moreHtml}
+      ${back(' style="margin-top: 8px;"')}
     </div>`;
   return true;
 }
