@@ -282,7 +282,13 @@
       "year": "2026",
       "snippet": "用远程治疗 RCT 的录像，复现并细查了多模态 AI 给「促进性人际技能」打分的做法，复现对象为 Aafjes-van Doorn 等人 (2025)。",
       "thumbs": [],
-      "links": [{"label": "原研究 (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
+      "links": [
+        {
+          "label": "原研究 (DOI)",
+          "href": "https://doi.org/10.1037/pst0000561",
+          "ext": true
+        }
+      ],
       "inprep": true
     },
     {
@@ -378,7 +384,7 @@
       ]
     },
     {
-      "slug": "",
+      "slug": "cuhk-sin-fnirs",
       "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
       "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
       "venue": "海报, Chinese University of Hong Kong Brain and Mind Institute",
@@ -438,7 +444,13 @@
     "motivation": "研究动机",
     "methodology": "研究方法",
     "results": "主要发现",
-    "impact": "影响与意义"
+    "impact": "影响与意义",
+    "figConcept": "概念示意图",
+    "figPoster": "海报",
+    "figPhoto": "照片",
+    "details": "详细说明",
+    "contribution": "我的贡献",
+    "zoom": "查看大图"
   },
   "projects": {
     "ai-attitude-underestimation": {
@@ -459,7 +471,21 @@
       "motivation": "商业情境中的AI采纳不仅取决于个人态度，还取决于感知社会规范——我们认为他人如何看待AI。先前研究记录了\"AI态度不对称\"现象：个体持有比他人归因更积极的态度。然而，这种感知差距对实际采纳意愿的影响尚不清楚。本研究通过考察关于AI态度的多元无知如何影响个人在多种商业领域的决策，将社会心理学与技术采纳研究联系起来。",
       "methodology": "三项预注册在线研究（总N=826），采用组间和组内设计，通过Prolific收集美国代表性样本。参与者在招聘、医疗、教育和客户服务等情境中评价自己的AI采纳态度并估计他人的态度。我们测量了感知社会规范、个人AI采纳意愿，并操纵了比较目标（一般他人 vs 特定同龄人）。中介分析检验了从低估差距→感知规范→采纳意愿的间接路径。所有材料、数据和分析代码均已公开。",
       "results": "参与者在所有商业情境中都系统性地低估了他人对AI的积极态度（d = 0.48–0.71）。低估差距负面预测了个人AI采纳意愿（β = −0.31, p < .001），感知社会规范在其中起中介作用（间接效应 = −0.14, 95% CI [−0.21, −0.08]）。该效应在各人口统计群体中一致，并对比较目标操纵具有稳健性。在探索性条件下纠正错误认知提高了采纳意愿，提示存在因果路径。",
-      "impact": "本研究首次系统性地证明了AI态度上的多元无知是技术采纳的障碍。它通过展示超越态度测量的行为后果拓展了\"AI态度不对称\"文献，并提供了实践意义：纠正对同行态度的错误认知可以作为组织环境中促进AI采纳的轻量干预。开放科学工作流（预注册、开放材料、数据、代码）为可重复的社会心理学研究提供了范本。"
+      "impact": "本研究首次系统性地证明了AI态度上的多元无知是技术采纳的障碍。它通过展示超越态度测量的行为后果拓展了\"AI态度不对称\"文献，并提供了实践意义：纠正对同行态度的错误认知可以作为组织环境中促进AI采纳的轻量干预。开放科学工作流（预注册、开放材料、数据、代码）为可重复的社会心理学研究提供了范本。",
+      "hero": {
+        "src": "assets/figures/jasp-concept.svg",
+        "kind": "concept",
+        "caption": "一张图说清问题：对他人想法的误判，可能正是采用 AI 的阻力。",
+        "alt": "Path diagram: underestimation gap, perceived norms, adoption intentions"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/jasp-design.svg",
+          "kind": "concept",
+          "caption": "研究设计：自己与估计他人的态度之差构成“差距”，再经由感知到的社会规范关联到采用意愿。",
+          "alt": "Study design diagram"
+        }
+      ]
     },
     "inequality-proenvironment": {
       "slug": "inequality-proenvironment",
@@ -479,7 +505,63 @@
       "motivation": "经济不平等和环境退化是我们时代的两大挑战，但它们的相互作用研究不足。虽然已知不平等会影响社会信任、合作和福祉，但它对亲环境行为——一种需要未来导向牺牲的集体行动形式——的影响尚未被系统检验。本研究检验了感知不平等是否破坏亲环境参与的心理前提：集体行动重要的信念（集体效能感）和对未来世代的关注（未来导向）。",
       "methodology": "四项研究（总N=1,247），包括：(1)全国性美国样本的大型在线调查（N=503）；(2)通过新闻文章操纵感知不平等的实验（N=312）；(3)预注册的概念性复制（N=234）；(4)使用欧洲社会调查数据的跨国比较（15国）。中介和有调节的中介模型检验了从感知平等到亲环境意愿和行为的间接路径。我们同时测量了客观不平等（Gini系数）和主观感知，以区分它们的独特效应。",
       "results": "在所有四项研究中，感知经济不平等一致预测了较低的亲环境意愿和行为（β = −0.23 至 −0.38）。集体效能感中介了这一关系（间接效应 = −0.12, 95% CI [−0.18, −0.07]），未来导向关注也起到了中介作用（间接效应 = −0.09, 95% CI [−0.14, −0.05]）。对于主观社会地位较低的个体，该效应更强。跨国数据显示，在控制客观Gini系数后，感知不平等较高的国家具有较低的环境参与。这些发现在不同环境行为（回收、节能、可持续消费）中一致。",
-      "impact": "本研究揭示了一条经济不平等削弱可持续性的新型心理路径：通过侵蚀环境行动所需的集体效能感和未来导向。它挑战了环境关注在所有社会经济阶层中一致的假设，并强调了不平等敏感型环境政策的必要性。多方法设计（调查、实验、复制、跨国比较）提供了具有直接政策相关性的稳健证据。未来研究应检验恢复集体效能感作为缓冲不平等环境代价的干预措施。"
+      "impact": "本研究揭示了一条经济不平等削弱可持续性的新型心理路径：通过侵蚀环境行动所需的集体效能感和未来导向。它挑战了环境关注在所有社会经济阶层中一致的假设，并强调了不平等敏感型环境政策的必要性。多方法设计（调查、实验、复制、跨国比较）提供了具有直接政策相关性的稳健证据。未来研究应检验恢复集体效能感作为缓冲不平等环境代价的干预措施。",
+      "hero": {
+        "src": "assets/figures/bjsp-concept.svg",
+        "kind": "concept",
+        "caption": "假设路径：感知到的不平等削弱效能感与对未来的关切，进而降低环保行动。",
+        "alt": "Path diagram: perceived inequality, mediators, pro-environmental action"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/bjsp-design.svg",
+          "kind": "concept",
+          "caption": "四项研究、四种方法：问卷、实验、重复研究、跨国数据。",
+          "alt": "Four-study design diagram"
+        }
+      ]
+    },
+    "ayui-stem-union-2026": {
+      "slug": "ayui-stem-union-2026",
+      "tags": [
+        "Immunology",
+        "Poster"
+      ],
+      "title": "调节性 T 细胞：生物学、机制与治疗潜力",
+      "authors": "黄贤英, 董猜, 徐允贞, 金俊严",
+      "venue": "海报, STEM Union Academic Conference 2026",
+      "year": "2026",
+      "links": {},
+      "summary": "贡献：为一份关于 Treg 生物学、机制与治疗策略的综述海报制作图片、翻译并撰写引言，于 STEM Union Academic Conference 2026（免疫学分会）展示。",
+      "hero": {
+        "src": "assets/pub-ayui-stem-union-2026.png",
+        "kind": "poster",
+        "tall": true,
+        "caption": "调节性 T 细胞综述海报，发表于 STEM Union 学术会议 2026（免疫学专场）。",
+        "alt": "Treg review poster"
+      },
+      "contribution": "负责图表编辑、翻译和引言撰写。"
+    },
+    "cuhk-sin-fnirs": {
+      "slug": "cuhk-sin-fnirs",
+      "tags": [
+        "fNIRS",
+        "Hyperscanning",
+        "Poster"
+      ],
+      "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
+      "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
+      "venue": "海报, Chinese University of Hong Kong Brain and Mind Institute",
+      "year": "2024",
+      "links": {},
+      "summary": "fNIRS hyperscanning 研究表明，噪声中的言语感知会在双侧颞上回引起神经疲劳，并与社交退缩倾向增加相关。",
+      "hero": {
+        "src": "assets/CUHK_poster.jpg",
+        "kind": "photo",
+        "tall": true,
+        "caption": "在香港中文大学脑与心智研究所展示的海报，2024 年。",
+        "alt": "Poster at CUHK"
+      }
     }
   },
   "hero": {

@@ -282,7 +282,13 @@
       "year": "2026",
       "snippet": "Replication and specification audit of multimodal AI scoring of facilitative interpersonal skills on teletherapy RCT recordings. Replicates Aafjes-van Doorn et al. (2025).",
       "thumbs": [],
-      "links": [{"label": "Original study (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
+      "links": [
+        {
+          "label": "Original study (DOI)",
+          "href": "https://doi.org/10.1037/pst0000561",
+          "ext": true
+        }
+      ],
       "inprep": true
     },
     {
@@ -378,7 +384,7 @@
       ]
     },
     {
-      "slug": "",
+      "slug": "cuhk-sin-fnirs",
       "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
       "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
       "venue": "Poster, Chinese University of Hong Kong Brain and Mind Institute",
@@ -438,7 +444,13 @@
     "motivation": "Research motivation",
     "methodology": "Methodology",
     "results": "Key findings",
-    "impact": "Impact & significance"
+    "impact": "Impact & significance",
+    "figConcept": "Conceptual diagram",
+    "figPoster": "Poster",
+    "figPhoto": "Photo",
+    "details": "Full description",
+    "contribution": "My contribution",
+    "zoom": "Open full size"
   },
   "projects": {
     "ai-attitude-underestimation": {
@@ -459,7 +471,21 @@
       "motivation": "AI adoption in business contexts depends not only on personal attitudes but also on perceived social norms—what we believe others think about AI. Prior research documented an \"AI attitude asymmetry\" where individuals hold more positive attitudes than they attribute to others. However, the consequences of this perception gap for actual adoption intentions remained unexplored. This study bridges social psychology and technology adoption research by examining how pluralistic ignorance about AI attitudes shapes individual decision-making across diverse business domains.",
       "methodology": "Three preregistered online studies (total N = 826) using between-subjects and within-subjects designs with representative US samples via Prolific. Participants rated their own AI adoption attitudes and estimated others' attitudes across hiring, healthcare, education, and customer service contexts. We measured perceived social norms, personal AI adoption intentions, and manipulated the target of comparison (general others vs. specific peers). Mediation analyses tested the indirect path from underestimation gap → perceived norms → adoption intentions. All materials, data, and analysis code are openly available.",
       "results": "Participants consistently underestimated others' AI-positive attitudes across all business contexts (d = 0.48–0.71). The underestimation gap negatively predicted personal AI adoption intentions (β = −0.31, p < .001), mediated by perceived social norms (indirect effect = −0.14, 95% CI [−0.21, −0.08]). The effect held across demographic groups and was robust to comparison target manipulation. Correcting the misperception in an exploratory condition increased adoption intentions, suggesting a causal pathway.",
-      "impact": "This work provides the first systematic evidence that pluralistic ignorance about AI attitudes is a barrier to technology adoption. It extends the \"AI attitude asymmetry\" literature by demonstrating behavioral consequences beyond attitude measurement, and offers practical implications: correcting misperceptions about peer attitudes could be a lightweight intervention to increase AI adoption in organizational settings. The open-science workflow (preregistration, open materials, data, code) serves as a template for reproducible social psychology research."
+      "impact": "This work provides the first systematic evidence that pluralistic ignorance about AI attitudes is a barrier to technology adoption. It extends the \"AI attitude asymmetry\" literature by demonstrating behavioral consequences beyond attitude measurement, and offers practical implications: correcting misperceptions about peer attitudes could be a lightweight intervention to increase AI adoption in organizational settings. The open-science workflow (preregistration, open materials, data, code) serves as a template for reproducible social psychology research.",
+      "hero": {
+        "src": "assets/figures/jasp-concept.svg",
+        "kind": "concept",
+        "caption": "The question in one picture: a misjudged norm may be what holds adoption back.",
+        "alt": "Path diagram: underestimation gap, perceived norms, adoption intentions"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/jasp-design.svg",
+          "kind": "concept",
+          "caption": "Design: own versus estimated attitudes yield the gap, which is linked to adoption intention via perceived social norms.",
+          "alt": "Study design diagram"
+        }
+      ]
     },
     "inequality-proenvironment": {
       "slug": "inequality-proenvironment",
@@ -479,7 +505,63 @@
       "motivation": "Economic inequality and environmental degradation are two defining challenges of our time, yet their interaction remains underexplored. While inequality is known to affect social trust, cooperation, and well-being, its impact on pro-environmental behavior—a form of collective action requiring future-oriented sacrifice—had not been systematically examined. This research tests whether perceived inequality undermines the psychological prerequisites for pro-environmental engagement: the belief that collective action matters (collective efficacy) and concern for future generations (future orientation).",
       "methodology": "Four studies (total N = 1,247) combining: (1) a large online survey with national US sample (N = 503); (2) an experimental manipulation of perceived inequality via news articles (N = 312); (3) a preregistered conceptual replication with behavioral outcomes (N = 234); and (4) a cross-national comparison using European Social Survey data (N = 15 countries). Mediation and moderated-mediation models tested the indirect pathways from perceived inequality to pro-environmental intentions and behaviors. We measured objective inequality (Gini) alongside subjective perceptions to disentangle their unique effects.",
       "results": "Perceived economic inequality consistently predicted lower pro-environmental intentions and behaviors across all four studies (β = −0.23 to −0.38). Collective efficacy mediated this relationship (indirect effect = −0.12, 95% CI [−0.18, −0.07]), as did future-oriented concern (indirect effect = −0.09, 95% CI [−0.14, −0.05]). The effect was stronger for individuals with lower subjective social status. Cross-national data showed that countries with higher perceived inequality had lower environmental engagement, controlling for objective Gini. The findings held across different environmental behaviors (recycling, energy conservation, sustainable consumption).",
-      "impact": "This research demonstrates a novel psychological pathway through which economic inequality undermines sustainability: by eroding the collective efficacy and future orientation necessary for environmental action. It challenges the assumption that environmental concern is uniform across socioeconomic strata and highlights the need for inequality-aware environmental policy. The multi-method design (survey, experiment, replication, cross-national) provides robust evidence with direct policy relevance. Future work should examine interventions that restore collective efficacy as a buffer against inequality's environmental costs."
+      "impact": "This research demonstrates a novel psychological pathway through which economic inequality undermines sustainability: by eroding the collective efficacy and future orientation necessary for environmental action. It challenges the assumption that environmental concern is uniform across socioeconomic strata and highlights the need for inequality-aware environmental policy. The multi-method design (survey, experiment, replication, cross-national) provides robust evidence with direct policy relevance. Future work should examine interventions that restore collective efficacy as a buffer against inequality's environmental costs.",
+      "hero": {
+        "src": "assets/figures/bjsp-concept.svg",
+        "kind": "concept",
+        "caption": "Hypothesised path: perceived inequality lowers efficacy and future concern, which in turn lower pro-environmental action.",
+        "alt": "Path diagram: perceived inequality, mediators, pro-environmental action"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/bjsp-design.svg",
+          "kind": "concept",
+          "caption": "Four studies, four methods: survey, experiment, replication, cross-national data.",
+          "alt": "Four-study design diagram"
+        }
+      ]
+    },
+    "ayui-stem-union-2026": {
+      "slug": "ayui-stem-union-2026",
+      "tags": [
+        "Immunology",
+        "Poster"
+      ],
+      "title": "Regulatory T cells: Biology, Mechanisms, and Therapeutic Potential",
+      "authors": "Hwang, H.Y., Dong, C., Jeong, S.Y., & Kim, J.E.",
+      "venue": "Poster, STEM Union Academic Conference 2026",
+      "year": "2026",
+      "links": {},
+      "summary": "Contributor: figure editing, translation, and introduction writing for a review poster on Treg biology, mechanisms, and therapeutic strategies, presented at the STEM Union Academic Conference 2026 (Immunology Session).",
+      "hero": {
+        "src": "assets/pub-ayui-stem-union-2026.png",
+        "kind": "poster",
+        "tall": true,
+        "caption": "Review poster on regulatory T cells, presented at the STEM Union Academic Conference 2026 (Immunology Session).",
+        "alt": "Treg review poster"
+      },
+      "contribution": "Figure editing, translation, and writing the introduction."
+    },
+    "cuhk-sin-fnirs": {
+      "slug": "cuhk-sin-fnirs",
+      "tags": [
+        "fNIRS",
+        "Hyperscanning",
+        "Poster"
+      ],
+      "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
+      "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
+      "venue": "Poster, Chinese University of Hong Kong Brain and Mind Institute",
+      "year": "2024",
+      "links": {},
+      "summary": "fNIRS hyperscanning study showing that speech perception in noise induces neural fatigue in the bilateral superior temporal gyrus, correlating with increased social withdrawal tendencies.",
+      "hero": {
+        "src": "assets/CUHK_poster.jpg",
+        "kind": "photo",
+        "tall": true,
+        "caption": "Poster presented at the CUHK Brain and Mind Institute, 2024.",
+        "alt": "Poster at CUHK"
+      }
     }
   },
   "hero": {

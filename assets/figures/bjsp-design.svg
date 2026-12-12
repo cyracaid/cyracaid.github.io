@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9z" fill="#7b6a8c"/></marker></defs>
+<style>.s{font-family:Georgia,'Times New Roman',serif}.n{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}</style>
+<rect width="960" height="400" fill="#fbf9fc"/>
+<text x="936" y="382" text-anchor="end" class="n" font-size="12" font-style="italic" fill="#6b6672">Conceptual diagram, not an empirical figure</text>
+<text x="40" y="48" text-anchor="start" class="n" font-size="12" fill="#7b6a8c">FOUR STUDIES, FOUR METHODS</text>
+<rect x="40" y="80" width="208" height="210" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="144" y="114" text-anchor="middle" class="n" font-size="12" fill="#7b6a8c">STUDY 1</text>
+<text x="144" y="156" text-anchor="middle" class="s" font-size="22" font-style="italic" fill="#2b2830">Online survey</text>
+<text x="144" y="196" text-anchor="middle" class="n" font-size="13" fill="#6b6672">national US sample</text>
+<rect x="264" y="80" width="208" height="210" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="368" y="114" text-anchor="middle" class="n" font-size="12" fill="#7b6a8c">STUDY 2</text>
+<text x="368" y="156" text-anchor="middle" class="s" font-size="22" font-style="italic" fill="#2b2830">Experiment</text>
+<text x="368" y="196" text-anchor="middle" class="n" font-size="13" fill="#6b6672">perceived inequality</text>
+<text x="368" y="216" text-anchor="middle" class="n" font-size="13" fill="#6b6672">manipulated with news</text>
+<text x="368" y="236" text-anchor="middle" class="n" font-size="13" fill="#6b6672">articles</text>
+<rect x="488" y="80" width="208" height="210" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="592" y="114" text-anchor="middle" class="n" font-size="12" fill="#7b6a8c">STUDY 3</text>
+<text x="592" y="156" text-anchor="middle" class="s" font-size="22" font-style="italic" fill="#2b2830">Replication</text>
+<text x="592" y="196" text-anchor="middle" class="n" font-size="13" fill="#6b6672">preregistered, conceptual,</text>
+<text x="592" y="216" text-anchor="middle" class="n" font-size="13" fill="#6b6672">behavioural outcomes</text>
+<rect x="712" y="80" width="208" height="210" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="816" y="114" text-anchor="middle" class="n" font-size="12" fill="#7b6a8c">STUDY 4</text>
+<text x="816" y="156" text-anchor="middle" class="s" font-size="22" font-style="italic" fill="#2b2830">Cross-national</text>
+<text x="816" y="196" text-anchor="middle" class="n" font-size="13" fill="#6b6672">European Social Survey</text>
+<text x="816" y="216" text-anchor="middle" class="n" font-size="13" fill="#6b6672">data</text>
+<rect x="40" y="316" width="880" height="44" rx="12" fill="#fff" stroke="#c9c1d1"/>
+<text x="480" y="344" text-anchor="middle" class="n" font-size="14" fill="#2b2830">Mediation and moderated-mediation models: perceived inequality → mediators → pro-environmental intentions and behaviour</text>
+</svg>

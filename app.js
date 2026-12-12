@@ -306,7 +306,7 @@ function renderHome() {
             ).join('')}</div>`
           : '';
         return `
-        <div class="pub-showcase${p.inprep ? ' compact' : ''}${p.slug ? ' clickable' : ''}" data-cat="${catOf(p)}"${p.slug ? ` data-project="${attr(p.slug)}"` : ''}>
+        <div class="pub-showcase${p.inprep ? ' compact' : ''}${d.projects[p.slug] ? ' clickable' : ''}" data-cat="${catOf(p)}"${d.projects[p.slug] ? ` data-project="${attr(p.slug)}"` : ''}>
           <div class="pub-showcase-inner">
             ${thumbs}
             <div class="pub-body">
@@ -471,24 +471,43 @@ function renderProjectPage(slug) {
   const links = Object.entries(p.links || {}).map(([key, href]) =>
     `<a href="${attr(href)}" target="_blank" rel="noopener">${key.toUpperCase()} ↗</a>`).join('');
 
-  const block = (heading, body) => body
-    ? `<div class="project-detail-section"><h3>${heading}</h3><p>${body}</p></div>` : '';
+  const kindLabel = { concept: t.figConcept, poster: t.figPoster, photo: t.figPhoto };
+  const fig = (f, cls = '') => `
+    <figure class="pf ${cls}${f.tall ? ' pf--tall' : ''}">
+      <button class="pf-img" type="button" data-zoom="${attr(f.src)}" aria-label="${attr(t.zoom)}">
+        <img src="${attr(f.src)}" alt="${attr(f.alt || f.caption || '')}" loading="lazy">
+      </button>
+      <figcaption><span class="pf-kind">${kindLabel[f.kind] || ''}</span>${f.caption || ''}</figcaption>
+    </figure>`;
+
+  const figs = p.figures || [];
+  const text = `
+    <div class="pf-text">
+      <p class="pf-deck">${p.summary}</p>
+      ${p.contribution ? `<h3>${t.contribution}</h3><p>${p.contribution}</p>` : ''}
+    </div>`;
+  const row = figs.length
+    ? `<div class="pf-row">${fig(figs[0])}${text}</div>`
+    : `<div class="pf-row pf-row--solo">${text}</div>`;
+
+  const more = [['motivation', t.motivation], ['methodology', t.methodology], ['results', t.results], ['impact', t.impact]]
+    .filter(([k]) => p[k])
+    .map(([k, h]) => `<details class="pf-more"><summary>${h}</summary><p>${p[k]}</p></details>`).join('');
 
   $('#view-project').innerHTML = `
-    <div class="project-detail">
+    <div class="project-detail pf-page">
       <a class="back-link" href="#publications">${BACK_ARROW}${t.back}</a>
+      ${p.hero ? fig(p.hero, 'pf-hero') : ''}
       <div class="project-detail-header">
         <div class="project-detail-title">${p.title}</div>
         <div class="project-detail-meta"><strong>${p.authors}</strong></div>
         <div class="project-detail-meta">${p.venue} · ${p.year}</div>
         <div class="project-detail-tags">${(p.tags || []).map((x) => `<span class="tag tag-accent">${x}</span>`).join('')}</div>
-        <div class="project-links-bar">${links}</div>
+        ${links ? `<div class="project-links-bar">${links}</div>` : ''}
       </div>
-      ${block(t.overview, p.summary)}
-      ${block(t.motivation, p.motivation)}
-      ${block(t.methodology, p.methodology)}
-      ${block(t.results, p.results)}
-      ${block(t.impact, p.impact)}
+      ${row}
+      ${figs.slice(1).map((f) => fig(f, 'pf-wide')).join('')}
+      ${more ? `<div class="pf-mores"><h3 class="pf-mores-h">${t.details}</h3>${more}</div>` : ''}
       <a class="back-link" href="#publications" style="margin-top: 8px;">${BACK_ARROW}${t.backHome}</a>
     </div>`;
   return true;
@@ -555,6 +574,8 @@ function lbShow(i, list) {
 }
 function lbHide() { $('#lightbox').hidden = true; document.body.classList.remove('lb-open'); }
 
+let pubScroll = null;   // Publications panel scroll position, restored on Back
+
 function handleRoute({ scroll = true } = {}) {
   const hash = location.hash || '';
   const m = hash.match(/^#\/project\/([\w-]+)$/);
@@ -573,9 +594,15 @@ function handleRoute({ scroll = true } = {}) {
     return;
   }
 
+  const wasProject = document.body.classList.contains('project-view');
   document.body.classList.remove('project-view');
   $('#view-project').innerHTML = '';
   syncPanel(hash === '#experience' ? 'research' : hash.slice(1));
+  // Back from a project page lands in the Publications panel where it was left.
+  if (wasProject && hash === '#publications' && pubScroll != null) {
+    const pp = document.getElementById('panel-publications');
+    if (pp) pp.scrollTop = pubScroll;
+  }
 
   // Plain anchors (#resume, #publications, #repos) — the content is rendered
   // by JS, so the browser's own jump may have fired before the node existed.
@@ -819,6 +846,9 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const zoom = e.target.closest('[data-zoom]');
+  if (zoom) { lbShow(0, [zoom.dataset.zoom]); return; }
+
   const lb = e.target.closest('[data-lightbox]');
   if (lb) { lbShow(+lb.dataset.lightbox, window.__photos); return; }
   if (e.target.closest('#lb-prev')) { lbShow(lbIndex - 1); return; }
@@ -829,7 +859,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-stop]')) return;
 
   const card = e.target.closest('[data-project]');
-  if (card) { location.hash = `#/project/${card.dataset.project}`; }
+  if (card) { { const pp = card.closest('.panel'); pubScroll = pp ? pp.scrollTop : null; } location.hash = `#/project/${card.dataset.project}`; }
 });
 
 window.addEventListener('hashchange', () => handleRoute());

@@ -992,6 +992,43 @@
     color: var(--text-secondary);
     margin-bottom: 3px;
   }
+  /* ---- image-first project pages ------------------------------------- */
+  .pf-page { max-width: 1040px; margin: 0 auto; }
+  .pf { margin: 0; }
+  .pf-img {
+    display: block; width: 100%; padding: 0; margin: 0;
+    border: 0.5px solid var(--border); border-radius: 14px;
+    background: var(--surface); overflow: hidden; cursor: zoom-in;
+  }
+  .pf-img img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; margin: 0 auto; }
+  .pf--tall .pf-img img { width: auto; max-width: 100%; max-height: 80vh; }
+  .pf figcaption { font-size: 12px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+  .pf-kind {
+    display: inline-block; margin-right: 8px; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-ink);
+  }
+  .pf-hero { margin-bottom: 32px; }
+  .pf-row {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 36px; align-items: start; margin: 8px 0 40px;
+  }
+  .pf-row--solo { grid-template-columns: minmax(0, 640px); }
+  .pf-text .pf-deck { font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); margin: 0 0 18px; }
+  .pf-text h3 { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--text); margin: 18px 0 6px; }
+  .pf-text h3 + p { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); margin: 0; }
+  .pf-wide { margin: 0 0 40px; }
+  .pf-mores { margin-top: 8px; padding-top: 22px; border-top: 0.5px solid var(--border); }
+  .pf-mores-h { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--text); margin: 0 0 10px; }
+  .pf-more { border-bottom: 0.5px solid var(--border-light); padding: 10px 0; }
+  .pf-more summary { cursor: pointer; font-size: 13.5px; font-weight: 450; color: var(--text); list-style: none; }
+  .pf-more summary::-webkit-details-marker { display: none; }
+  .pf-more summary::before { content: "+"; display: inline-block; width: 18px; color: var(--accent-ink); }
+  .pf-more[open] summary::before { content: "–"; }
+  .pf-more p { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); margin: 8px 0 4px 18px; }
+  @media (max-width: 720px) {
+    .pf-row { grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+  }
+
   .project-figure {
     margin: 16px 0;
     padding: 16px;

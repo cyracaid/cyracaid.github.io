@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9z" fill="#7b6a8c"/></marker></defs>
+<style>.s{font-family:Georgia,'Times New Roman',serif}.n{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}</style>
+<rect width="960" height="380" fill="#fbf9fc"/>
+<text x="936" y="362" text-anchor="end" class="n" font-size="12" font-style="italic" fill="#6b6672">Conceptual diagram, not an empirical figure</text>
+<text x="40" y="52" text-anchor="start" class="n" font-size="12" fill="#7b6a8c">RESEARCH QUESTION</text>
+<text x="40" y="86" class="s" font-size="26" font-style="italic" fill="#2b2830">Does misjudging what others think about AI change what we do?</text>
+<rect x="40" y="150" width="250" height="110" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="165.0" y="201.0" text-anchor="middle" class="s" font-size="21" font-style="italic" fill="#2b2830">Underestimation gap</text>
+<text x="165.0" y="227.0" text-anchor="middle" class="n" font-size="13" fill="#6b6672">others’ AI attitude judged too low</text>
+<rect x="355" y="150" width="250" height="110" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="480.0" y="201.0" text-anchor="middle" class="s" font-size="21" font-style="italic" fill="#2b2830">Perceived social norms</text>
+<text x="480.0" y="227.0" text-anchor="middle" class="n" font-size="13" fill="#6b6672">what “people like me” do with AI</text>
+<rect x="670" y="150" width="250" height="110" rx="14" fill="#f6f2f8" stroke="#7b6a8c" stroke-width="1.5"/>
+<text x="795.0" y="201.0" text-anchor="middle" class="s" font-size="21" font-style="italic" fill="#2b2830">AI adoption intentions</text>
+<text x="795.0" y="227.0" text-anchor="middle" class="n" font-size="13" fill="#6b6672">whether I would use it myself</text>
+<path d="M292 205 L353 205" fill="none" stroke="#7b6a8c" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M607 205 L668 205" fill="none" stroke="#7b6a8c" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="322" y="190" text-anchor="middle" class="n" font-size="13" fill="#6b6672">lowers</text>
+<text x="637" y="190" text-anchor="middle" class="n" font-size="13" fill="#6b6672">lowers</text>
+<text x="480" y="292" text-anchor="middle" class="n" font-size="14" fill="#2b2830" font-style="italic">mediation: gap → norms → intention</text>
+<text x="40" y="336" text-anchor="start" class="n" font-size="14" fill="#6b6672">Tested across four business contexts: hiring, healthcare, education, customer service.</text>
+</svg>

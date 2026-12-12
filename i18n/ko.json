@@ -282,7 +282,13 @@
       "year": "2026",
       "snippet": "원격 심리치료 RCT 녹화본으로 멀티모달 AI의 촉진적 대인 기술 평가를 재현하고, 분석 설정을 꼼꼼히 점검했어요. 재현 대상은 Aafjes-van Doorn 외 (2025)예요.",
       "thumbs": [],
-      "links": [{"label": "원 연구 (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
+      "links": [
+        {
+          "label": "원 연구 (DOI)",
+          "href": "https://doi.org/10.1037/pst0000561",
+          "ext": true
+        }
+      ],
       "inprep": true
     },
     {
@@ -378,7 +384,7 @@
       ]
     },
     {
-      "slug": "",
+      "slug": "cuhk-sin-fnirs",
       "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
       "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
       "venue": "포스터, Chinese University of Hong Kong Brain and Mind Institute",
@@ -438,7 +444,13 @@
     "motivation": "연구 동기",
     "methodology": "연구 방법",
     "results": "주요 결과",
-    "impact": "영향과 의의"
+    "impact": "영향과 의의",
+    "figConcept": "개념도",
+    "figPoster": "포스터",
+    "figPhoto": "사진",
+    "details": "자세히 보기",
+    "contribution": "내 기여",
+    "zoom": "크게 보기"
   },
   "projects": {
     "ai-attitude-underestimation": {
@@ -459,7 +471,21 @@
       "motivation": "비즈니스 맥락에서의 AI 채택은 개인의 태도뿐만 아니라 인지된 사회적 규범, 즉 타인이 AI에 대해 어떻게 생각한다고 믿는지에 달려 있습니다. 선행 연구는 개인이 타인에게 귀속시키는 태도보다 더 긍정적인 태도를 가지고 있는 \"AI 태도 비대칭\"을 발견했습니다. 그러나 이러한 인식 격차가 실제 채택 의도에 미치는 영향은 아직 탐구되지 않았습니다. 본 연구는 AI 태도에 대한 다수의 무지(pluralistic ignorance)가 다양한 비즈니스 영역에서 개인의 의사결정을 어떻게 형성하는지 조사함으로써 사회심리학과 기술 채택 연구를 연결합니다.",
       "methodology": "Prolific을 통해 모집한 미국 대표 표본을 대상으로 한 세 개의 사전등록 온라인 연구(총 N=826)로, 피험자 간 및 피험자 내 설계를 사용했습니다. 참가자들은 채용, 의료, 교육, 고객 서비스 맥락에서 자신의 AI 채택 태도와 타인의 태도 추정치를 평가했습니다. 인지된 사회적 규범, 개인 AI 채택 의도를 측정하고 비교 대상을 조작했습니다(일반 타인 vs 특정 동료). 매개 분석을 통해 과소평가 격차 → 인지된 규범 → 채택 의도 경로를 검증했습니다.",
       "results": "참가자들은 모든 비즈니스 맥락에서 타인의 AI 긍정 태도를 일관되게 과소평가했습니다(d = 0.48–0.71). 과소평가 격차는 개인의 AI 채택 의도를 부정적으로 예측했으며(β = −0.31, p < .001), 인지된 사회적 규범에 의해 매개되었습니다(간접 효과 = −0.14, 95% CI [−0.21, −0.08]). 이 효과는 인구통계학적 집단 전반에 걸쳐 일관되었으며 비교 대상 조작에 강건했습니다. 탐색적 조건에서 오인을 교정했을 때 채택 의도가 증가하여 인과적 경로의 가능성을 시사합니다.",
-      "impact": "본 연구는 AI 태도에 대한 다수의 무지(pluralistic ignorance)가 기술 채택의 장벽임을 최초로 체계적으로 입증했습니다. 태도 측정을 넘어 행동적 결과를 보여줌으로써 \"AI 태도 비대칭\" 문헌을 확장했으며, 실용적 함의를 제공합니다: 동료 태도에 대한 오인을 교정하는 것이 조직 환경에서 AI 채택을 증가시키는 가벼운 개입이 될 수 있습니다. 개방형 과학 워크플로우(사전등록, 공개 자료, 데이터, 코드)는 재현 가능한 사회심리학 연구의 템플릿 역할을 합니다."
+      "impact": "본 연구는 AI 태도에 대한 다수의 무지(pluralistic ignorance)가 기술 채택의 장벽임을 최초로 체계적으로 입증했습니다. 태도 측정을 넘어 행동적 결과를 보여줌으로써 \"AI 태도 비대칭\" 문헌을 확장했으며, 실용적 함의를 제공합니다: 동료 태도에 대한 오인을 교정하는 것이 조직 환경에서 AI 채택을 증가시키는 가벼운 개입이 될 수 있습니다. 개방형 과학 워크플로우(사전등록, 공개 자료, 데이터, 코드)는 재현 가능한 사회심리학 연구의 템플릿 역할을 합니다.",
+      "hero": {
+        "src": "assets/figures/jasp-concept.svg",
+        "kind": "concept",
+        "caption": "한 장으로 보는 질문: 타인에 대한 오해가 AI 도입을 가로막는 걸림돌일 수 있어요.",
+        "alt": "Path diagram: underestimation gap, perceived norms, adoption intentions"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/jasp-design.svg",
+          "kind": "concept",
+          "caption": "연구 설계: 자신과 타인에 대해 추정한 태도의 차이가 격차가 되고, 지각된 사회적 규범을 거쳐 도입 의도와 연결돼요.",
+          "alt": "Study design diagram"
+        }
+      ]
     },
     "inequality-proenvironment": {
       "slug": "inequality-proenvironment",
@@ -479,7 +505,63 @@
       "motivation": "경제적 불평등과 환경 악화는 우리 시대의 두 가지 주요 도전 과제이지만, 이들의 상호작용은 아직 충분히 탐구되지 않았습니다. 불평등이 사회적 신뢰, 협력, 웰빙에 영향을 미치는 것으로 알려져 있지만, 미래지향적 희생을 요구하는 집단행동 형태인 친환경 행동에 미치는 영향은 체계적으로 검토되지 않았습니다. 본 연구는 인지된 불평등이 친환경 참여의 심리적 전제조건, 즉 집단 행동이 중요하다는 신념(집단 효능감)과 미래 세대에 대한 관심(미래 지향성)을 약화시키는지 검증합니다.",
       "methodology": "네 가지 연구(총 N=1,247)를 결합했습니다: (1) 미국 전국 표본 대상 대규모 온라인 설문(N=503); (2) 뉴스 기사를 통한 인지된 불평등 실험적 조작(N=312); (3) 행동 결과를 사용한 사전등록 개념적 복제(N=234); (4) 유럽사회조사 데이터를 활용한 국가간 비교(15개국). 매개 및 조절된 매개 모델을 통해 인지된 불평등에서 친환경 의도 및 행동으로 이어지는 간접 경로를 검증했습니다. 객관적 불평등(지니계수)과 주관적 인식을 함께 측정하여 각각의 고유한 효과를 분리했습니다.",
       "results": "인지된 경제적 불평등은 네 가지 연구 모두에서 친환경 의도와 행동을 일관되게 낮게 예측했습니다(β = −0.23 ~ −0.38). 집단 효능감이 이 관계를 매개했으며(간접 효과 = −0.12, 95% CI [−0.18, −0.07]), 미래지향적 관심도 매개했습니다(간접 효과 = −0.09, 95% CI [−0.14, −0.05]). 주관적 사회적 지위가 낮은 개인일수록 효과가 더 강했습니다. 국가간 데이터는 객관적 지니계수를 통제한 후에도 인지된 불평등이 높은 국가일수록 환경 참여가 낮음을 보여주었습니다. 이러한 발견은 다양한 환경 행동(재활용, 에너지 절약, 지속가능한 소비)에서 일관되게 나타났습니다.",
-      "impact": "본 연구는 경제적 불평등이 지속가능성을 저해하는 새로운 심리적 경로를 입증합니다: 환경 행동에 필요한 집단 효능감과 미래 지향성을 약화시키는 것입니다. 이는 환경 관심이 사회경제적 계층에 걸쳐 균일하다는 가정에 도전하며, 불평등을 고려한 환경 정책의 필요성을 강조합니다. 다중 방법 설계(설문, 실험, 복제, 국가간 비교)는 직접적인 정책 관련성을 가진 강건한 증거를 제공합니다. 향후 연구는 불평등의 환경적 비용에 대한 완충 장치로서 집단 효능감을 회복시키는 개입을 검토해야 합니다."
+      "impact": "본 연구는 경제적 불평등이 지속가능성을 저해하는 새로운 심리적 경로를 입증합니다: 환경 행동에 필요한 집단 효능감과 미래 지향성을 약화시키는 것입니다. 이는 환경 관심이 사회경제적 계층에 걸쳐 균일하다는 가정에 도전하며, 불평등을 고려한 환경 정책의 필요성을 강조합니다. 다중 방법 설계(설문, 실험, 복제, 국가간 비교)는 직접적인 정책 관련성을 가진 강건한 증거를 제공합니다. 향후 연구는 불평등의 환경적 비용에 대한 완충 장치로서 집단 효능감을 회복시키는 개입을 검토해야 합니다.",
+      "hero": {
+        "src": "assets/figures/bjsp-concept.svg",
+        "kind": "concept",
+        "caption": "가설 경로: 지각된 불평등이 효능감과 미래 지향적 관심을 낮추고, 그 결과 친환경 행동이 줄어들어요.",
+        "alt": "Path diagram: perceived inequality, mediators, pro-environmental action"
+      },
+      "figures": [
+        {
+          "src": "assets/figures/bjsp-design.svg",
+          "kind": "concept",
+          "caption": "네 가지 연구, 네 가지 방법: 설문, 실험, 재현, 국가 간 자료.",
+          "alt": "Four-study design diagram"
+        }
+      ]
+    },
+    "ayui-stem-union-2026": {
+      "slug": "ayui-stem-union-2026",
+      "tags": [
+        "Immunology",
+        "Poster"
+      ],
+      "title": "조절 T 세포: 생물학, 기전 및 치료적 잠재력",
+      "authors": "황현영, 채하 동, 서윤정, 김준엄",
+      "venue": "포스터, STEM Union Academic Conference 2026",
+      "year": "2026",
+      "links": {},
+      "summary": "기여: Treg 생물학·기전·치료 전략에 관한 리뷰 포스터의 이미지 편집, 번역, 서론 작성 참여, STEM Union Academic Conference 2026(면역학 세션)에서 발표.",
+      "hero": {
+        "src": "assets/pub-ayui-stem-union-2026.png",
+        "kind": "poster",
+        "tall": true,
+        "caption": "조절 T세포 리뷰 포스터. STEM Union 학술대회 2026(면역학 세션)에서 발표했어요.",
+        "alt": "Treg review poster"
+      },
+      "contribution": "그림 편집, 번역, 서론 작성을 맡았어요."
+    },
+    "cuhk-sin-fnirs": {
+      "slug": "cuhk-sin-fnirs",
+      "tags": [
+        "fNIRS",
+        "Hyperscanning",
+        "Poster"
+      ],
+      "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
+      "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
+      "venue": "포스터, Chinese University of Hong Kong Brain and Mind Institute",
+      "year": "2024",
+      "links": {},
+      "summary": "fNIRS hyperscanning 연구로 소음 속 언어 지각이 양측 상측두회에 신경 피로를 유발, 사회적 위축 경향 증가와 상관관계가 있음을 입증.",
+      "hero": {
+        "src": "assets/CUHK_poster.jpg",
+        "kind": "photo",
+        "tall": true,
+        "caption": "홍콩중문대 Brain and Mind Institute에서 발표한 포스터(2024).",
+        "alt": "Poster at CUHK"
+      }
     }
   },
   "hero": {
