@@ -280,9 +280,9 @@
       "authors": "<strong>Cai Dong</strong>, Tao Lin, et al.",
       "venue": "Manuscript in preparation",
       "year": "2026",
-      "snippet": "Replication and specification audit of multimodal AI scoring of facilitative interpersonal skills on teletherapy RCT recordings.",
+      "snippet": "Replication and specification audit of multimodal AI scoring of facilitative interpersonal skills on teletherapy RCT recordings. Replicates Aafjes-van Doorn et al. (2025).",
       "thumbs": [],
-      "links": [],
+      "links": [{"label": "Original study (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
       "inprep": true
     },
     {

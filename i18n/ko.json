@@ -280,9 +280,9 @@
       "authors": "<strong>Cai Dong</strong>, Tao Lin, et al.",
       "venue": "원고 준비 중",
       "year": "2026",
-      "snippet": "원격 심리치료 RCT 녹화본으로 멀티모달 AI의 촉진적 대인 기술 평가를 재현하고, 분석 설정을 꼼꼼히 점검했어요.",
+      "snippet": "원격 심리치료 RCT 녹화본으로 멀티모달 AI의 촉진적 대인 기술 평가를 재현하고, 분석 설정을 꼼꼼히 점검했어요. 재현 대상은 Aafjes-van Doorn 외 (2025)예요.",
       "thumbs": [],
-      "links": [],
+      "links": [{"label": "원 연구 (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
       "inprep": true
     },
     {

@@ -280,9 +280,9 @@
       "authors": "<strong>Cai Dong</strong>, Tao Lin, et al.",
       "venue": "稿件准备中",
       "year": "2026",
-      "snippet": "用远程治疗 RCT 的录像，复现并细查了多模态 AI 给「促进性人际技能」打分的做法。",
+      "snippet": "用远程治疗 RCT 的录像，复现并细查了多模态 AI 给「促进性人际技能」打分的做法，复现对象为 Aafjes-van Doorn 等人 (2025)。",
       "thumbs": [],
-      "links": [],
+      "links": [{"label": "原研究 (DOI)", "href": "https://doi.org/10.1037/pst0000561", "ext": true}],
       "inprep": true
     },
     {
