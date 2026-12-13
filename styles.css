@@ -1741,3 +1741,40 @@ body.project-view .top-nav { display: flex; }
     background: none; padding: 0; border-radius: 0; margin-right: 6px; font-weight: 500;
   }
   .news-tag::after { content: " ·"; opacity: 0.6; }
+
+  /* ========== Research: interests index and image-led selected work ========== */
+  .research-overview { background: none; border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+  .research-overview::before { display: none; }
+  .research-areas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-top: 18px; }
+  .research-areas-label {
+    flex-basis: 100%; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  }
+  .research-areas .tag, .research-areas .tag-accent { color: var(--accent-ink); font-size: 13px; }
+  .research-areas .tag + .tag::before { color: var(--accent-ink); opacity: 0.55; }
+
+  .selected-list { border-top: 0; display: block; }
+  .sel-item {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px 36px; align-items: center;
+    padding: 36px 0; border-bottom: 0;
+  }
+  .sel-item + .sel-item { border-top: 0.5px solid var(--rule); }
+  .sel-item:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  .sel-item:nth-child(even) .sel-fig { order: 2; }
+  .sel-fig { margin: 0; }
+  .sel-fig-img { all: unset; display: block; width: 100%; cursor: zoom-in; }
+  .sel-fig-img:focus-visible { outline: 1px solid var(--accent-ink); outline-offset: 4px; }
+  .sel-fig img { display: block; width: 100%; height: auto; }
+  .sel-fig figcaption { margin-top: 8px; }
+  .sel-text { min-width: 0; }
+  .sel-title { margin: 6px 0 10px; font-weight: 400; }
+  .sel-blurb { font-size: 14.5px; color: var(--text); margin: 0 0 10px; }
+  .sel-q { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); margin: 0 0 12px; }
+  .sel-more { flex-basis: auto; }
+  .sel-more .sel-body { border-left: 1px solid var(--rule); padding: 2px 0 6px 14px; margin: 6px 0 0; overflow: visible; }
+  .sel-more .sel-body dt:first-child { margin-top: 4px; }
+  @media (max-width: 780px) {
+    .sel-item { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+    .sel-item:nth-child(even) { grid-template-columns: 1fr; }
+    .sel-item:nth-child(even) .sel-fig { order: 0; }
+  }

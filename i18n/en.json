@@ -71,7 +71,8 @@
         "cls": "tag tag-gold",
         "text": "Clinical Psychology"
       }
-    ]
+    ],
+    "interestsLabel": "Research interests"
   },
   "news": {
     "moreLabel": "View all updates",
@@ -636,7 +637,8 @@
       "q": "Research question",
       "a": "Approach",
       "c": "Where",
-      "o": "Output"
+      "o": "Output",
+      "more": "Approach, setting, output"
     },
     "items": [
       {
@@ -646,7 +648,9 @@
         "q": "A wrongly entered value, silently corrected by a parser, can look perfectly legitimate. How do you clean self-reported data without hiding what was changed?",
         "a": "An open-source, human-in-the-loop R pipeline where every correction is logged and reviewable, validated on injected, real, and public data.",
         "c": "Stanford Psychophysiology Lab, home sleep study.",
-        "o": "Manuscript in preparation."
+        "o": "Manuscript in preparation.",
+        "img": "assets/figures/sleepcleanr-pipeline.svg",
+        "alt": "Pipeline stages from load to deliver, with a human review step"
       },
       {
         "years": "2025–26",
@@ -655,7 +659,9 @@
         "q": "When a model predicts what trained observers rate, what information are its predictions really reflecting?",
         "a": "An audit of multimodal AI scoring of therapists’ interpersonal skills on teletherapy trial recordings, combining text, voice, and facial expression, checked against observer ratings.",
         "c": "Penn Medicine, Department of Psychiatry.",
-        "o": "Manuscript in preparation."
+        "o": "Manuscript in preparation.",
+        "img": "assets/figures/ai-scoring-concept.svg",
+        "alt": "Text, voice and face feed an AI score compared with an observer rating"
       },
       {
         "years": "2026–",
@@ -664,9 +670,12 @@
         "q": "When a bodily signal and a verbal report diverge, is one of them wrong, or is the divergence itself the signal?",
         "a": "An online interoception task with webcam-based heart-rate estimation, paired with participants’ descriptions of recalled experiences. Does spontaneous language capture what ratings miss?",
         "c": "Embodied Computation Group, Aarhus University &amp; Cambridge Psychiatry.",
-        "o": "Pilot in development."
+        "o": "Pilot in development.",
+        "img": "assets/figures/interoception-concept.svg",
+        "alt": "A heartbeat trace above a line of verbal reports"
       }
-    ]
+    ],
+    "figConcept": "Conceptual"
   },
   "index": [
     {

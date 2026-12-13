@@ -91,7 +91,7 @@
 <link rel="preload" href="assets/fonts/Inter-100_900-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/EB-Garamond-400_800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="styles.css?v=34da783d">
+<link rel="stylesheet" href="styles.css?v=49c15435">
 <noscript><style>
   /* Without JavaScript the drawers cannot open, so they are simply laid out
      one after another and the index links become plain anchors. */
@@ -172,6 +172,7 @@
       <div class="research-overview">
         <p>Hi, I'm Cyra! 👋 I really love beautiful things — from beauty itself to research that's beautiful in how it's made.</p><p>Lately I'm into <strong>interoception</strong>, <strong>consciousness</strong>, and <strong>affective science across methods</strong>, with side quests into language models and AI. I come at it from computational methods.</p><p>Off the clock: yoga, books and writing, fashion, and video games.</p>
         <div class="research-areas">
+          <span class="research-areas-label">Research interests</span>
           <span class="tag tag-accent">Interoception</span><span class="tag tag-cool">Affective Neuroscience</span><span class="tag tag-mauve">Computational Psycholinguistics</span><span class="tag tag-gold">Clinical Psychology</span>
         </div>
       </div>
@@ -180,45 +181,60 @@
       <div class="section-header"><span class="section-title">Selected Research</span><div class="section-rule"></div></div>
       <div class="selected-list">
         
-        <div class="sel-item" data-open="false">
-          <button type="button" class="sel-head" aria-expanded="false" aria-controls="sel-0">
-            <span class="sel-meta">Selected work / 01 · 2025–26</span>
-            <span class="sel-title">Sleep, Diaries &amp; Measurement</span>
-            <span class="sel-blurb">Cleaning self-report data without making mistakes disappear.</span>
-            <span class="sel-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sel-panel" id="sel-0" role="region">
-            <dl class="sel-body">
-              <dt>Research question</dt><dd>A wrongly entered value, silently corrected by a parser, can look perfectly legitimate. How do you clean self-reported data without hiding what was changed?</dd><dt>Approach</dt><dd>An open-source, human-in-the-loop R pipeline where every correction is logged and reviewable, validated on injected, real, and public data.</dd><dt>Where</dt><dd>Stanford Psychophysiology Lab, home sleep study.</dd><dt>Output</dt><dd>Manuscript in preparation.</dd>
-            </dl>
+        <article class="sel-item">
+          <figure class="sel-fig">
+            <button class="sel-fig-img" type="button" data-zoom="assets/figures/sleepcleanr-pipeline.svg" aria-label="Open full size"><img src="assets/figures/sleepcleanr-pipeline.svg" alt="Pipeline stages from load to deliver, with a human review step" loading="lazy"></button>
+            <figcaption><span class="pf-kind">Conceptual</span></figcaption>
+          </figure>
+          <div class="sel-text">
+            <div class="sel-meta">01 · 2025–26</div>
+            <h3 class="sel-title">Sleep, Diaries &amp; Measurement</h3>
+            <p class="sel-blurb">Cleaning self-report data without making mistakes disappear.</p>
+            <p class="sel-q">A wrongly entered value, silently corrected by a parser, can look perfectly legitimate. How do you clean self-reported data without hiding what was changed?</p>
+            <details class="pub-ref sel-more">
+              <summary>Approach, setting, output</summary>
+              <dl class="sel-body">
+                <dt>Approach</dt><dd>An open-source, human-in-the-loop R pipeline where every correction is logged and reviewable, validated on injected, real, and public data.</dd><dt>Where</dt><dd>Stanford Psychophysiology Lab, home sleep study.</dd><dt>Output</dt><dd>Manuscript in preparation.</dd>
+              </dl>
+            </details>
           </div>
-        </div>
-        <div class="sel-item" data-open="false">
-          <button type="button" class="sel-head" aria-expanded="false" aria-controls="sel-1">
-            <span class="sel-meta">Selected work / 02 · 2025–26</span>
-            <span class="sel-title">AI &amp; Therapeutic Interaction</span>
-            <span class="sel-blurb">What does an AI score of therapist skill actually measure?</span>
-            <span class="sel-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sel-panel" id="sel-1" role="region">
-            <dl class="sel-body">
-              <dt>Research question</dt><dd>When a model predicts what trained observers rate, what information are its predictions really reflecting?</dd><dt>Approach</dt><dd>An audit of multimodal AI scoring of therapists’ interpersonal skills on teletherapy trial recordings, combining text, voice, and facial expression, checked against observer ratings.</dd><dt>Where</dt><dd>Penn Medicine, Department of Psychiatry.</dd><dt>Output</dt><dd>Manuscript in preparation.</dd>
-            </dl>
+        </article>
+        <article class="sel-item">
+          <figure class="sel-fig">
+            <button class="sel-fig-img" type="button" data-zoom="assets/figures/ai-scoring-concept.svg" aria-label="Open full size"><img src="assets/figures/ai-scoring-concept.svg" alt="Text, voice and face feed an AI score compared with an observer rating" loading="lazy"></button>
+            <figcaption><span class="pf-kind">Conceptual</span></figcaption>
+          </figure>
+          <div class="sel-text">
+            <div class="sel-meta">02 · 2025–26</div>
+            <h3 class="sel-title">AI &amp; Therapeutic Interaction</h3>
+            <p class="sel-blurb">What does an AI score of therapist skill actually measure?</p>
+            <p class="sel-q">When a model predicts what trained observers rate, what information are its predictions really reflecting?</p>
+            <details class="pub-ref sel-more">
+              <summary>Approach, setting, output</summary>
+              <dl class="sel-body">
+                <dt>Approach</dt><dd>An audit of multimodal AI scoring of therapists’ interpersonal skills on teletherapy trial recordings, combining text, voice, and facial expression, checked against observer ratings.</dd><dt>Where</dt><dd>Penn Medicine, Department of Psychiatry.</dd><dt>Output</dt><dd>Manuscript in preparation.</dd>
+              </dl>
+            </details>
           </div>
-        </div>
-        <div class="sel-item" data-open="false">
-          <button type="button" class="sel-head" aria-expanded="false" aria-controls="sel-2">
-            <span class="sel-meta">Selected work / 03 · 2026–</span>
-            <span class="sel-title">Interoception &amp; Consciousness</span>
-            <span class="sel-blurb">When body and report disagree, which one is the signal?</span>
-            <span class="sel-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sel-panel" id="sel-2" role="region">
-            <dl class="sel-body">
-              <dt>Research question</dt><dd>When a bodily signal and a verbal report diverge, is one of them wrong, or is the divergence itself the signal?</dd><dt>Approach</dt><dd>An online interoception task with webcam-based heart-rate estimation, paired with participants’ descriptions of recalled experiences. Does spontaneous language capture what ratings miss?</dd><dt>Where</dt><dd>Embodied Computation Group, Aarhus University &amp; Cambridge Psychiatry.</dd><dt>Output</dt><dd>Pilot in development.</dd>
-            </dl>
+        </article>
+        <article class="sel-item">
+          <figure class="sel-fig">
+            <button class="sel-fig-img" type="button" data-zoom="assets/figures/interoception-concept.svg" aria-label="Open full size"><img src="assets/figures/interoception-concept.svg" alt="A heartbeat trace above a line of verbal reports" loading="lazy"></button>
+            <figcaption><span class="pf-kind">Conceptual</span></figcaption>
+          </figure>
+          <div class="sel-text">
+            <div class="sel-meta">03 · 2026–</div>
+            <h3 class="sel-title">Interoception &amp; Consciousness</h3>
+            <p class="sel-blurb">When body and report disagree, which one is the signal?</p>
+            <p class="sel-q">When a bodily signal and a verbal report diverge, is one of them wrong, or is the divergence itself the signal?</p>
+            <details class="pub-ref sel-more">
+              <summary>Approach, setting, output</summary>
+              <dl class="sel-body">
+                <dt>Approach</dt><dd>An online interoception task with webcam-based heart-rate estimation, paired with participants’ descriptions of recalled experiences. Does spontaneous language capture what ratings miss?</dd><dt>Where</dt><dd>Embodied Computation Group, Aarhus University &amp; Cambridge Psychiatry.</dd><dt>Output</dt><dd>Pilot in development.</dd>
+              </dl>
+            </details>
           </div>
-        </div>
+        </article>
       </div>
     </div>
     <div class="section" id="experience">
@@ -539,6 +555,6 @@
   <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
 </div>
 
-<script src="app.js?v=fa2f014b"></script>
+<script src="app.js?v=701822aa"></script>
 </body>
 </html>

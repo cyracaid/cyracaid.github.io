@@ -216,6 +216,7 @@ function renderHome() {
       <div class="research-overview">
         ${d.research.paragraphs.map((p) => `<p>${p}</p>`).join('')}
         <div class="research-areas">
+          <span class="research-areas-label">${d.research.interestsLabel || ''}</span>
           ${d.research.tags.map((t) => `<span class="${attr(t.cls)}">${t.text}</span>`).join('')}
         </div>
       </div>
@@ -227,19 +228,24 @@ function renderHome() {
       ${header(sel.label)}
       <div class="selected-list">
         ${sel.items.map((it, i) => `
-        <div class="sel-item" data-open="false">
-          <button type="button" class="sel-head" aria-expanded="false" aria-controls="sel-${i}">
-            <span class="sel-meta">${sel.kicker} / ${String(i + 1).padStart(2, '0')} · ${it.years}</span>
-            <span class="sel-title">${it.title}</span>
-            <span class="sel-blurb">${it.blurb}</span>
-            <span class="sel-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sel-panel" id="sel-${i}" role="region">
-            <dl class="sel-body">
-              ${['q', 'a', 'c', 'o'].map((k) => `<dt>${sel.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
-            </dl>
+        <article class="sel-item">
+          ${it.img ? `<figure class="sel-fig">
+            <button class="sel-fig-img" type="button" data-zoom="${attr(it.img)}" aria-label="${attr(d.project.zoom)}"><img src="${attr(it.img)}" alt="${attr(it.alt || '')}" loading="lazy"></button>
+            <figcaption><span class="pf-kind">${sel.figConcept || ''}</span></figcaption>
+          </figure>` : ''}
+          <div class="sel-text">
+            <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.years}</div>
+            <h3 class="sel-title">${it.title}</h3>
+            <p class="sel-blurb">${it.blurb}</p>
+            <p class="sel-q">${it.q}</p>
+            <details class="pub-ref sel-more">
+              <summary>${sel.labels.more}</summary>
+              <dl class="sel-body">
+                ${['a', 'c', 'o'].map((k) => `<dt>${sel.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+              </dl>
+            </details>
           </div>
-        </div>`).join('')}
+        </article>`).join('')}
       </div>
     </div>`;
 
@@ -408,19 +414,6 @@ function renderHome() {
     panel('updates', news, d.updates);
   window.__photos = photos;
 }
-
-/* Selected Research: one open at a time */
-document.addEventListener('click', (e) => {
-  const head = e.target.closest('.sel-head');
-  if (!head) return;
-  const item = head.parentElement;
-  const open = item.dataset.open !== 'true';
-  document.querySelectorAll('.sel-item').forEach((el) => {
-    el.dataset.open = 'false';
-    el.querySelector('.sel-head').setAttribute('aria-expanded', 'false');
-  });
-  if (open) { item.dataset.open = 'true'; head.setAttribute('aria-expanded', 'true'); }
-});
 
 function renderFooter() {
   const f = state.data.footer;
