@@ -1023,6 +1023,10 @@ html[data-alang="ko"] .article-body blockquote {
 .article-body blockquote p { margin-bottom: .6em; }
 .article-body blockquote p:last-child { margin-bottom: 0; }
 
+.article-figure { margin: 1.75rem 0; }
+.article-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.article-figure figcaption { margin-top: 0.65rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+
 .article-table { overflow-x: auto; margin: 1.5rem 0; }
 .article-table table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .article-table th, .article-table td {

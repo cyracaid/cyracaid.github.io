@@ -22,9 +22,16 @@ The final analysis included four participants (INQ, KYJ, LSM, and LSY; all male;
 
 ## 3.2 Stimuli and Experimental Design
 
-The experiment used a 2 (Agent: human, dog) × 2 (Familiarity: familiar, novel) within-subject design. Each condition contained six silent videos, and a total of 24 videos were presented to each participant in random order (Table 1). The human action videos were filmed by the researcher, and the dog action videos were produced with an AI-based video generation tool (Gemini). As a rule, all videos were made with a frontal view, a solid-color background, and no sound, and their mean length was 5.04 s (SD = 0.05). Among the novel dog actions, shaking-off was inspired by the study of Bryce et al. (2024). That study proposed that shaking-off is not merely a random movement but a functional behavior that may mark a transition between behaviors or activities. This study therefore included the action not as one that is "novel because it is meaningless" but as one that may be functional for dogs and is difficult for human observers to interpret. In the AI-generated dog videos, some actions were depicted abstractly, so realism was limited. Table 1 Experimental Conditions and Stimulus Composition Condition Agent Familiarity Actions N Rationale Human Familiar Human Familiar Wave, Handshake 6 Clear social gestures Human Novel Human Novel Shaking, Ambiguous
+The experiment used a 2 (Agent: human, dog) × 2 (Familiarity: familiar, novel) within-subject design. Each condition contained six silent videos, and a total of 24 videos were presented to each participant in random order (Table 1). The human action videos were filmed by the researcher, and the dog action videos were produced with an AI-based video generation tool (Gemini). As a rule, all videos were made with a frontal view, a solid-color background, and no sound, and their mean length was 5.04 s (SD = 0.05). Among the novel dog actions, shaking-off was inspired by the study of Bryce et al. (2024). That study proposed that shaking-off is not merely a random movement but a functional behavior that may mark a transition between behaviors or activities. This study therefore included the action not as one that is "novel because it is meaningless" but as one that may be functional for dogs and is difficult for human observers to interpret. In the AI-generated dog videos, some actions were depicted abstractly, so realism was limited.
 
-arm 6 Intent-ambiguous motion Dog Familiar Dog Familiar Sit, Treat-taking cue 6 Daily observable Dog Novel Dog Novel Shaking-off, Play bow 6 Functional but unfamiliar
+Table 1 Experimental Conditions and Stimulus Composition
+
+| Condition | Agent | Familiarity | Actions | N | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| Human Familiar | Human | Familiar | Wave, Handshake | 6 | Clear social gestures |
+| Human Novel | Human | Novel | Shaking, Ambiguous arm | 6 | Intent-ambiguous motion |
+| Dog Familiar | Dog | Familiar | Sit, Treat-taking cue | 6 | Daily observable |
+| Dog Novel | Dog | Novel | Shaking-off, Play bow | 6 | Functional but unfamiliar |
 
 ## 3.3 Procedure
 
@@ -32,7 +39,16 @@ Each trial consisted of (1) a 1,000 ms fixation cross, (2) an action video of ab
 
 ## 3.4 fNIRS Acquisition and Channel-to-Region Mapping
 
-Brain activation was measured with OBELAB's NIRSIT device (OBELAB, 2020). NIRSIT measures changes in HbO concentration in the prefrontal cortex (PFC) through 15 optical channels over the forehead (in mM·mm, sampled at ~8.138 Hz). Following prior work (Gu et al., 2021), the 15 channels were grouped into four ROIs: DLPFC (Ch3, 6, 9, 12), VLPFC (Ch1, 2, 14, 15), OFC (Ch4, 7, 10, 13), and frontopolar (Ch5, 8, 11) (Table 2). Table 2 NIRSIT Channel-to-Region Mapping (Gu et al., 2021) ROI Abbreviation Right Channels Left Channels Dorsolateral PFC DLPFC 3, 6 9, 12 Ventrolateral PFC VLPFC 1, 2 14, 15 Orbitofrontal Cortex OFC 4, 7 10, 13 Frontopolar Frontopolar 5, 8, 11 —
+Brain activation was measured with OBELAB's NIRSIT device (OBELAB, 2020). NIRSIT measures changes in HbO concentration in the prefrontal cortex (PFC) through 15 optical channels over the forehead (in mM·mm, sampled at ~8.138 Hz). Following prior work (Gu et al., 2021), the 15 channels were grouped into four ROIs: DLPFC (Ch3, 6, 9, 12), VLPFC (Ch1, 2, 14, 15), OFC (Ch4, 7, 10, 13), and frontopolar (Ch5, 8, 11) (Table 2).
+
+Table 2 NIRSIT Channel-to-Region Mapping (Gu et al., 2021)
+
+| ROI | Abbreviation | Right Channels | Left Channels |
+| --- | --- | --- | --- |
+| Dorsolateral PFC | DLPFC | 3, 6 | 9, 12 |
+| Ventrolateral PFC | VLPFC | 1, 2 | 14, 15 |
+| Orbitofrontal Cortex | OFC | 4, 7 | 10, 13 |
+| Frontopolar | Frontopolar | 5, 8, 11 | — |
 
 ## 3.5 fNIRS Preprocessing
 
@@ -52,7 +68,18 @@ For the behavioral data (intention clarity and imitability) and the fNIRS data, 
 
 ## 4.1.1 Intention Clarity
 
-In the 2 × 2 ANOVA on intention clarity (Table 3), the main effect of Familiarity was significant, F(1, 3) = 22.55, p = .018, partial η² = .88 (with an extremely small sample of N = 4, partial η² is substantially biased upward and should be interpreted with caution; Lee, 2016; Lakens, 2013). This bias arises because the confidence interval of the effect size becomes extremely wide at N = 4, so effect sizes were not used as confirmatory evidence in this report. The Agent × Familiarity interaction was also significant, F(1, 3) = 97.57, p = .002, partial η² = .97. The main effect of Agent was not significant, F(1, 3) = 0.32, p = .613. In the simple-effects analysis, familiar human actions were rated as having clearer intention than novel human actions, t(3) = 10.08, p = .002, d = 5.04. In the dog conditions, by contrast, novel dog actions received higher intention-clarity ratings than familiar dog actions, contrary to expectation, t(3) = −3.58, p = .037, d = −1.79. Thus, although the familiarity manipulation went in the expected direction in the human conditions, in the dog conditions "novelty" may have been perceived not as an absence of intention but as a purposefulness that calls for interpretation. These p values should be interpreted as exploratory results based on participant-level condition means in an N = 4 pilot sample. Table 3 Behavioral Rating Means and Standard Deviations by Condition Condition Intention M (SD) Imitability M (SD) Human Familiar 4.88 (0.16) 5.00 (0.00) Human Novel 2.67 (0.36) 4.96 (0.08) Dog Familiar 2.71 (0.63) 3.88 (1.04) Dog Novel 3.46 (0.67) 3.71 (0.93) Figure 1. Mean intention clarity and imitability ratings by condition. Error bars represent standard error.
+In the 2 × 2 ANOVA on intention clarity (Table 3), the main effect of Familiarity was significant, F(1, 3) = 22.55, p = .018, partial η² = .88 (with an extremely small sample of N = 4, partial η² is substantially biased upward and should be interpreted with caution; Lee, 2016; Lakens, 2013). This bias arises because the confidence interval of the effect size becomes extremely wide at N = 4, so effect sizes were not used as confirmatory evidence in this report. The Agent × Familiarity interaction was also significant, F(1, 3) = 97.57, p = .002, partial η² = .97. The main effect of Agent was not significant, F(1, 3) = 0.32, p = .613. In the simple-effects analysis, familiar human actions were rated as having clearer intention than novel human actions, t(3) = 10.08, p = .002, d = 5.04. In the dog conditions, by contrast, novel dog actions received higher intention-clarity ratings than familiar dog actions, contrary to expectation, t(3) = −3.58, p = .037, d = −1.79. Thus, although the familiarity manipulation went in the expected direction in the human conditions, in the dog conditions "novelty" may have been perceived not as an absence of intention but as a purposefulness that calls for interpretation. These p values should be interpreted as exploratory results based on participant-level condition means in an N = 4 pilot sample.
+
+Table 3 Behavioral Rating Means and Standard Deviations by Condition
+
+| Condition | Intention M (SD) | Imitability M (SD) |
+| --- | --- | --- |
+| Human Familiar | 4.88 (0.16) | 5.00 (0.00) |
+| Human Novel | 2.67 (0.36) | 4.96 (0.08) |
+| Dog Familiar | 2.71 (0.63) | 3.88 (1.04) |
+| Dog Novel | 3.46 (0.67) | 3.71 (0.93) |
+
+![Figure 1. Mean intention clarity and imitability ratings by condition. Error bars represent standard error.](../img/fnirs/figure-1.png)
 
 ## 4.1.2 Imitability
 
@@ -62,19 +89,59 @@ No significant effects were observed for imitability. Agent: F(1, 3) = 6.64, p =
 
 ## 4.2.1 Prefrontal All-Channel HbO Average
 
-In the 2 × 2 ANOVA on all-channel mean HbO (Table 4), no effect was significant. Agent: F(1, 3) = 0.24, p = .656, partial η² = .07; Familiarity: F(1, 3) = 0.05, p = .844, partial η² = .02; interaction: F(1, 3) = 0.01, p = .945, partial η² < .01. The prefrontal all-channel mean HbO in this pilot data therefore did not support condition differences. This null pattern should be considered in light of the small sample (N = 4), the limited number of trials, and the possible dilution of spatial information by averaging across all channels. Table 4 Prefrontal All-Channel HbO Average (mM·mm) Condition M SD Min Max Human Familiar +0.000525 0.011257 −0.013623 +0.011191 Human Novel +0.000215 0.007679 −0.006432 +0.007985 Dog Familiar +0.000307 0.011831 −0.011014 +0.011878 Dog Novel −0.000551 0.010514 −0.015728 +0.007226 Figure 2. Mean prefrontal all-channel HbO activation by condition. Error bars represent standard error.
+In the 2 × 2 ANOVA on all-channel mean HbO (Table 4), no effect was significant. Agent: F(1, 3) = 0.24, p = .656, partial η² = .07; Familiarity: F(1, 3) = 0.05, p = .844, partial η² = .02; interaction: F(1, 3) = 0.01, p = .945, partial η² < .01. The prefrontal all-channel mean HbO in this pilot data therefore did not support condition differences. This null pattern should be considered in light of the small sample (N = 4), the limited number of trials, and the possible dilution of spatial information by averaging across all channels.
+
+Table 4 Prefrontal All-Channel HbO Average (mM·mm)
+
+| Condition | M | SD | Min | Max |
+| --- | --- | --- | --- | --- |
+| Human Familiar | +0.000525 | 0.011257 | −0.013623 | +0.011191 |
+| Human Novel | +0.000215 | 0.007679 | −0.006432 | +0.007985 |
+| Dog Familiar | +0.000307 | 0.011831 | −0.011014 | +0.011878 |
+| Dog Novel | −0.000551 | 0.010514 | −0.015728 | +0.007226 |
+
+![Figure 2. Mean prefrontal all-channel HbO activation by condition. Error bars represent standard error.](../img/fnirs/figure-2.png)
 
 ## 4.2.2 ROI Analysis: DLPFC, VLPFC, OFC, Frontopolar
 
-To address the limitations of the all-channel average, the 15 channels were grouped into four ROIs, and HbO activation was analyzed by condition (Table 5). The bilateral OFC showed positive activation in all four conditions, and OFC-L had its highest mean in the Human Familiar condition (M = +0.005129). VLPFC-L also showed relatively high activation in the Human Familiar condition (M = +0.002142). The bilateral DLPFC showed negative activation in all conditions. However, because of the limited sample of N = 4, no statistical tests were run on individual ROIs, and this pattern is presented as exploratory descriptive data. Table 5 ROI-Level HbO Activation (Group Mean ± SD, mM·mm) ROI Human Familiar Human Novel Dog Familiar Dog Novel DLPFC-R −.001791 (.009689) −.003870 (.007354) −.002204 (.012343) −.002806 (.010332) DLPFC-L −.003414 (.010234) −.005530 (.008202) −.001170 (.013394) −.004207 (.009378) VLPFC-R +.000112 (.013739) +.000786 (.006132) −.000384 (.011811) −.001466 (.019271) VLPFC-L +.002142 (.009940) −.000635 (.008297) −.001786 (.009873) −.002614 (.009835) OFC-R +.001007 (.014316) +.002849 (.009713) +.000924 (.014967) +.002405 (.015100) OFC-L +.005129 (.014758) +.004489 (.012741) +.005053 (.020191) +.002574 (.006929) Frontopolar +.000503 (.013447) +.002351 (.007385) +.001245 (.014136) +.001324 (.010046) Figure 3. NIRSIT Quest Agent × Familiarity interaction HbO 2D channel-map screenshot. Uncorrected exploratory visualization, not confirmatory evidence.
+To address the limitations of the all-channel average, the 15 channels were grouped into four ROIs, and HbO activation was analyzed by condition (Table 5). The bilateral OFC showed positive activation in all four conditions, and OFC-L had its highest mean in the Human Familiar condition (M = +0.005129). VLPFC-L also showed relatively high activation in the Human Familiar condition (M = +0.002142). The bilateral DLPFC showed negative activation in all conditions. However, because of the limited sample of N = 4, no statistical tests were run on individual ROIs, and this pattern is presented as exploratory descriptive data.
+
+Table 5 ROI-Level HbO Activation (Group Mean ± SD, mM·mm)
+
+| ROI | Human Familiar | Human Novel | Dog Familiar | Dog Novel |
+| --- | --- | --- | --- | --- |
+| DLPFC-R | −.001791 (.009689) | −.003870 (.007354) | −.002204 (.012343) | −.002806 (.010332) |
+| DLPFC-L | −.003414 (.010234) | −.005530 (.008202) | −.001170 (.013394) | −.004207 (.009378) |
+| VLPFC-R | +.000112 (.013739) | +.000786 (.006132) | −.000384 (.011811) | −.001466 (.019271) |
+| VLPFC-L | +.002142 (.009940) | −.000635 (.008297) | −.001786 (.009873) | −.002614 (.009835) |
+| OFC-R | +.001007 (.014316) | +.002849 (.009713) | +.000924 (.014967) | +.002405 (.015100) |
+| OFC-L | +.005129 (.014758) | +.004489 (.012741) | +.005053 (.020191) | +.002574 (.006929) |
+| Frontopolar | +.000503 (.013447) | +.002351 (.007385) | +.001245 (.014136) | +.001324 (.010046) |
+
+![Figure 3. NIRSIT Quest Agent × Familiarity interaction HbO 2D channel-map screenshot. Uncorrected exploratory visualization, not confirmatory evidence.](../img/fnirs/figure-3.jpg)
 
 ## 4.3 TRIBE v2 Model-Predicted Analysis
 
-In the TRIBE v2 planned contrasts (Table 6), the human–dog value was negative in the motor and mirror-like ROIs (motor: −0.0116, 95% CI [−0.0203, −0.0039]; mirror-like: −0.0083, [−0.0153, −0.0019]) and positive in the semantic/angular gyrus ROI (+0.0136, [+0.0075, +0.0192]). This means that in the TRIBE-predicted maps, the motor/mirror-like prediction scores for the dog videos were higher than for the human videos, and, conversely, the semantic/angular gyrus prediction score for the human videos was higher than for the dog videos. This pattern raises several possible interpretations. First, dog actions (in particular sit, treat-taking, play bow, and shaking-off) involve motor patterns that are unfamiliar to human observers, yet at the level of the TRIBE model they showed relatively high prediction scores in the motor and mirror-like regions. This suggests that, at the level of TRIBE predictions, dog actions may have been represented as structured motor patterns rather than as motorically featureless stimuli. Second, the higher prediction scores of human actions in the semantic/angular gyrus raise the possibility that human gestures are represented more prominently along dimensions related to their social meaning than to the motor features of the action itself. Third, in the human novel condition (relative to dog novel), the difference in the motor and mirror-like ROIs was larger than in the human familiar condition, which hints that novel human actions are more clearly distinguished from dog actions along the motor prediction dimension. These auxiliary results generate a follow-up hypothesis that the "motor properties of an action" and the "semantic properties of an action" may appear separately along the TRIBE prediction dimensions. Table 6 TRIBE v2 ROI Planned Contrasts With Bootstrap 95% CI ROI Contrast Estimate 95% CI Motor human – dog −0.0116 [−0.0203, −0.0039] Motor human novel – dog novel −0.0115 [−0.0159, −0.0071] Mirror-like human – dog −0.0083 [−0.0153, −0.0019] Mirror-like human novel – dog novel −0.0091 [−0.0132, −0.0050] Semantic / Angular human – dog +0.0136 [+0.0075, +0.0192] Semantic / Angular human novel – dog novel +0.0087 [+0.0003, +0.0172] Figure 4. TRIBE v2 ROI planned contrasts with bootstrap 95% confidence intervals.
+In the TRIBE v2 planned contrasts (Table 6), the human–dog value was negative in the motor and mirror-like ROIs (motor: −0.0116, 95% CI [−0.0203, −0.0039]; mirror-like: −0.0083, [−0.0153, −0.0019]) and positive in the semantic/angular gyrus ROI (+0.0136, [+0.0075, +0.0192]). This means that in the TRIBE-predicted maps, the motor/mirror-like prediction scores for the dog videos were higher than for the human videos, and, conversely, the semantic/angular gyrus prediction score for the human videos was higher than for the dog videos. This pattern raises several possible interpretations. First, dog actions (in particular sit, treat-taking, play bow, and shaking-off) involve motor patterns that are unfamiliar to human observers, yet at the level of the TRIBE model they showed relatively high prediction scores in the motor and mirror-like regions. This suggests that, at the level of TRIBE predictions, dog actions may have been represented as structured motor patterns rather than as motorically featureless stimuli. Second, the higher prediction scores of human actions in the semantic/angular gyrus raise the possibility that human gestures are represented more prominently along dimensions related to their social meaning than to the motor features of the action itself. Third, in the human novel condition (relative to dog novel), the difference in the motor and mirror-like ROIs was larger than in the human familiar condition, which hints that novel human actions are more clearly distinguished from dog actions along the motor prediction dimension. These auxiliary results generate a follow-up hypothesis that the "motor properties of an action" and the "semantic properties of an action" may appear separately along the TRIBE prediction dimensions.
+
+Table 6 TRIBE v2 ROI Planned Contrasts With Bootstrap 95% CI
+
+| ROI | Contrast | Estimate | 95% CI |
+| --- | --- | --- | --- |
+| Motor | human – dog | −0.0116 | [−0.0203, −0.0039] |
+| Motor | human novel – dog novel | −0.0115 | [−0.0159, −0.0071] |
+| Mirror-like | human – dog | −0.0083 | [−0.0153, −0.0019] |
+| Mirror-like | human novel – dog novel | −0.0091 | [−0.0132, −0.0050] |
+| Semantic / Angular | human – dog | +0.0136 | [+0.0075, +0.0192] |
+| Semantic / Angular | human novel – dog novel | +0.0087 | [+0.0003, +0.0172] |
+
+![Figure 4. TRIBE v2 ROI planned contrasts with bootstrap 95% confidence intervals.](../img/fnirs/figure-4.png)
 
 ## 4.3.1 TRIBE v2 Inter-Stimulus Correlation (ISC)
 
-In behavior-level ISC, the consistency of the TRIBE-predicted maps was highest for familiar human actions (handshake = .594, wave = .599). Dog actions were generally in a lower range (sit = .490, treat = .507, playbow = .511, shake-off = .500), and novel human actions were intermediate (ambiguous arm = .515, shaking-like = .532). This pattern raises the possibility that familiar human gestures show more stable and consistent representational patterns at the model level as well. In particular, culturally learned gestures such as handshake and wave may have been encountered more often in TRIBE's training data, so it is difficult to tell whether this ISC difference stems entirely from the motor properties of the stimuli or from the model's training bias. The generally low ISC range of the dog actions may reflect the dog action videos lying farther from the training distribution of the TRIBE model. However, playbow (.511) and shaking-off (.500) had higher ISC than sit (.490). This raises the possibility that play signals and behavior-transition actions were more distinct visually and motorically in TRIBE's feature space, but the interpretation is not definitive because the internal workings of the model cannot be directly verified. We did not link these ISC values to the ease of actual action recognition. Figure 5. Behavior-level inter-stimulus correlation from TRIBE v2 predicted maps.
+In behavior-level ISC, the consistency of the TRIBE-predicted maps was highest for familiar human actions (handshake = .594, wave = .599). Dog actions were generally in a lower range (sit = .490, treat = .507, playbow = .511, shake-off = .500), and novel human actions were intermediate (ambiguous arm = .515, shaking-like = .532). This pattern raises the possibility that familiar human gestures show more stable and consistent representational patterns at the model level as well. In particular, culturally learned gestures such as handshake and wave may have been encountered more often in TRIBE's training data, so it is difficult to tell whether this ISC difference stems entirely from the motor properties of the stimuli or from the model's training bias. The generally low ISC range of the dog actions may reflect the dog action videos lying farther from the training distribution of the TRIBE model. However, playbow (.511) and shaking-off (.500) had higher ISC than sit (.490). This raises the possibility that play signals and behavior-transition actions were more distinct visually and motorically in TRIBE's feature space, but the interpretation is not definitive because the internal workings of the model cannot be directly verified. We did not link these ISC values to the ease of actual action recognition.
+
+![Figure 5. Behavior-level inter-stimulus correlation from TRIBE v2 predicted maps.](../img/fnirs/figure-5.png)
 
 ## 5.0 Discussion
 

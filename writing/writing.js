@@ -476,6 +476,14 @@
 
       if (!trimmed) { flush(); continue; }
 
+      var figure = !inRefs && trimmed.match(/^!\[(.+)\]\((\.\.\/img\/[\w/-]+\.(?:png|jpe?g|webp))\)$/i);
+      if (figure) {
+        flush();
+        out.push('<figure class="article-figure"><img src="' + esc(figure[2]) +
+          '" alt="" loading="lazy" decoding="async"><figcaption>' + inline(figure[1]) + '</figcaption></figure>');
+        continue;
+      }
+
       if (!inRefs && trimmed.startsWith('|')) {
         var header = cells(trimmed);
         var delimiter = cells(lines[i + 1]);
