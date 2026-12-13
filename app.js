@@ -361,7 +361,7 @@ function renderHome() {
       <div class="gallery">${PHOTOS.map(([n, h], i) =>
         `<img src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
       ${header(d.personal.cat)}
-      <div class="cats">${[[1, 300, 239], [3, 243, 340]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=3" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261207a" width="192" height="343" alt="Guagua" loading="lazy" decoding="async"></div>
+      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>
