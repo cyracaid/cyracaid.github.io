@@ -130,7 +130,7 @@
         "date": "2025년 12월",
         "tagCls": "news-tag poster",
         "tagText": "포스터",
-        "body": "<strong>행동인지치료학회(ABCT) 연례학술대회</strong>에서 \"Predicting Next-Day Suicidal Urges, Depression, and PTSD Symptoms Using EMA and Passive Sensing\" 포스터 발표."
+        "body": "<strong>행동인지치료학회(ABCT) 연례학술대회</strong>에서 \"Predicting Next-day Suicidal Urges, Depression, and PTSD Symptoms Using Ecological Momentary Assessments and Passive Sensing of Sleep Among Military Service Members\" 포스터 발표."
       },
       {
         "date": "2025년 11월",
@@ -172,7 +172,7 @@
         "date": "2024년 8월",
         "tagCls": "news-tag poster",
         "tagText": "포스터",
-        "body": "<strong>홍콩중문대학교 뇌·마음 연구소</strong>에서 \"Neural Fatigue From Speech Perception in Noise and Social Withdrawal\" 포스터 발표."
+        "body": "<strong>홍콩중문대학교 뇌·마음 연구소</strong>에서 \"Neural Features of Speech-in-Noise (SIN) Perception Deficits Affecting Social Cooperation Among College Students: An fNIRS Hyperscanning Study\" 포스터 발표."
       }
     ]
   },
@@ -303,19 +303,25 @@
       "links": []
     },
     {
-      "slug": "",
-      "title": "Predicting Next-Day Suicidal Urges, Depression, and PTSD Symptoms Using EMA and Passive Sensing",
+      "slug": "abct-ema-sleep-2025",
+      "title": "Predicting Next-day Suicidal Urges, Depression, and PTSD Symptoms Using Ecological Momentary Assessments and Passive Sensing of Sleep Among Military Service Members",
       "authors": "Tao Lin, Joshua Wiley, Yiqin Zhu, <strong>Cai Dong</strong>, Mingcong Tang, Daniel J. Taylor, Kristi E. Pruiksma, Bridget Feler, Marin Kautz, Justin Baker, Lauren Khazem, Craig J. Bryan, Lily A. Brown",
       "venue": "포스터, Association for Behavioral and Cognitive Therapies Annual Convention",
       "year": "2025",
-      "snippet": "스마트폰의 EMA 및 수동 감지 데이터로 다음날 임상 결과를 예측, 자살 위험 모니터링을 위한 디지털 표현형의 실현 가능성 입증.",
+      "snippet": "웨어러블 수면 데이터와 일일 자기보고를 결합해, 최근 자살 사고나 시도가 있었던 군인의 다음 날 자살 충동, 우울, PTSD 증상을 예측했어요. 자기보고(EMA)가 웨어러블만 쓸 때보다 잘 예측했고, 둘을 함께 쓸 때 가장 좋았어요.",
       "thumbs": [
         {
-          "src": "assets/pub-abct.jpg",
-          "alt": "ABCT poster"
+          "src": "assets/pub-abct-ema-sleep-2025-thumb.jpg",
+          "alt": "ABCT 2025 포스터"
         }
       ],
-      "links": []
+      "links": [
+        {
+          "label": "포스터 PDF",
+          "href": "assets/ABCT2025_CaiDongSubmission3.pdf",
+          "ext": true
+        }
+      ]
     },
     {
       "slug": "ayui-stem-union-2026",
@@ -386,11 +392,11 @@
     },
     {
       "slug": "cuhk-sin-fnirs",
-      "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
-      "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
+      "title": "Neural Features of Speech-in-Noise (SIN) Perception Deficits Affecting Social Cooperation Among College Students: An fNIRS Hyperscanning Study",
+      "authors": "<strong>Cai Dong</strong>, Alvina Au, Xin Zhou, Patrick C. M. Wong",
       "venue": "포스터, Chinese University of Hong Kong Brain and Mind Institute",
       "year": "2024",
-      "snippet": "fNIRS hyperscanning 연구로 소음 속 언어 지각이 양측 상측두회에 신경 피로를 유발, 사회적 위축 경향 증가와 상관관계가 있음을 입증.",
+      "snippet": "소음 속 말소리 듣기에 어려움이 있다고 보고한 청년과 그렇지 않은 청년을 짝지어, 배경 소음 속에서 광둥어 이야기를 들으며 젠가를 하게 했어요. 포스터에는 뇌 간 동기화(fNIRS hyperscanning)의 예비 결과가 실려 있어요.",
       "thumbs": [
         {
           "src": "assets/pub-cuhk.jpg",
@@ -550,19 +556,53 @@
         "Hyperscanning",
         "Poster"
       ],
-      "title": "Neural Fatigue From Speech Perception in Noise and Social Withdrawal",
-      "authors": "<strong>Cai Dong</strong>, Patrick C. M. Wong, et al.",
+      "title": "Neural Features of Speech-in-Noise (SIN) Perception Deficits Affecting Social Cooperation Among College Students: An fNIRS Hyperscanning Study",
+      "authors": "<strong>Cai Dong</strong>, Alvina Au, Xin Zhou, Patrick C. M. Wong",
       "venue": "포스터, Chinese University of Hong Kong Brain and Mind Institute",
       "year": "2024",
       "links": {},
-      "summary": "fNIRS hyperscanning 연구로 소음 속 언어 지각이 양측 상측두회에 신경 피로를 유발, 사회적 위축 경향 증가와 상관관계가 있음을 입증.",
+      "summary": "소음 속 말소리 듣기에 어려움이 있다고 보고한 청년과 그렇지 않은 청년을 짝지어, 배경 소음 속에서 광둥어 이야기를 들으며 젠가를 하게 했어요. 포스터에는 뇌 간 동기화(fNIRS hyperscanning)의 예비 결과가 실려 있어요.",
       "hero": {
         "src": "assets/CUHK_poster.jpg",
         "kind": "photo",
         "tall": true,
         "caption": "홍콩중문대 Brain and Mind Institute에서 발표한 포스터(2024).",
         "alt": "Poster at CUHK"
-      }
+      },
+      "methodology": "주 과제는 젠가 게임, 보조 과제는 배경 소음 속 광둥어 이야기 듣기예요. 소음은 쉬움·어려움 두 조건이고, 듣기는 능동(끝에 이야기 관련 질문에 답함)과 수동(이야기를 무시함) 두 가지예요. 연구 질문은 주의 분산과 뇌 간 동기화(IBC)의 관계예요."
+    },
+    "abct-ema-sleep-2025": {
+      "slug": "abct-ema-sleep-2025",
+      "tags": [
+        "EMA",
+        "Passive Sensing",
+        "Suicide Risk",
+        "Poster"
+      ],
+      "title": "Predicting Next-day Suicidal Urges, Depression, and PTSD Symptoms Using Ecological Momentary Assessments and Passive Sensing of Sleep Among Military Service Members",
+      "authors": "Tao Lin, Joshua Wiley, Yiqin Zhu, <strong>Cai Dong</strong>, Mingcong Tang, Daniel J. Taylor, Kristi E. Pruiksma, Bridget Feler, Marin Kautz, Justin Baker, Lauren Khazem, Craig J. Bryan, Lily A. Brown",
+      "venue": "Poster, Association for Behavioral and Cognitive Therapies Annual Convention",
+      "year": "2025",
+      "links": {
+        "poster pdf": "assets/ABCT2025_CaiDongSubmission3.pdf"
+      },
+      "summary": "웨어러블 수면 데이터와 일일 자기보고를 결합해, 최근 자살 사고나 시도가 있었던 군인의 다음 날 자살 충동, 우울, PTSD 증상을 예측했어요. 자기보고(EMA)가 웨어러블만 쓸 때보다 잘 예측했고, 둘을 함께 쓸 때 가장 좋았어요.",
+      "methodology": "최근 자살 사고나 시도가 있었던 군인 86명. 수동 데이터는 Fitbit의 수면 효율, 수면 규칙성 지수, 평균 수면 시간과의 편차예요. 능동 데이터는 생태순간평가(EMA)로, 하루 6번 28일간 수면, 자살, 우울, PTSD를 자기보고했어요. 다층 모형으로 수렴 모형(웨어러블 대 EMA 수면의 질·악몽 심각도), 다음 날 자살 충동·우울·PTSD에 대한 선형 예측 모형(웨어러블만, EMA만, EMA + 웨어러블), 다음 날 자살 행동에 대한 탐색적 로지스틱 모형, 민감도 분석을 했어요.",
+      "results": "포스터에 따르면 EMA + 웨어러블 > EMA(주관) > 웨어러블(객관) 순이에요. 가장 큰 예측 변수는 악몽 심각도이고, 그다음이 낮은 수면의 질과 불규칙한 수면 시간이에요. EMA는 단기 자살 위험, 우울, PTSD를 가장 잘 예측하는 단일 출처이고, 웨어러블은 부담이 적은 연속 측정으로 EMA만 쓸 때보다 추가 가치를 주며, 둘을 합치면 수면의 서로 다른 면을 잡아내요. 이후에는 심박 변이도 같은 생리 데이터로 시간 단위 위험처럼 더 세밀한 시간 예측을 살펴볼 계획이에요.",
+      "hero": {
+        "src": "assets/pub-abct-ema-sleep-2025.jpg",
+        "kind": "poster",
+        "caption": "2025년 행동·인지치료학회(ABCT) 연례 학술대회에서 발표한 포스터예요.",
+        "alt": "ABCT 2025 포스터"
+      },
+      "figures": [
+        {
+          "src": "assets/abct-r2-comparison.jpg",
+          "kind": "poster",
+          "caption": "웨어러블만, EMA만, 전체 모형별 결과의 주변 R²(포스터에서).",
+          "alt": "모형 유형별 주변 R² 비교"
+        }
+      ]
     }
   },
   "hero": {
