@@ -1730,3 +1730,14 @@ body.project-view .top-nav { display: flex; }
   .project-detail-tags .tag + .tag::before { content: "·"; margin: 0 0.6em; color: var(--text-dim); }
   .pf-img { border: 0; border-radius: 2px; background: none; }
   .pf--tall .pf-img { background: none; }
+
+  /* typography over containers: tags and news labels are plain text, not pills */
+  .tag, .tag-accent, .tag-cool, .tag-mauve, .tag-green, .tag-gold {
+    padding: 0; border: 0; border-radius: 0; background: none; font-size: 12px; letter-spacing: 0.02em; color: var(--text-muted);
+  }
+  .tag + .tag::before { content: "·"; margin: 0 0.6em 0 0.2em; color: var(--text-dim); }
+  .tag-accent { color: var(--accent-ink); }
+  .news-tag, .news-tag.pub, .news-tag.role, .news-tag.leave, .news-tag.award, .news-tag.talk, .news-tag.poster, .news-tag.side, .news-tag.exchange, .news-tag.cert {
+    background: none; padding: 0; border-radius: 0; margin-right: 6px; font-weight: 500;
+  }
+  .news-tag::after { content: " ·"; opacity: 0.6; }
