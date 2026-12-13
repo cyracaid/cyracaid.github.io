@@ -499,7 +499,7 @@ function renderProjectPage(slug) {
         ${links ? `<div class="project-links-bar">${links}</div>` : ''}
       </div>`;
   const moreHtml = more ? `<div class="pf-mores"><h3 class="pf-mores-h">${t.details}</h3>${more}</div>` : '';
-  const back = (extra = '') => `<a class="back-link" href="#publications"${extra}>${BACK_ARROW}${extra ? t.backHome : t.back}</a>`;
+  const back = () => `<a class="back-link" href="#publications">${BACK_ARROW}${t.back}</a>`;
 
   // A tall poster beside its text, so neither leaves empty bands around it.
   if (p.hero && p.hero.tall) {
@@ -511,7 +511,6 @@ function renderProjectPage(slug) {
           <div class="pf-side">${headerHtml}${text}${moreHtml}</div>
         </div>
         ${figs.map((f) => fig(f, 'pf-wide')).join('')}
-        ${back(' style="margin-top: 8px;"')}
       </div>`;
     return true;
   }
@@ -524,7 +523,6 @@ function renderProjectPage(slug) {
       ${row}
       ${figs.slice(1).map((f) => fig(f, 'pf-wide')).join('')}
       ${moreHtml}
-      ${back(' style="margin-top: 8px;"')}
     </div>`;
   return true;
 }

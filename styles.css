@@ -866,23 +866,16 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-weight: 450;
-    color: var(--text-muted);
-    margin-bottom: 28px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-  }
-  .back-link:hover {
     color: var(--accent-ink);
-    border-color: var(--accent-ink);
-    background: var(--glow);
+    margin-bottom: 28px;
+    padding: 6px 0;
     text-decoration: none;
+    transition: color 0.2s;
   }
+  .back-link svg { transition: transform 0.2s; }
+  .back-link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .back-link:hover svg { transform: translateX(-2px); }
+  .back-link:focus-visible { outline: 1px solid var(--accent-ink); outline-offset: 3px; }
   .project-detail-header {
     margin-bottom: 32px;
     padding-bottom: 24px;
