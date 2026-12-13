@@ -1778,3 +1778,9 @@ body.project-view .top-nav { display: flex; }
     .sel-item:nth-child(even) { grid-template-columns: 1fr; }
     .sel-item:nth-child(even) .sel-fig { order: 0; }
   }
+
+  /* education and honors: hairline rows flush with the headings, never cards */
+  .edu-card, .honor-item, .pub-showcase {
+    background: none; border-radius: 0; box-shadow: none; border-width: 0 0 0.5px 0; border-style: solid; border-color: var(--rule);
+  }
+  .edu-card { padding-left: 0; padding-right: 0; }
