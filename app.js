@@ -353,11 +353,6 @@ function renderHome() {
     ['photo-graffiti', 934], ['photo-lighthouse', 934],
   ];
   const photos = PHOTOS.map(([n]) => `assets/${n}.jpg`);
-  // The ephemera strip shows these at 64px tall, so it gets one still frame
-  // each instead of nine looping animations (~700KB of animated WebP that
-  // nobody is watching at that size).
-  const ephemera = ['violets', 'clouds', 'clover', 'gate', 'lotusbud', 'orchids', 'skylark', 'sparrows', 'lichen']
-    .map((n) => `<img src="assets/deco-${n}-static.webp?v=20261207a" alt="" loading="lazy" decoding="async">`).join('');
   const personal = `
     <div class="section" id="personal">
       <p class="personal-bio">${d.profile.bio}</p>
@@ -367,8 +362,6 @@ function renderHome() {
         `<img src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
       ${header(d.personal.cat)}
       <div class="cats">${[[1, 300, 239], [3, 243, 340]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=3" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261207a" width="192" height="343" alt="Guagua" loading="lazy" decoding="async"></div>
-      ${header(d.personal.ephemera)}
-      <div class="ephemera">${ephemera}</div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>
