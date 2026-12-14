@@ -573,7 +573,7 @@ function renderHome() {
 
   const personal = `
     <div class="section" id="personal">
-      <p class="pers-sub">${d.profile.tags.map((t) => t.text).join(' · ')}</p>
+      <p class="pers-sub">${d.profile.tags.map((t) => t.text).join(' · ')}<span class="pers-dream">${d.personal.dream}</span></p>
       <div class="gallery gallery--zine">${zineCols.map((col) => `<div class="gcol">${col.map((i) =>
         `<img class="g${i}" src="assets/gallery/${attr(PHOTOS[i][0])}.webp" width="700" height="${PHOTOS[i][1]}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>`).join('')}</div>
       <div class="detour">

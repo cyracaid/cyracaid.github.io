@@ -622,7 +622,7 @@
     "roles": "Research & Engineering",
     "title": "On <span class=\"nb\">minds</span>, <span class=\"nb\">machines</span>, and <em class=\"hero__accent\">the things in between</em>.",
     "fields": "Cognitive science · AI research & engineering · Computational methods",
-    "sub": "I work across cognitive science and AI, exploring how human experience becomes measurable. I've kept a dream diary since 2020.",
+    "sub": "I work with human and artificial intelligence, with varying degrees of faith in both.",
     "scroll": "Scroll ↓",
     "links": [
       {
@@ -724,7 +724,8 @@
     },
     "now": {
       "kicker": "Currently · December 2026"
-    }
+    },
+    "dream": "I’ve kept a dream diary since 2020, mostly while asleep."
   },
   "pubUi": {
     "all": "All",

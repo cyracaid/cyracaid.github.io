@@ -1972,6 +1972,7 @@ body.project-view .top-nav { display: flex; }
     .eng-card:nth-child(n+3) .eng-card__vis { height: 130px; }
     .eng-detail .eng-item { padding-top: 6px; }
   }
+  .pers-dream { display: block; margin-top: 8px; font-family: var(--font-body, inherit); font-style: normal; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
   .eng-links { margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; }
   @media (max-width: 640px) {
     .eng-dl { grid-template-columns: 1fr; gap: 2px 0; }
