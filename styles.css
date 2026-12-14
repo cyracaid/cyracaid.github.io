@@ -1796,6 +1796,33 @@ body.project-view .top-nav { display: flex; }
   .eng-dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 20px; margin: 20px 0 0; max-width: 64ch; }
   .eng-dl dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
   .eng-dl dd { margin: 0; font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  .eng-figs { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 24px 0 0; max-width: 64ch; }
+  .eng-fig { margin: 0; }
+  .eng-fig .chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .eng-fig figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--text-muted); max-width: 56ch; }
+  .chart .ch-t { font-family: var(--font-mono); font-size: 10.5px; fill: var(--text-muted); letter-spacing: 0.02em; }
+  .chart .ch-r { text-anchor: end; } .chart .ch-m { text-anchor: middle; }
+  .chart .ch-grid { stroke: var(--border-light); stroke-width: 1; }
+  .chart .ch-dash { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 3 4; }
+  .chart .ch-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .chart .ch-whisk { stroke-width: 1.4; }
+  .chart .ch-bar { stroke: none; }
+  .chart line.ch-ink, .chart line.ch-mauve { stroke: currentColor; }
+  .chart .ch-ink { fill: var(--ink); color: var(--ink); } .chart .ch-mauve { fill: var(--mauve); color: var(--mauve); }
+  .chart .ch-acc { fill: var(--chartreuse); stroke: var(--chartreuse-ink); stroke-width: 1.2; }
+  .chart .ch-dot.ch-acc { fill: var(--chartreuse); }
+  .chart .ch-ink-t { fill: var(--ink); } .chart .ch-mauve-t { fill: var(--mauve); } .chart .ch-acc-t { fill: var(--chartreuse-ink); }
+  .chart .ch-zone { stroke: var(--border); stroke-width: 1; }
+  .chart .z-ok { fill: rgba(183, 190, 117, 0.34); } .chart .z-warn { fill: rgba(122, 103, 56, 0.16); }
+  .chart .z-info { fill: rgba(95, 110, 102, 0.18); } .chart .z-no { fill: rgba(148, 133, 141, 0.26); }
+  .chart .ch-zt { font-family: var(--font-body); font-size: 11.5px; fill: var(--text); }
+  .chart .ch-node { fill: var(--surface-float); stroke: var(--border); stroke-width: 1; }
+  .chart .ch-node-acc { fill: rgba(183, 190, 117, 0.38); stroke: var(--chartreuse-ink); }
+  .chart .ch-band { fill: none; stroke: var(--chartreuse-ink); stroke-width: 1; stroke-dasharray: 4 4; opacity: .8; }
+  .chart .ch-arrow { stroke: var(--text-dim); stroke-width: 1.2; } .chart .ch-arrowhead { fill: var(--text-dim); }
+  .eng-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); box-shadow: 0 1px 0 rgba(72,64,71,.04); }
+  .chart .ch-bracket { fill: none; stroke: var(--text-dim); stroke-width: 1; }
   .eng-links { margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; }
   @media (max-width: 640px) {
     .eng-dl { grid-template-columns: 1fr; gap: 2px 0; }

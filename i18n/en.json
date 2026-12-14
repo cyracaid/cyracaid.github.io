@@ -770,7 +770,13 @@
             "href": "https://doi.org/10.5281/zenodo.23077702"
           }
         ],
-        "evidence": "Validated on a synthetic benchmark with known ground truth (pooled recall 0.988 [0.985, 0.991], specificity 1.0) and a real-data audit (n = 13,990). Ambiguous cases are flagged for human review instead of being silently corrected."
+        "evidence": "Validated on a synthetic benchmark with known ground truth (pooled recall 0.988 [0.985, 0.991], specificity 1.0) and a real-data audit (n = 13,990). Ambiguous cases are flagged for human review instead of being silently corrected.",
+        "charts": [
+          {
+            "kind": "reversed",
+            "cap": "In 140 reversed nights the algorithm repaired 89, a human reviewer 49, and 2 stayed implausible. Counts come from the package’s validation run."
+          }
+        ]
       },
       {
         "kind": "Multimodal machine learning",
@@ -783,7 +789,13 @@
         "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · nested cross-validation",
         "status": "Manuscript in preparation (Penn Medicine Psychiatry). Clinical recordings are not public.",
         "links": [],
-        "evidence": "Participant-wise nested cross-validation with bootstrap confidence intervals; preliminary transcript-based predictions reached Spearman ρ ≈ .60."
+        "evidence": "Participant-wise nested cross-validation with bootstrap confidence intervals; preliminary transcript-based predictions reached Spearman ρ ≈ .60.",
+        "charts": [
+          {
+            "kind": "fis",
+            "cap": "Evaluation design only: no recordings or participant data are shown."
+          }
+        ]
       },
       {
         "kind": "Scientific agents",
@@ -803,6 +815,21 @@
           {
             "label": "Documentation",
             "href": "https://agi4sci.github.io/sciforge-docs-v2/en/"
+          }
+        ],
+        "charts": [
+          {
+            "kind": "decision",
+            "cap": "The evidence chain separates how sure the error judgement is from how much a fix changes the data. Regions are illustrative."
+          }
+        ],
+        "shots": [
+          {
+            "src": "assets/sciforge-collab-board.jpg?v=2",
+            "w": 880,
+            "h": 700,
+            "alt": "SciForge collaboration board with task columns and a task drawer",
+            "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Screenshot from the public SciForge documentation, recolored to match this site."
           }
         ]
       },
@@ -826,21 +853,103 @@
             "href": "https://cyracaid.github.io/rl-oversight-dag/PAPER_DRAFT.html"
           }
         ],
-        "evidence": "Learned policies lose to a one-line rule in all 36 (family, learner, seed) cells, and the gap grows with graph size (+0.04 sink errors at N=21, +17 at N=500); on real data the same confidence flag scores 0.966 on validity sinks but 0.569 on the raw inputs a reviewer opens."
+        "evidence": "Learned policies lose to a one-line rule in all 36 (family, learner, seed) cells, and the gap grows with graph size (+0.04 sink errors at N=21, +17 at N=500); on real data the same confidence flag scores 0.966 on validity sinks but 0.569 on the raw inputs a reviewer opens.",
+        "charts": [
+          {
+            "kind": "gap",
+            "cap": "Learned policies fall further behind a one-line rule as graphs grow. Each dot is one (family, learner) cell with its interval."
+          },
+          {
+            "kind": "queue",
+            "cap": "On real sleep data the review queue stops gaining at 83.8% of reachable errors, below the 90.3% ceiling."
+          },
+          {
+            "kind": "auc",
+            "cap": "The same confidence flag ranks validity sinks well (0.966) and the raw timestamps a reviewer opens barely above chance (0.569)."
+          }
+        ]
       },
       {
         "kind": "LLM evaluation",
         "title": "LLM reliability & evaluation",
         "metric": "",
         "metricLabel": "",
-        "blurb": "Test–retest reliability and measurement noise in language-model outputs.",
-        "problem": "Before/after comparisons of LLM outputs are uninterpretable unless the model’s own repeat-call variation is measured first.",
-        "contribution": "Designed the test–retest control, the paired statistical analysis, and the design arithmetic for how many repeat calls a study needs.",
-        "stack": "LLM evaluation · test–retest reliability · perturbation testing · statistical auditing",
-        "status": "Short version reviewed at ARR (Oct 2026); an expanded version is in preparation. Details withheld.",
-        "links": []
+        "blurb": "Does an LLM’s affect readout track affective evidence, or just unfamiliar linguistic form?",
+        "problem": "An affect readout can move because a text carries affective evidence, or because it looks unfamiliar: a heritage-language switch, a body-word expression. Without a retest noise floor and a human reference, the two cannot be told apart.",
+        "contribution": "Contributing to the study design and pipeline of an ACL 2027 long paper: a ladder of controls, a retest noise floor from repeated calls, a human reference, and interventions, tested on heritage-language switches and body-based expression. Analyses are pre-specified and committed before any data; model runs are deterministic and resumable.",
+        "stack": "Python · open-weight and API models · pre-registered analysis · permutation, equivalence (TOST) and bootstrap tests",
+        "status": "Long paper in preparation. An earlier short version was reviewed at ARR (Oct 2026). Models, results and materials are withheld until the review process allows; source texts are third-party and stay private.",
+        "links": [],
+        "charts": [
+          {
+            "kind": "ladder",
+            "cap": "The design of the study. Only the structure is shown; models, items and results are withheld."
+          }
+        ]
       }
-    ]
+    ],
+    "chartLabels": {
+      "gapAlt": "Learned policies lose to a one-line rule by more extra sink errors as graphs grow, from N = 21 to N = 500.",
+      "gapY": "extra sink errors vs the rule · log scale",
+      "queueAlt": "Share of reachable errors recovered as the review queue grows, flattening at 83.8% by 140 rows.",
+      "queueCeil": "reachable ceiling",
+      "queueX": "rows reviewed (k)",
+      "aucAlt": "Localisation AUC of the confidence flag by node group.",
+      "auc0": "all 14 nodes",
+      "auc1": "4 validity sinks",
+      "auc2": "6 derived nodes",
+      "auc3": "4 raw timestamps",
+      "aucX": "AUC · chance = 0.5",
+      "revAlt": "Who repaired each form of reversed night in a real sleep-diary study: the algorithm, a human reviewer, or neither.",
+      "revX": "reversed nights (n = 140 of 2,848)",
+      "revAlg": "algorithm",
+      "revHum": "human review",
+      "revLeft": "still implausible",
+      "rev0": "bed ↔ sleep exchanged",
+      "rev1": "sleep onset 12 h off",
+      "rev2": "bed time 12 h off",
+      "rev3": "whole night 12 h off",
+      "rev4": "wake ↔ get-up exchanged",
+      "rev5": "unexplained value",
+      "rev6": "six smaller forms",
+      "decAlt": "Decision space of the evidence chain: how certain the error judgement is against how much a fix changes the data.",
+      "z0": "suspected slip~flag only|then decision queue",
+      "z1": "certain input error~only a fix with|human sign-off;|original kept",
+      "z2": "suspected slip~decision queue,|a human judges",
+      "z3": "possible signal~keep and flag;|signal file",
+      "z4": "alters true or|uncertain data~rejected as|over-claiming",
+      "z5": "delete / smooth~rejected; a human|must change the|claim first",
+      "dy0": "certain input error",
+      "dy1": "leans input error",
+      "dy2": "cannot judge",
+      "dy3": "leans true",
+      "dy4": "certain true",
+      "dx0": "flag only",
+      "dx1": "small change",
+      "dx2": "delete / smooth",
+      "decX": "how much the data is changed",
+      "fisAlt": "Design of the multimodal evaluation: three signal types, one feature set, a model scored on held-out participants.",
+      "fisBand": "participant-wise nested cross-validation",
+      "fis0": "Text (transcripts)",
+      "fis1": "Voice · OpenSMILE",
+      "fis2": "Face · MediaPipe · Py-Feat",
+      "fisFeat": "leakage-safe|features",
+      "fisModel": "model,|tuned inside|each fold",
+      "fisOut": "predicted|skill rating",
+      "fisHeld": "held-out participants never appear in training",
+      "fisNote": "Scored against observer ratings; bootstrap confidence intervals.|Preliminary transcript-only result: Spearman ρ ≈ .60.",
+      "ladAlt": "Four-step design: diagnosis, human reference, intervention, body-based expression, all measured against a retest noise floor.",
+      "lad0": "Diagnosis",
+      "ladS0": "control ladder",
+      "lad1": "Human|reference",
+      "ladS1": "rated pairs against|model readouts",
+      "lad2": "Intervention",
+      "ladS2": "change exposure,|measure again",
+      "lad3": "Body|expression",
+      "ladS3": "intensity-matched|invariance test",
+      "ladBase": "retest noise floor from repeated calls: the yardstick for every step",
+      "ladNote": "design only; no results are shown"
+    }
   },
   "affil": {
     "label": "Academic & professional affiliations",

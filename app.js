@@ -267,6 +267,132 @@ function renderHome() {
       <a class="affil__cv" href="${attr(cvLink)}" target="_blank" rel="noopener">${af.cv}</a>
     </div>`;
 
+
+  // Inline SVG charts drawn from the committed numbers of the public rl-oversight-dag repo
+  // (figures/figure_data.json). Drawn here so type, colour and language follow the site.
+  const chartSvg = (kind, L) => {
+    const W = 600, f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3);
+    const open = (h, label) => `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${attr(label)}" class="chart">`;
+    if (kind === 'gap') {
+      const H = 270, ml = 46, mr = 12, mt = 16, mb = 52, pw = W - ml - mr, ph = H - mt - mb;
+      const G = [
+        [21, 'g', 0.08, 0.0233, 0.1467], [21, 'd', 0.1933, 0.1233, 0.27], [21, 'g', 0.0367, 0.01, 0.09], [21, 'd', 0.2, 0.1233, 0.2867],
+        [80, 'g', 0.4033, 0.26, 0.5867], [80, 'd', 0.7067, 0.5333, 0.9033],
+        [500, 'g', 16.97, 12.82, 21.56], [500, 'd', 14.45, 12.56, 16.73], [500, 'g', 8.947, 7.557, 10.393],
+        [500, 'd', 5.633, 4.733, 6.597], [500, 'g', 6.257, 5.513, 7.057], [500, 'd', 5.227, 4.553, 5.92],
+      ];
+      const ns = [21, 80, 500], lo = -2, hi = Math.log10(30);
+      const y = (v) => mt + ph * (1 - (Math.log10(Math.max(v, 0.01)) - lo) / (hi - lo));
+      const gx = (n) => ml + pw * (ns.indexOf(n) + 0.5) / 3;
+      const seen = {}, cnt = {}; G.forEach((p) => { cnt[p[0]] = (cnt[p[0]] || 0) + 1; });
+      let out = open(H, L.gapAlt);
+      [0.01, 0.1, 1, 10].forEach((t) => { out += `<line class="ch-grid" x1="${ml}" x2="${W - mr}" y1="${y(t)}" y2="${y(t)}"/><text class="ch-t ch-r" x="${ml - 8}" y="${y(t) + 3}">${t}</text>`; });
+      ns.forEach((n) => { out += `<text class="ch-t ch-m" x="${gx(n)}" y="${H - mb + 22}">N = ${n}</text>`; });
+      G.forEach((p) => {
+        const i = seen[p[0]] = (seen[p[0]] || 0); seen[p[0]]++;
+        const span = Math.min(120, 36 * (cnt[p[0]] - 1)), x = gx(p[0]) + (cnt[p[0]] > 1 ? -span / 2 + span * i / (cnt[p[0]] - 1) : 0);
+        const c = p[1] === 'g' ? 'ch-ink' : 'ch-mauve';
+        out += `<line class="ch-whisk ${c}" x1="${x}" x2="${x}" y1="${y(p[3])}" y2="${y(p[4])}"/><circle class="ch-dot ${c}" cx="${x}" cy="${y(p[2])}" r="4"/>`;
+      });
+      out += `<text class="ch-t" x="${ml}" y="${H - 8}"><tspan class="ch-ink-t">●</tspan> GNN   <tspan class="ch-mauve-t">●</tspan> DQN</text>`;
+      out += `<text class="ch-t ch-r" x="${W - mr}" y="${H - 8}">${L.gapY}</text></svg>`;
+      return out;
+    }
+    if (kind === 'queue') {
+      const H = 250, ml = 46, mr = 16, mt = 16, mb = 42, pw = W - ml - mr, ph = H - mt - mb;
+      const P = [[0, 0], [50, 0.2794], [100, 0.6176], [140, 0.8382], [200, 0.8382], [400, 0.8382]];
+      const x = (k) => ml + pw * k / 400, y = (v) => mt + ph * (1 - v);
+      let out = open(H, L.queueAlt);
+      [0, 0.25, 0.5, 0.75, 1].forEach((t) => { out += `<line class="ch-grid" x1="${ml}" x2="${W - mr}" y1="${y(t)}" y2="${y(t)}"/><text class="ch-t ch-r" x="${ml - 8}" y="${y(t) + 3}">${Math.round(t * 100)}%</text>`; });
+      [0, 50, 100, 140, 200, 400].forEach((k) => { out += `<text class="ch-t ch-m" x="${x(k)}" y="${H - mb + 18}">${k}</text>`; });
+      out += `<line class="ch-dash" x1="${ml}" x2="${W - mr}" y1="${y(0.9028)}" y2="${y(0.9028)}"/><text class="ch-t ch-r" x="${W - mr}" y="${y(0.9028) - 6}">${L.queueCeil} 90.3%</text>`;
+      out += `<polyline class="ch-line" points="${P.map((p) => `${x(p[0])},${y(p[1])}`).join(' ')}"/>`;
+      P.slice(1, 4).forEach((p) => { out += `<circle class="ch-dot ch-acc" cx="${x(p[0])}" cy="${y(p[1])}" r="4"/>`; });
+      out += `<text class="ch-t ch-acc-t" x="${x(140) + 10}" y="${y(0.8382) + 18}">83.8% @ k = 140</text>`;
+      out += `<text class="ch-t" x="${ml}" y="${H - 6}">${L.queueX}</text></svg>`;
+      return out;
+    }
+
+    const lines = (s, x, y, cls, dy = 13) => String(s).split('|').map((t, i) => `<text class="${cls}" x="${x}" y="${y + i * dy}">${t}</text>`).join('');
+    if (kind === 'reversed') {
+      const R = [[38, 37, 1, 0], [35, 35, 0, 0], [14, 0, 14, 0], [14, 1, 13, 0], [9, 8, 1, 0], [7, 3, 2, 2], [23, 5, 18, 0]];
+      const H = 290, ml = 168, mr = 40, mt = 10, mb = 54, pw = W - ml - mr, rh = (H - mt - mb) / R.length;
+      const x = (v) => ml + pw * v / 40;
+      let out = open(H, L.revAlt);
+      [0, 10, 20, 30, 40].forEach((t) => { out += `<line class="ch-grid" x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H - mb}"/><text class="ch-t ch-m" x="${x(t)}" y="${H - mb + 15}">${t}</text>`; });
+      R.forEach((r, i) => {
+        const cy = mt + rh * i + rh / 2; let off = 0;
+        out += `<text class="ch-t ch-r" x="${ml - 10}" y="${cy + 3}">${L['rev' + i]}</text>`;
+        [[r[1], 'ch-ink'], [r[2], 'ch-mauve'], [r[3], 'ch-acc']].forEach((s) => {
+          if (s[0]) { out += `<rect class="${s[1]} ch-bar" x="${x(off)}" y="${cy - 8}" width="${x(s[0]) - x(0)}" height="16"/>`; off += s[0]; }
+        });
+        out += `<text class="ch-t" x="${x(off) + 7}" y="${cy + 3}">${r[0]}</text>`;
+      });
+      out += `<text class="ch-t ch-m" x="${ml + pw / 2}" y="${H - mb + 33}">${L.revX}</text>`;
+      out += `<text class="ch-t" x="${ml}" y="${H - 6}"><tspan class="ch-ink-t">■</tspan> ${L.revAlg}   <tspan class="ch-mauve-t">■</tspan> ${L.revHum}   <tspan class="ch-acc-t">■</tspan> ${L.revLeft}</text></svg>`;
+      return out;
+    }
+    if (kind === 'decision') {
+      const H = 372, ml = 134, mr = 8, mt = 8, mb = 44, pw = W - ml - mr, ph = H - mt - mb, rh = ph / 5;
+      const cw = [0.4, 0.3, 0.3].map((f) => f * pw), cx = [ml, ml + cw[0], ml + cw[0] + cw[1]];
+      const Z = [[0, 0, 2, 'z-warn', 'z0'], [1, 0, 1, 'z-info', 'z1'], [1, 1, 1, 'z-warn', 'z2'], [0, 2, 3, 'z-ok', 'z3'], [1, 2, 3, 'z-no', 'z4'], [2, 0, 5, 'z-no', 'z5']];
+      let out = open(H, L.decAlt);
+      Z.forEach((z) => {
+        const x0 = cx[z[0]], y0 = mt + rh * z[1], w = cw[z[0]], h = rh * z[2];
+        const t = L[z[4]].split('~');
+        out += `<rect class="ch-zone ${z[3]}" x="${x0}" y="${y0}" width="${w}" height="${h}"/>`;
+        const tl = t[0].split('|').length, sl = t[1].split('|').length, y1 = y0 + h / 2 - (tl * 13 + sl * 12) / 2 + 10;
+        out += lines(t[0], x0 + w / 2, y1, 'ch-zt ch-m') + lines(t[1], x0 + w / 2, y1 + tl * 13 + 2, 'ch-t ch-m', 12);
+      });
+      for (let i = 0; i < 5; i++) out += `<text class="ch-t ch-r" x="${ml - 8}" y="${mt + rh * i + rh / 2 + 3}">${L['dy' + i]}</text>`;
+      for (let i = 0; i < 3; i++) out += `<text class="ch-t ch-m" x="${cx[i] + cw[i] / 2}" y="${H - mb + 16}">${L['dx' + i]}</text>`;
+      out += `<text class="ch-t ch-m" x="${ml + pw / 2}" y="${H - 6}">${L.decX}</text></svg>`;
+      return out;
+    }
+    if (kind === 'fis') {
+      const H = 250;
+      const box = (x, y, w, h, t, cls = '') => `<rect class="ch-node ${cls}" x="${x}" y="${y}" width="${w}" height="${h}"/>` + lines(t, x + w / 2, y + h / 2 - ((String(t).split('|').length - 1) * 6) + 3, 'ch-t ch-m', 12);
+      const arrow = (x1, y1, x2, y2) => `<line class="ch-arrow" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path class="ch-arrowhead" d="M${x2} ${y2} l-6 -3.5 v7 z"/>`;
+      let out = open(H, L.fisAlt);
+      out += `<rect class="ch-band" x="206" y="10" width="394" height="160" rx="2"/>`;
+      out += `<text class="ch-t ch-acc-t" x="216" y="28">${L.fisBand}</text>`;
+      [[L.fis0, 52], [L.fis1, 92], [L.fis2, 132]].forEach((r) => { out += box(0, r[1] - 14, 178, 34, r[0]) + arrow(178, r[1] + 3, 236, 100); });
+      out += box(238, 72, 96, 56, L.fisFeat) + arrow(334, 100, 368, 100) + box(370, 72, 96, 56, L.fisModel) + arrow(466, 100, 494, 100) + box(496, 72, 98, 56, L.fisOut, 'ch-node-acc');
+      out += lines(L.fisHeld, 403, 152, 'ch-t ch-m', 0);
+      out += `<line class="ch-dash" x1="0" x2="${W}" y1="188" y2="188"/>`;
+      out += lines(L.fisNote, 0, 210, 'ch-t', 15) + `</svg>`;
+      return out;
+    }
+
+    if (kind === 'ladder') {
+      const H = 196, S = [0, 1, 2, 3];
+      const bw = 138, gap = (W - 4 * bw) / 3, x = (i) => i * (bw + gap);
+      let out = open(H, L.ladAlt);
+      S.forEach((i) => {
+        out += `<rect class="ch-node ${i === 3 ? 'ch-node-acc' : ''}" x="${x(i)}" y="14" width="${bw}" height="96"/>`;
+        out += `<text class="ch-t ch-acc-t" x="${x(i) + 10}" y="34">0${i + 1}</text>`;
+        out += lines(L['lad' + i], x(i) + 10, 54, 'ch-zt', 14) + lines(L['ladS' + i], x(i) + 10, 54 + 14 * (L['lad' + i].split('|').length) + 4, 'ch-t', 12);
+        if (i < 3) out += `<line class="ch-arrow" x1="${x(i) + bw}" y1="62" x2="${x(i + 1) - 7}" y2="62"/><path class="ch-arrowhead" d="M${x(i + 1)} 62 l-6 -3.5 v7 z"/>`;
+      });
+      out += `<path class="ch-bracket" d="M0 128 v10 h${W} v-10"/>`;
+      out += `<text class="ch-t ch-m" x="${W / 2}" y="158">${L.ladBase}</text>`;
+      out += `<text class="ch-t ch-m" x="${W / 2}" y="178">${L.ladNote}</text></svg>`;
+      return out;
+    }
+    const H = 230, ml = 118, mr = 54, mt = 12, mb = 38, pw = W - ml - mr;
+    const B = [[L.auc0, 0.8067, 'ch-mauve'], [L.auc1, 0.9656, 'ch-ink'], [L.auc2, 0.7327, 'ch-mauve'], [L.auc3, 0.5691, 'ch-acc']];
+    const x = (v) => ml + pw * (v - 0.5) / 0.5, rowH = (H - mt - mb) / 4;
+    let out = open(H, L.aucAlt);
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1].forEach((t) => { out += `<line class="ch-grid" x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H - mb}"/><text class="ch-t ch-m" x="${x(t)}" y="${H - mb + 16}">${t.toFixed(1)}</text>`; });
+    B.forEach((b, i) => {
+      const cy = mt + rowH * i + rowH / 2;
+      out += `<text class="ch-t ch-r" x="${ml - 10}" y="${cy + 3}">${b[0]}</text><rect class="${b[2]} ch-bar" x="${x(0.5)}" y="${cy - 9}" width="${x(b[1]) - x(0.5)}" height="18"/><text class="ch-t" x="${x(i === 0 ? 0.8309 : b[1]) + 8}" y="${cy + 3}">${f3(b[1])}</text>`;
+    });
+    out += `<line class="ch-whisk ch-ink" x1="${x(0.7798)}" x2="${x(0.8309)}" y1="${mt + rowH / 2}" y2="${mt + rowH / 2}"/>`;
+    out += `<text class="ch-t ch-r" x="${W - mr}" y="${H - 6}">${L.aucX}</text></svg>`;
+    return out;
+  };
+
   const eg = d.engineering;
   const engineering = !eg ? '' : `
     <div class="section-lg" id="engineering">
@@ -279,6 +405,10 @@ function renderHome() {
           <h3 class="sel-title">${it.title}</h3>
           <p class="sel-blurb">${it.blurb}</p>
           ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
+          ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
+            <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
+          ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((s) => `
+            <figure class="eng-fig eng-shot"><img src="${attr(s.src)}" width="${s.w}" height="${s.h}" loading="lazy" alt="${attr(s.alt)}"><figcaption>${s.cap}</figcaption></figure>`).join('')}</div>` : ''}
           <dl class="eng-dl">
             ${['problem', 'contribution', 'stack', 'evidence', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
           </dl>
