@@ -13,7 +13,8 @@
     "work": "배경",
     "cv": "CV ↗",
     "personal": "개인",
-    "writing": "쓰기"
+    "writing": "쓰기",
+    "engineering": "엔지니어링"
   },
   "a11y": {
     "prevPhoto": "이전 사진",
@@ -45,13 +46,14 @@
     "publications": "출판 및 발표",
     "skills": "방법, 도구, 언어",
     "repos": "GitHub 저장소",
-    "beyond": "연구 너머"
+    "beyond": "연구 너머",
+    "engineering": "엔지니어링 & AI R&amp;D"
   },
   "research": {
     "title": "연구 개요",
     "paragraphs": [
       "안녕하세요, 동채하예요! 👋 저는 아름다운 것을 정말 좋아해요. 아름다움 그 자체부터, 아름답게 만들어진 연구까지요.",
-      "요즘은 <strong>내수용감각</strong>, <strong>의식</strong>, 그리고 <strong>여러 방법으로 들여다보는 정서 과학</strong>에 빠져 있어요. 언어 모델과 AI도 곁가지로 파고 있고요. 접근은 주로 계산적 방법으로 해요.",
+      "요즘은 <strong>내수용감각</strong>, <strong>의식</strong>, 그리고 <strong>여러 방법으로 들여다보는 정서 과학</strong>에 빠져 있어요. 접근은 주로 계산적 방법으로 하고, 이 질문들을 검증할 수 있게 해 주는 평가 파이프라인, 멀티모달 모델, 검증 도구를 만들어요.",
       "연구 밖에서는 요가, 독서와 글쓰기, 패션, 게임을 좋아해요."
     ],
     "tags": [
@@ -77,6 +79,12 @@
   "news": {
     "moreLabel": "모든 소식 보기",
     "recent": [
+      {
+        "date": "2026년 12월",
+        "tagCls": "news-tag role",
+        "tagText": "새 역할",
+        "body": "<strong>상하이 훙이 소프트웨어기술(上海鸿翼软件技术股份有限公司, Macrowing)</strong>과 계약을 맺고 유급 <strong>Agent R&amp;D 인턴</strong>으로 일해요(2026년 12월~2027년 6월). <strong>Shanghai AI Laboratory</strong>와 하나로 이어진 트랙으로, AI4BioSci / SciForge의 검증 가능한 과학적 에이전트 인프라 작업을 계속해요."
+      },
       {
         "date": "2026년 11월",
         "tagCls": "news-tag cert",
@@ -192,7 +200,7 @@
       "url": "https://spl.stanford.edu/",
       "date": "2025년 10월 —",
       "with": "Maia ten Brink와 함께",
-      "what": "자기보고 수면일지 데이터를 투명한 감사 기록과 함께 정리하는 R 패키지 sleepcleanr를 만듭니다."
+      "what": "자기보고 수면일지 데이터를 투명한 감사 기록과 함께 정리하는 R 패키지 splsleep를 만듭니다."
     },
     {
       "org": "펜실베이니아대학교 의과대학 정신의학과",
@@ -212,7 +220,7 @@
     },
     {
       "org": "상하이 인공지능 연구소",
-      "affil": "AI4BioSci · SciForge",
+      "affil": "AI4BioSci · SciForge · Macrowing Agent R&amp;D 인턴(유급, 2026년 12월~2027년 6월)",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "2026년 5월 —",
       "with": "",
@@ -608,10 +616,10 @@
   },
   "hero": {
     "place": "서울 거주",
-    "roles": "연구 · 글쓰기",
+    "roles": "연구 · 엔지니어링",
     "title": "<em class=\"hero__accent\">1인칭 경험</em>과 3인칭 <em class=\"hero__accent\">측정</em> 사이를 오가며.",
-    "fields": "정서과학 · 내수용감각 · 마음과 몸을 위한 계산적 접근",
-    "sub": "2020년부터 꿈 일기를 써 왔습니다. 말로, 점수로, 몸으로 ‘내가 어떻게 느끼는지 안다’는 것이 무엇인지 연구합니다.",
+    "fields": "인지과학 · AI 연구와 엔지니어링 · 계산적 방법",
+    "sub": "사람의 경험이 어떻게 측정 가능해지는지 연구하고, 그 측정을 더 믿을 수 있고 해석 가능하며 재현 가능하게 만드는 계산 시스템을 만듭니다. 2020년부터 꿈 일기를 써 왔습니다.",
     "scroll": "아래로 ↓",
     "links": [
       {
@@ -684,6 +692,11 @@
       "desc": "질문, 프로젝트, 연구 경험"
     },
     {
+      "id": "engineering",
+      "title": "엔지니어링",
+      "desc": "머신러닝, 과학 에이전트, 평가"
+    },
+    {
       "id": "background",
       "title": "배경",
       "desc": "학력, 직장, 공동체"
@@ -720,5 +733,87 @@
   "writingRow": {
     "title": "글쓰기",
     "desc": "소설과 학술 에세이"
+  },
+  "engineering": {
+    "intro": "연구 인프라, 머신러닝 평가 파이프라인, 검증 중심의 AI 시스템을 만듭니다. 계산 결과가 믿을 수 있고, 감사 가능하며, 과학적으로 의미 있도록 하는 데 집중합니다.",
+    "label": "선별 작업",
+    "labels": {
+      "problem": "엔지니어링 문제",
+      "contribution": "내 기여",
+      "stack": "기술 스택",
+      "status": "상태"
+    },
+    "items": [
+      {
+        "kind": "연구 인프라",
+        "title": "splsleep",
+        "metric": "10,000+",
+        "metricLabel": "수면일지·EMA 기록",
+        "blurb": "자기보고 수면 데이터를 정리하는 감사 가능한 R 파이프라인.",
+        "problem": "자기보고 수면일지의 타임스탬프, AM/PM, 순서 오류가 하류의 수면 지표를 조용히 오염시킵니다.",
+        "contribution": "패키지를 직접 구현: 타임스탬프 파싱, AM/PM·시간순 오류 탐지, 수면 지표(TST, SOL, WASO, SE), 품질 관리 그림 27장, 사람이 개입하는 CSV 감사 기록.",
+        "stack": "R · 데이터 검증 · 자동 테스트 · CI",
+        "status": "CI 테스트를 갖춘 패키지. 논문 준비 중(스탠퍼드 정신생리학 연구실).",
+        "links": [
+          {
+            "label": "소스 코드",
+            "href": "https://github.com/cyracaid/sleepdiary-cleaner"
+          }
+        ]
+      },
+      {
+        "kind": "멀티모달 머신러닝",
+        "title": "멀티모달 FIS 평가",
+        "metric": "~2,600",
+        "metricLabel": "개의 치료사 응답 영상",
+        "blurb": "치료사의 대인 기술을 멀티모달 AI로 평가하고 관찰자 평정과 대조해 감사합니다.",
+        "problem": "텍스트·음성·얼굴 등 이질적인 행동 신호를 임상 구성개념의 믿을 만한 추정치로 바꾸되, 참가자 간 정보 누수를 막아야 합니다.",
+        "contribution": "누수 방지 Python 파이프라인을 구현: 재현 가능한 특징 추출, 자동 테스트와 품질 관리, 참가자 단위 중첩 교차검증과 bootstrap 신뢰구간으로 모델 평가.",
+        "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · 중첩 교차검증",
+        "status": "전사 텍스트 기반 예비 예측에서 Spearman ρ ≈ .60. 논문 준비 중(펜 메디신 정신과). 임상 녹화는 공개하지 않습니다.",
+        "links": []
+      },
+      {
+        "kind": "과학 에이전트",
+        "title": "SciForge",
+        "metric": "~5,000",
+        "metricLabel": "개 테스트 · 병합 충돌 26건 해결",
+        "blurb": "감사 가능한 증거 관리를 갖춘 오픈소스 과학 에이전트 워크벤치.",
+        "problem": "에이전트 런타임과 과학 워크플로에는 검증 가능한 증거 사슬과 사람의 검토가 필요합니다.",
+        "contribution": "DeepSeek Harness를 세 번째 ACP 런타임으로 통합(PR 3건 이상 병합), 증거 사슬 감사 설계를 주도해 핵심 공백 두 가지를 찾고 OpenSpec 변경안을 작성, 네 개 도메인 패키지의 macOS·동시성 테스트 실패를 수정.",
+        "stack": "에이전트 런타임 · 검증 · 테스트 · OpenSpec",
+        "status": "오픈소스, 활발히 개발 중(Shanghai AI Laboratory · Macrowing).",
+        "links": [
+          {
+            "label": "저장소",
+            "href": "https://github.com/AGI4Sci/SciForge"
+          }
+        ]
+      },
+      {
+        "kind": "AI 감독",
+        "title": "RL 감독",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "오류가 전파되는 파이프라인에서 한정된 사람의 검토를 어디에 써야 할까?",
+        "problem": "연구 파이프라인을 의존 그래프로 모델링하고, 실제 오류 상태를 잡음 섞인 신뢰도로만 관측할 때 고정된 검토 예산을 배분합니다.",
+        "contribution": "진행 중인 팀 프로젝트. 결과가 공개되면 제 구체적인 역할을 추가하겠습니다.",
+        "stack": "의존 그래프 · 순차 의사결정(MDP) · 신념 상태 추정",
+        "status": "미발표, 진행 중.",
+        "links": []
+      },
+      {
+        "kind": "LLM 평가",
+        "title": "LLM 신뢰도와 평가",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "언어 모델 출력의 검사-재검사 신뢰도와 측정 잡음.",
+        "problem": "모델 자신의 반복 호출 변동을 먼저 재지 않으면, LLM 출력의 전후 비교는 해석할 수 없습니다.",
+        "contribution": "검사-재검사 통제, 대응 표본 통계 분석, 연구에 필요한 반복 호출 수를 정하는 설계 산식을 설계.",
+        "stack": "LLM 평가 · 검사-재검사 신뢰도 · 교란 테스트 · 통계 감사",
+        "status": "원고 수정 중(ARR). 심사 절차가 허용할 때까지 세부 내용은 공개하지 않습니다.",
+        "links": []
+      }
+    ]
   }
 }

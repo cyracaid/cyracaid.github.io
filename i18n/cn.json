@@ -13,7 +13,8 @@
     "work": "背景",
     "cv": "简历 ↗",
     "personal": "个人",
-    "writing": "写作"
+    "writing": "写作",
+    "engineering": "工程"
   },
   "a11y": {
     "prevPhoto": "上一张",
@@ -45,13 +46,14 @@
     "publications": "发表与展示",
     "skills": "方法、工具与语言",
     "repos": "GitHub 仓库",
-    "beyond": "研究之外"
+    "beyond": "研究之外",
+    "engineering": "工程与 AI 研发"
   },
   "research": {
     "title": "研究总览",
     "paragraphs": [
       "嗨，我是董猜！👋 我是真的很喜欢有美感的东西——从美本身，到做得漂亮的研究。",
-      "最近迷的是<strong>内感受</strong>、<strong>意识</strong>，以及<strong>用各种方法研究情感</strong>，顺便在语言模型和 AI 上开点支线。我主要用计算的方法去做。",
+      "最近迷的是<strong>内感受</strong>、<strong>意识</strong>，以及<strong>用各种方法研究情感</strong>。我主要用计算的方法去做，也在构建评估流水线、多模态模型和验证工具，让这些问题变得可检验。",
       "不工作的时候：瑜伽、读书写东西、穿搭和打游戏。"
     ],
     "tags": [
@@ -77,6 +79,12 @@
   "news": {
     "moreLabel": "查看全部动态",
     "recent": [
+      {
+        "date": "2026 年 12 月",
+        "tagCls": "news-tag role",
+        "tagText": "新角色",
+        "body": "与<strong>上海鸿翼软件技术股份有限公司</strong>（Macrowing）签署实习协议，担任带薪 <strong>Agent 研发实习生</strong>（2026 年 12 月至 2027 年 6 月），与<strong>上海人工智能实验室</strong>合为同一条线，延续 AI4BioSci / SciForge 面向可验证的科研智能体基础设施的工作。"
+      },
       {
         "date": "2026 年 11 月",
         "tagCls": "news-tag cert",
@@ -192,7 +200,7 @@
       "url": "https://spl.stanford.edu/",
       "date": "2025 年 10 月 —",
       "with": "与 Maia ten Brink",
-      "what": "做 sleepcleanr——一个清理自陈睡眠日记、同时保留可追溯审计痕迹的 R 包。"
+      "what": "做 splsleep——一个清理自陈睡眠日记、同时保留可追溯审计痕迹的 R 包。"
     },
     {
       "org": "宾夕法尼亚大学医学院精神医学系",
@@ -212,7 +220,7 @@
     },
     {
       "org": "上海人工智能实验室",
-      "affil": "AI4BioSci · SciForge",
+      "affil": "AI4BioSci · SciForge · 鸿翼 Agent 研发实习（带薪，2026 年 12 月至 2027 年 6 月）",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "2026 年 5 月 —",
       "with": "",
@@ -608,10 +616,10 @@
   },
   "hero": {
     "place": "现居首尔",
-    "roles": "研究 · 写作",
+    "roles": "研究 · 工程",
     "title": "游走在<em class=\"hero__accent\">第一人称体验</em>与第三人称<em class=\"hero__accent\">测量</em>之间。",
-    "fields": "情感科学 · 内感受 · 面向身心的计算方法",
-    "sub": "我从 2020 年起一直写梦境日记。我研究“知道自己的感受”意味着什么——在语言里、在评分里、在身体里。",
+    "fields": "认知科学 · AI 研究与工程 · 计算方法",
+    "sub": "我研究人的体验如何变得可测量，并构建让这些测量更可靠、可解释、可复现的计算系统。我从 2020 年起一直写梦境日记。",
     "scroll": "向下滚动 ↓",
     "links": [
       {
@@ -684,6 +692,11 @@
       "desc": "问题、项目与研究经历"
     },
     {
+      "id": "engineering",
+      "title": "工程",
+      "desc": "机器学习、科学智能体与评估"
+    },
+    {
       "id": "background",
       "title": "背景",
       "desc": "教育、工作与社群"
@@ -720,5 +733,87 @@
   "writingRow": {
     "title": "写作",
     "desc": "小说与学术随笔"
+  },
+  "engineering": {
+    "intro": "我构建研究基础设施、机器学习评估流水线和以验证为导向的 AI 系统。我的工作重点是让计算输出可靠、可审计，并且在科学上有意义。",
+    "label": "精选工作",
+    "labels": {
+      "problem": "工程问题",
+      "contribution": "我的贡献",
+      "stack": "技术栈",
+      "status": "状态"
+    },
+    "items": [
+      {
+        "kind": "研究基础设施",
+        "title": "splsleep",
+        "metric": "10,000+",
+        "metricLabel": "条睡眠日记与 EMA 记录",
+        "blurb": "一个可审计的 R 流水线，用于清理自陈睡眠数据。",
+        "problem": "自陈睡眠日记里的时间戳、AM/PM 和顺序错误，会悄悄污染下游的睡眠指标。",
+        "contribution": "独立构建这个包：时间戳解析、AM/PM 与时间顺序错误检测、睡眠指标（TST、SOL、WASO、SE）、27 张质控图，以及人在回路的 CSV 审计记录。",
+        "stack": "R · 数据校验 · 自动化测试 · CI",
+        "status": "带 CI 测试的 R 包；论文准备中（斯坦福心理生理学实验室）。",
+        "links": [
+          {
+            "label": "源代码",
+            "href": "https://github.com/cyracaid/sleepdiary-cleaner"
+          }
+        ]
+      },
+      {
+        "kind": "多模态机器学习",
+        "title": "多模态 FIS 评估",
+        "metric": "~2,600",
+        "metricLabel": "段治疗师应答视频",
+        "blurb": "用多模态 AI 给治疗师的人际技能打分，并与观察者评分对照审计。",
+        "problem": "把文本、语音、面部等异质行为信号转成对临床构念的可靠估计，同时避免被试之间的信息泄漏。",
+        "contribution": "构建防泄漏的 Python 流水线，包含可复现的特征提取、自动化测试和质控；用按被试划分的嵌套交叉验证和 bootstrap 置信区间评估模型。",
+        "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · 嵌套交叉验证",
+        "status": "仅用转录文本的初步预测达到 Spearman ρ ≈ .60。论文准备中（宾大医学院精神科）。临床录像不公开。",
+        "links": []
+      },
+      {
+        "kind": "科学智能体",
+        "title": "SciForge",
+        "metric": "~5,000",
+        "metricLabel": "个测试 · 解决 26 处合并冲突",
+        "blurb": "开源的科学智能体工作台，带可审计的证据管理。",
+        "problem": "智能体运行时和科研工作流需要可验证的证据链和人工复核，而不是未经检查的输出。",
+        "contribution": "把 DeepSeek Harness 接入为第三个 ACP 运行时（合并 3+ 个 PR）；主导证据链审计设计，找出两处关键缺口并撰写 OpenSpec 变更；修复四个领域包里 macOS 和并发相关的测试失败。",
+        "stack": "智能体运行时 · 验证 · 测试 · OpenSpec",
+        "status": "开源，持续开发中（上海人工智能实验室 · 鸿翼）。",
+        "links": [
+          {
+            "label": "仓库",
+            "href": "https://github.com/AGI4Sci/SciForge"
+          }
+        ]
+      },
+      {
+        "kind": "AI 监督",
+        "title": "RL 监督",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "错误会沿流水线传播时，有限的人工复核应该花在哪里？",
+        "problem": "把研究流水线建成依赖图，在只能通过带噪声的置信度观察真实错误状态的情况下，分配固定的复核预算。",
+        "contribution": "团队项目，进行中；成果发布后再补充我的具体分工。",
+        "stack": "依赖图 · 序贯决策（MDP）· 信念状态估计",
+        "status": "未发表，进行中。",
+        "links": []
+      },
+      {
+        "kind": "LLM 评估",
+        "title": "LLM 可靠性与评估",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "语言模型输出里的重测信度与测量噪声。",
+        "problem": "除非先测出模型自身重复调用的波动，否则对 LLM 输出做前后对比无法解释。",
+        "contribution": "设计重测对照、配对统计分析，以及一项研究需要多少次重复调用的设计算术。",
+        "stack": "LLM 评估 · 重测信度 · 扰动测试 · 统计审计",
+        "status": "论文修改中（ARR）；在审稿流程允许前不公开细节。",
+        "links": []
+      }
+    ]
   }
 }

@@ -253,11 +253,28 @@ function renderHome() {
     <div class="section" id="news">
       ${header(s.news)}
       <div class="news-timeline">
-        ${d.news.recent.slice(0, 3).map(newsItem).join('')}
-        <details>
-          <summary class="news-toggle">${d.news.moreLabel}</summary>
-          ${d.news.recent.slice(3).concat(d.news.earlier).map(newsItem).join('')}
-        </details>
+        ${d.news.recent.concat(d.news.earlier).map(newsItem).join('')}
+      </div>
+    </div>`;
+
+  const eg = d.engineering;
+  const engineering = !eg ? '' : `
+    <div class="section-lg" id="engineering">
+      ${header(s.engineering, true)}
+      <p class="eng-intro">${eg.intro}</p>
+      <div class="selected-list eng-list">
+        ${eg.items.map((it, i) => `
+        <article class="sel-item eng-item">
+          <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
+          <h3 class="sel-title">${it.title}</h3>
+          <p class="sel-blurb">${it.blurb}</p>
+          ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
+          <dl class="eng-dl">
+            ${['problem', 'contribution', 'stack', 'status'].map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+          </dl>
+          ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
+            `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
+        </article>`).join('')}
       </div>
     </div>`;
 
@@ -408,6 +425,7 @@ function renderHome() {
 
   $('#resume').innerHTML =
     panel('research', research + selected + experience) +
+    panel('engineering', engineering) +
     panel('background', education + beyond + skills) +
     panel('publications', publications + repos) +
     panel('personal', personal) +

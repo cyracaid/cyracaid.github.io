@@ -13,7 +13,8 @@
     "work": "Background",
     "cv": "CV ↗",
     "personal": "Personal",
-    "writing": "Writing"
+    "writing": "Writing",
+    "engineering": "Engineering"
   },
   "a11y": {
     "prevPhoto": "Previous photo",
@@ -45,13 +46,14 @@
     "publications": "Publications & Presentations",
     "skills": "Methods, Tools & Languages",
     "repos": "GitHub Repositories",
-    "beyond": "Beyond Research"
+    "beyond": "Beyond Research",
+    "engineering": "Engineering & AI R&amp;D"
   },
   "research": {
     "title": "Research Overview",
     "paragraphs": [
       "Hi, I'm Cyra! 👋 I really love beautiful things — from beauty itself to research that's beautiful in how it's made.",
-      "Lately I'm into <strong>interoception</strong>, <strong>consciousness</strong>, and <strong>affective science across methods</strong>, with side quests into language models and AI. I come at it from computational methods.",
+      "Lately I'm into <strong>interoception</strong>, <strong>consciousness</strong>, and <strong>affective science across methods</strong>. I come at it from computational methods, and I build the evaluation pipelines, multimodal models, and verification tools that make those questions testable.",
       "Off the clock: yoga, books and writing, fashion, and video games."
     ],
     "tags": [
@@ -77,6 +79,12 @@
   "news": {
     "moreLabel": "View all updates",
     "recent": [
+      {
+        "date": "Dec 2026",
+        "tagCls": "news-tag role",
+        "tagText": "New Role",
+        "body": "Signed on as a paid <strong>Agent R&amp;D intern</strong> with <strong>Macrowing</strong> (上海鸿翼软件技术股份有限公司), Dec 2026 – Jun 2027 — one joint track with <strong>Shanghai AI Laboratory</strong>, continuing the AI4BioSci / SciForge work on verification-oriented scientific-agent infrastructure."
+      },
       {
         "date": "Nov 2026",
         "tagCls": "news-tag cert",
@@ -192,7 +200,7 @@
       "url": "https://spl.stanford.edu/",
       "date": "Oct 2025 —",
       "with": "With Maia ten Brink",
-      "what": "Building sleepcleanr, an R package for cleaning self-reported sleep data while preserving a transparent audit trail."
+      "what": "Building splsleep, an R package for cleaning self-reported sleep data while preserving a transparent audit trail."
     },
     {
       "org": "Department of Psychiatry, Penn Medicine",
@@ -212,7 +220,7 @@
     },
     {
       "org": "Shanghai AI Laboratory",
-      "affil": "AI4BioSci · SciForge",
+      "affil": "AI4BioSci · SciForge · Macrowing Agent R&amp;D internship (paid, Dec 2026 – Jun 2027)",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "May 2026 —",
       "with": "",
@@ -608,10 +616,10 @@
   },
   "hero": {
     "place": "Based in Seoul",
-    "roles": "Research & Writing",
+    "roles": "Research & Engineering",
     "title": "Working between <em class=\"hero__accent\"><span class=\"nb\">first-person</span> experience</em> and <span class=\"nb\">third-person</span> <em class=\"hero__accent\">measurement</em>.",
-    "fields": "Affective science · Interoception · Computational approaches to mind and body",
-    "sub": "I've kept a dream diary since 2020. I study what it means to know how one feels — in words, in ratings, and in the body.",
+    "fields": "Cognitive science · AI research & engineering · Computational methods",
+    "sub": "I study how human experience becomes measurable, and build computational systems that make those measurements more reliable, interpretable, and reproducible. I've kept a dream diary since 2020.",
     "scroll": "Scroll ↓",
     "links": [
       {
@@ -684,6 +692,11 @@
       "desc": "Questions, projects & research experience"
     },
     {
+      "id": "engineering",
+      "title": "Engineering",
+      "desc": "Machine learning, scientific agents & evaluation"
+    },
+    {
       "id": "background",
       "title": "Background",
       "desc": "Education, work & community"
@@ -720,5 +733,87 @@
   "writingRow": {
     "title": "Writing",
     "desc": "Fiction & academic essays"
+  },
+  "engineering": {
+    "intro": "I build research infrastructure, machine learning evaluation pipelines, and verification-oriented AI systems. My work focuses on making computational outputs reliable, auditable, and scientifically meaningful.",
+    "label": "Selected work",
+    "labels": {
+      "problem": "Engineering problem",
+      "contribution": "My contribution",
+      "stack": "Stack",
+      "status": "Status"
+    },
+    "items": [
+      {
+        "kind": "Research infrastructure",
+        "title": "splsleep",
+        "metric": "10,000+",
+        "metricLabel": "sleep-diary and EMA records",
+        "blurb": "An auditable R pipeline for cleaning self-reported sleep data.",
+        "problem": "Self-reported sleep diaries contain timestamp, AM/PM and ordering errors that silently corrupt downstream sleep metrics.",
+        "contribution": "Built the package: timestamp parsing, AM/PM and temporal-order error detection, sleep metrics (TST, SOL, WASO, SE), 27 quality-control figures, and a human-in-the-loop CSV audit trail.",
+        "stack": "R · data validation · automated testing · CI",
+        "status": "CI-tested package; manuscript in preparation (Stanford Psychophysiology Lab).",
+        "links": [
+          {
+            "label": "Source code",
+            "href": "https://github.com/cyracaid/sleepdiary-cleaner"
+          }
+        ]
+      },
+      {
+        "kind": "Multimodal machine learning",
+        "title": "Multimodal FIS assessment",
+        "metric": "~2,600",
+        "metricLabel": "therapist response videos",
+        "blurb": "Multimodal AI scoring of therapists’ interpersonal skills, audited against observer ratings.",
+        "problem": "Turning heterogeneous behavioral signals (text, voice, face) into reliable estimates of a clinical construct without leaking information across participants.",
+        "contribution": "Built a leakage-safe Python pipeline with reproducible feature extraction, automated tests and quality controls; evaluated models with participant-wise nested cross-validation and bootstrap confidence intervals.",
+        "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · nested cross-validation",
+        "status": "Preliminary transcript-based predictions reached Spearman ρ ≈ .60. Manuscript in preparation (Penn Medicine Psychiatry). Clinical recordings are not public.",
+        "links": []
+      },
+      {
+        "kind": "Scientific agents",
+        "title": "SciForge",
+        "metric": "~5,000",
+        "metricLabel": "tests in the suite · 26 merge conflicts resolved",
+        "blurb": "Open-source scientific-agent workbench with auditable evidence management.",
+        "problem": "Agent runtimes and scientific workflows need verifiable evidence chains and human review rather than unchecked outputs.",
+        "contribution": "Integrated DeepSeek Harness as the third ACP runtime (3+ merged PRs); led the evidence-chain audit design, identifying two critical gaps and authoring an OpenSpec change; fixed macOS and concurrency test failures across four domain packages.",
+        "stack": "Agent runtimes · verification · testing · OpenSpec",
+        "status": "Open source, in active development (Shanghai AI Laboratory · Macrowing).",
+        "links": [
+          {
+            "label": "Repository",
+            "href": "https://github.com/AGI4Sci/SciForge"
+          }
+        ]
+      },
+      {
+        "kind": "AI oversight",
+        "title": "RL oversight",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "Where should limited human review go in a pipeline whose errors propagate?",
+        "problem": "Allocating a fixed review budget across a research pipeline modelled as a dependency graph, when the true error state is only observed through noisy confidence signals.",
+        "contribution": "Team project in progress; I will add my specific role here once the work is released.",
+        "stack": "Dependency graphs · sequential decision-making (MDP) · belief-state estimation",
+        "status": "Unpublished, in progress.",
+        "links": []
+      },
+      {
+        "kind": "LLM evaluation",
+        "title": "LLM reliability & evaluation",
+        "metric": "",
+        "metricLabel": "",
+        "blurb": "Test–retest reliability and measurement noise in language-model outputs.",
+        "problem": "Before/after comparisons of LLM outputs are uninterpretable unless the model’s own repeat-call variation is measured first.",
+        "contribution": "Designed the test–retest control, the paired statistical analysis, and the design arithmetic for how many repeat calls a study needs.",
+        "stack": "LLM evaluation · test–retest reliability · perturbation testing · statistical auditing",
+        "status": "Manuscript in revision for ARR; details withheld until the review process allows.",
+        "links": []
+      }
+    ]
   }
 }

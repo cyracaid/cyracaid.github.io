@@ -1784,3 +1784,20 @@ body.project-view .top-nav { display: flex; }
     background: none; border-radius: 0; box-shadow: none; border-width: 0 0 0.5px 0; border-style: solid; border-color: var(--rule);
   }
   .edu-card { padding-left: 0; padding-right: 0; }
+
+
+  /* ========== Engineering & AI R&D ========== */
+  .eng-intro { font-size: 15px; line-height: 1.75; color: var(--text); max-width: 60ch; margin: 0 0 28px; }
+  .sel-item.eng-item, .sel-item.eng-item:nth-child(even) { display: block; padding: 28px 2px 32px; }
+  .eng-item .sel-title { margin: 6px 0 4px; }
+  .eng-metric { margin: 14px 0 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .eng-metric__n { font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 42px); line-height: 1; color: var(--text); }
+  .eng-metric__l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .eng-dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 20px; margin: 20px 0 0; max-width: 64ch; }
+  .eng-dl dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .eng-dl dd { margin: 0; font-size: 14px; line-height: 1.7; color: var(--text); }
+  .eng-links { margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+  @media (max-width: 640px) {
+    .eng-dl { grid-template-columns: 1fr; gap: 2px 0; }
+    .eng-dl dd { margin-bottom: 10px; }
+  }
