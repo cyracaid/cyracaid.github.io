@@ -618,9 +618,9 @@
   "hero": {
     "place": "现居首尔",
     "roles": "研究 · 工程",
-    "title": "游走在<em class=\"hero__accent\">第一人称体验</em>与第三人称<em class=\"hero__accent\">测量</em>之间。",
+    "title": "<span class=\"nb\">关于心智、机器，</span>以及<em class=\"hero__accent nb\">介于两者之间的一切</em>。",
     "fields": "认知科学 · AI 研究与工程 · 计算方法",
-    "sub": "我研究人的体验如何变得可测量，并构建让这些测量更可靠、可解释、可复现的计算系统。我从 2020 年起一直写梦境日记。",
+    "sub": "我在认知科学与 AI 之间工作，探索人的体验如何变得可测量。我从 2020 年起一直写梦境日记。",
     "scroll": "向下滚动 ↓",
     "links": [
       {

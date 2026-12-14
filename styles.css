@@ -1497,7 +1497,7 @@ body.project-view .top-nav { display: flex; }
 
   .index { border-top: 0.5px solid var(--rule); }
   .index__row {
-    display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1fr) 24px; align-items: baseline; gap: 16px;
+    display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; align-items: baseline; gap: 16px;
     padding: 26px 2px; border-bottom: 0.5px solid var(--rule); color: var(--text);
   }
   .index__row:hover { text-decoration: none; }
@@ -1672,7 +1672,7 @@ body.project-view .top-nav { display: flex; }
   @media (min-width: 761px) and (max-width: 1023px) {
     .hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 24px 40px; }
     .hero__portrait { width: 280px; }
-    .index__row { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 0.9fr) 20px; }
+    .index__row { grid-template-columns: 48px minmax(0, 1fr) 20px; }
   }
 
   /* phone: two-row header (logo + language, then a swipeable nav row) */
@@ -1814,3 +1814,6 @@ body.project-view .top-nav { display: flex; }
   .affil__langs { margin: 18px 0 0; font-size: 13.5px; color: var(--text-secondary); }
   .affil__langs span { margin-right: 10px; }
   .affil__cv { display: inline-block; margin-top: 18px; font-size: 13.5px; }
+
+
+  /* ========== Home: subtraction pass ========== */

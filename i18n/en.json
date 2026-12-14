@@ -618,9 +618,9 @@
   "hero": {
     "place": "Based in Seoul",
     "roles": "Research & Engineering",
-    "title": "Working between <em class=\"hero__accent\"><span class=\"nb\">first-person</span> experience</em> and <span class=\"nb\">third-person</span> <em class=\"hero__accent\">measurement</em>.",
+    "title": "On <span class=\"nb\">minds</span>, <span class=\"nb\">machines</span>, and <em class=\"hero__accent\">the things in between</em>.",
     "fields": "Cognitive science · AI research & engineering · Computational methods",
-    "sub": "I study how human experience becomes measurable, and build computational systems that make those measurements more reliable, interpretable, and reproducible. I've kept a dream diary since 2020.",
+    "sub": "I work across cognitive science and AI, exploring how human experience becomes measurable. I've kept a dream diary since 2020.",
     "scroll": "Scroll ↓",
     "links": [
       {

@@ -157,7 +157,7 @@ function renderChrome() {
   $('#sb-name').textContent = d.profile.name;
   $('#sb-alt').textContent = d.profile.alt;
   makeNameListenable(d);
-  $('#sb-affil').textContent = d.profile.affiliation;
+  const sbAffil = $('#sb-affil'); if (sbAffil) sbAffil.textContent = d.profile.affiliation;
   renderHero(d.hero);
   document.querySelectorAll('.photo-hit').forEach((b) => {
     b.setAttribute('aria-label', b.dataset.photo === 'prev' ? d.a11y.prevPhoto : d.a11y.nextPhoto);
@@ -172,7 +172,7 @@ function renderHero(h) {
   set('#hero-title', h.title);
   set('#hero-fields', h.fields);
   set('#hero-sub', h.sub);
-  set('#foot-place', state.data.footer.copy);
+  set('#foot-place', `${state.data.footer.copy} · ${h.place}`);
   set('#hero-links', `<a href="#updates" data-panel="updates">${state.data.updates} →</a>` + h.links.map((l) =>
     `<a href="${attr(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${l.text} <span class="hero__arrow">↗</span></a>`).join(''));
   // The map of the site. Writing is a page of its own, so its row is a plain
@@ -185,19 +185,11 @@ function renderHero(h) {
       { id: 'writing', href: '/writing/?lang=' + state.lang, title: w.title, desc: w.desc });
     return rows;
   };
-  const af = state.data.affil;
-  set('#affil', !af ? '' : `
-    <p class="affil__edu">${af.edu}</p>
-    <div class="affil__label">${af.label}</div>
-    <ul class="affil__rows">${af.rows.map((r) => `<li><span class="affil__org">${r.org}</span><span class="affil__role">${r.role}</span></li>`).join('')}</ul>
-    <p class="affil__langs"><span>${af.langLabel}</span> ${af.langs}</p>
-    <a class="affil__cv" href="${attr(h.links.find((l) => /CV|简历|이력/.test(l.text)).href)}" target="_blank" rel="noopener">${af.cv}</a>`);
   set('#index', indexRows().map((it, i) =>
     `<a class="index__row" href="${it.href ? attr(it.href) : '#' + attr(it.id)}"` +
     (it.href ? '' : ` data-panel="${attr(it.id)}"`) + `>` +
     `<span class="index__no">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="index__title">${it.title}</span>` +
-    `<span class="index__desc">${it.desc}</span>` +
     `<span class="index__arrow" aria-hidden="true">→</span></a>`).join(''));
 }
 
@@ -262,6 +254,17 @@ function renderHome() {
       <div class="news-timeline">
         ${d.news.recent.concat(d.news.earlier).map(newsItem).join('')}
       </div>
+    </div>`;
+
+  const af = d.affil;
+  const cvLink = (d.hero.links.find((l) => /CV|简历|이력/.test(l.text)) || {}).href || '#';
+  const affilHtml = !af ? '' : `
+    <div class="section" id="affiliations">
+      <p class="affil__edu">${af.edu}</p>
+      <div class="affil__label">${af.label}</div>
+      <ul class="affil__rows">${af.rows.map((r) => `<li><span class="affil__org">${r.org}</span><span class="affil__role">${r.role}</span></li>`).join('')}</ul>
+      <p class="affil__langs"><span>${af.langLabel}</span> ${af.langs}</p>
+      <a class="affil__cv" href="${attr(cvLink)}" target="_blank" rel="noopener">${af.cv}</a>
     </div>`;
 
   const eg = d.engineering;
@@ -431,7 +434,7 @@ function renderHome() {
   };
 
   $('#resume').innerHTML =
-    panel('research', research + selected + experience) +
+    panel('research', research + selected + experience + affilHtml) +
     panel('engineering', engineering + skills) +
     panel('publications', publications + repos) +
     panel('personal', personal + beyond) +
