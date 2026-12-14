@@ -3,7 +3,8 @@
     "htmlLang": "zh-CN",
     "ogLocale": "zh_CN",
     "title": "董猜 · Cai (“Cyra”) Dong — 研究者",
-    "description": "董猜（Cai “Cyra” Dong）——研究者。延世大学哲学 / 应用统计与认知科学。研究方向：临床心理学、情感神经科学、计算心理语言学、AI4MentalHealth。"
+    "description": "董猜（Cai “Cyra” Dong）——研究者。延世大学哲学 / 应用统计与认知科学。研究方向：临床心理学、情感神经科学、计算心理语言学、AI4MentalHealth。",
+    "titleEngineering": "董猜 — AI 研发与研究工程师"
   },
   "nav": {
     "resume": "简历",
@@ -442,7 +443,7 @@
     "<strong>做点好事</strong>——Artists First 艺术项目志愿者；给百度百科写了 80+ 条临床心理学词条；陪着一位农村低收入家庭的学生一路考上大学（2021–2025）。",
     "<strong>社团</strong>——AYUI（免疫学！2026 届）、一个边读书边品酒的读书会，还有一个名字不方便印出来的诗社（똥동아리）💩。",
     "<strong>方法</strong>——硬核工具箱：GLMM/HLM、NLP、元分析、EMA、多模态分析、fNIRS、fMRI 质量控制、瞳孔测量预处理。",
-    "<strong>工具</strong>——R、Python、MATLAB、SQL、Git/GitHub、PsychoPy，外加数量离谱的终端标签页。",
+    "<strong>工具</strong>——Python、TypeScript、R、SQL、MATLAB；Git/GitHub、GitHub Actions、testthat、renv、pkgdown、OpenSpec；做实验用 PsychoPy，以及数量夸张的终端标签页。",
     "<strong>语言</strong>——四种语言，一个大脑：中文（母语）、英语（IELTS 8.0）、韩语（TOPIK 6）、日语（JLPT N2）。",
     "<strong>支线任务</strong>——在首尔一家诊所做韩英医疗口译；顺便教韩语和中文。",
     "<strong>证书</strong>——Autism and Neurodiversity in the Childcare Setting（UBC CIRCA）。"
@@ -731,7 +732,7 @@
     "desc": "小说与学术随笔"
   },
   "engineering": {
-    "intro": "为高噪声的行为与临床数据，构建可复现、可审计的数据流水线和 AI 原生的科研基础设施。 我构建研究基础设施、机器学习评估流水线和以验证为导向的 AI 系统。我的工作重点是让计算输出可靠、可审计，并且在科学上有意义。",
+    "intro": "我为高噪声的行为与临床领域构建可复现的数据流水线、机器学习评估框架和以验证为导向的 AI 系统——把脆弱的科研代码变成可审计的基础设施。",
     "label": "精选工作",
     "labels": {
       "problem": "工程问题",
@@ -780,8 +781,9 @@
         "problem": "把文本、语音、面部等异质行为信号转成对临床构念的可靠估计，同时避免被试之间的信息泄漏。",
         "contribution": "构建防泄漏的 Python 流水线，包含可复现的特征提取、自动化测试和质控；用按被试划分的嵌套交叉验证和 bootstrap 置信区间评估模型。",
         "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · 嵌套交叉验证",
-        "status": "仅用转录文本的初步预测达到 Spearman ρ ≈ .60。论文准备中（宾大医学院精神科）。临床录像不公开。",
-        "links": []
+        "status": "论文准备中（宾大医学院精神科）。临床录像不公开。",
+        "links": [],
+        "evidence": "按被试划分的嵌套交叉验证，并给出 bootstrap 置信区间；仅用转录文本的初步预测达到 Spearman ρ ≈ .60。"
       },
       {
         "kind": "科学智能体",
@@ -800,7 +802,7 @@
           },
           {
             "label": "文档（中文）",
-            "href": "https://github.com/AGI4Sci/sciforge-docs-v2"
+            "href": "https://agi4sci.github.io/sciforge-docs-v2/"
           }
         ]
       },
@@ -809,12 +811,22 @@
         "title": "RL 监督",
         "metric": "",
         "metricLabel": "",
-        "blurb": "错误会沿流水线传播时，有限的人工复核应该花在哪里？",
+        "blurb": "错误会沿流水线传播时，有限的人工复核该花在哪里？在依赖图和真实睡眠 EMA 数据上做的基准研究。",
         "problem": "把研究流水线建成依赖图，在只能通过带噪声的置信度观察真实错误状态的情况下，分配固定的复核预算。",
-        "contribution": "团队项目，进行中；成果发布后再补充我的具体分工。",
-        "stack": "依赖图 · 序贯决策（MDP）· 信念状态估计",
-        "status": "未发表，进行中。",
-        "links": []
+        "contribution": "仓库的主要贡献者（276 次提交中的 248 次）：复核调度的基准与实验，整理成论文草稿，稿中所有数字由 32 项自动一致性检查把关。",
+        "stack": "Python · 依赖图 · 序贯决策（MDP）· 学习策略与规则基线对比",
+        "status": "延世 STA3145 小组项目（课程线 2026-11-10 冻结）；论文草稿 2026-11-25，未发表。",
+        "links": [
+          {
+            "label": "仓库",
+            "href": "https://github.com/cyracaid/rl-oversight-dag"
+          },
+          {
+            "label": "论文草稿",
+            "href": "https://cyracaid.github.io/rl-oversight-dag/PAPER_DRAFT.html"
+          }
+        ],
+        "evidence": "学习到的策略在全部 36 个（族、学习器、种子）组合中都输给一条一行规则，且差距随图规模增大（N=21 时 +0.04 个汇点错误，N=500 时 +17）；在真实数据上，同一个置信度标记在“有效性汇点”上得分 0.966，在复核者实际打开的原始输入上只有 0.569。"
       },
       {
         "kind": "LLM 评估",

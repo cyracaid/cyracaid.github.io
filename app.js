@@ -637,6 +637,8 @@ function handleRoute({ scroll = true } = {}) {
   document.body.classList.remove('project-view');
   $('#view-project').innerHTML = '';
   syncPanel(hash === '#experience' ? 'research' : hash.slice(1));
+  // The Engineering drawer gets its own tab title, so the link reads as an engineering profile.
+  document.title = (hash === '#engineering' && state.data.meta.titleEngineering) || state.data.meta.title;
   // Back from a project page lands in the Publications panel where it was left.
   if (wasProject && hash === '#publications' && pubScroll != null) {
     const pp = document.getElementById('panel-publications');

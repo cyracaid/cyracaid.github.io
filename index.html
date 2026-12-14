@@ -297,7 +297,7 @@
       <div class="panel__body">
     <div class="section-lg" id="engineering">
       <div class="section-header"><span class="section-title section-title-lg">Engineering &amp; AI R&amp;D</span><div class="section-rule"></div></div>
-      <p class="eng-intro">Building reproducible, auditable data pipelines and AI-native research infrastructure for noisy behavioral and clinical data. I build research infrastructure, machine learning evaluation pipelines, and verification-oriented AI systems. My work focuses on making computational outputs reliable, auditable, and scientifically meaningful.</p>
+      <p class="eng-intro">I build reproducible data pipelines, ML evaluation harnesses, and verification-oriented AI systems for noisy behavioral and clinical domains — turning fragile research code into auditable infrastructure.</p>
       <div class="selected-list eng-list">
         
         <article class="sel-item eng-item">
@@ -316,7 +316,7 @@
           <p class="sel-blurb">Multimodal AI scoring of therapists’ interpersonal skills, audited against observer ratings.</p>
           <p class="eng-metric"><span class="eng-metric__n">~2,600</span> <span class="eng-metric__l">therapist response videos</span></p>
           <dl class="eng-dl">
-            <dt>Engineering problem</dt><dd>Turning heterogeneous behavioral signals (text, voice, face) into reliable estimates of a clinical construct without leaking information across participants.</dd><dt>My contribution</dt><dd>Built a leakage-safe Python pipeline with reproducible feature extraction, automated tests and quality controls; evaluated models with participant-wise nested cross-validation and bootstrap confidence intervals.</dd><dt>Stack</dt><dd>Python · MediaPipe · Py-Feat · OpenSMILE · nested cross-validation</dd><dt>Status</dt><dd>Preliminary transcript-based predictions reached Spearman ρ ≈ .60. Manuscript in preparation (Penn Medicine Psychiatry). Clinical recordings are not public.</dd>
+            <dt>Engineering problem</dt><dd>Turning heterogeneous behavioral signals (text, voice, face) into reliable estimates of a clinical construct without leaking information across participants.</dd><dt>My contribution</dt><dd>Built a leakage-safe Python pipeline with reproducible feature extraction, automated tests and quality controls; evaluated models with participant-wise nested cross-validation and bootstrap confidence intervals.</dd><dt>Stack</dt><dd>Python · MediaPipe · Py-Feat · OpenSMILE · nested cross-validation</dd><dt>Evidence</dt><dd>Participant-wise nested cross-validation with bootstrap confidence intervals; preliminary transcript-based predictions reached Spearman ρ ≈ .60.</dd><dt>Status</dt><dd>Manuscript in preparation (Penn Medicine Psychiatry). Clinical recordings are not public.</dd>
           </dl>
           
         </article>
@@ -328,17 +328,17 @@
           <dl class="eng-dl">
             <dt>Engineering problem</dt><dd>Agent runtimes and scientific workflows need verifiable evidence chains and human review rather than unchecked outputs.</dd><dt>My contribution</dt><dd>Contributed 290+ commits to the team’s private main branch: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), knowledge-net indexing, deep-read artifacts for the paper radar, OpenSpec change specs, plus tests and bug fixes.</dd><dt>Stack</dt><dd>TypeScript · agent runtimes · verification · testing · OpenSpec</dd><dt>Status</dt><dd>Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.</dd>
           </dl>
-          <p class="eng-links"><a href="https://github.com/AGI4Sci/SciForge" target="_blank" rel="noopener">Repository <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="https://github.com/AGI4Sci/sciforge-docs-v2" target="_blank" rel="noopener">Documentation (zh) <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></p>
+          <p class="eng-links"><a href="https://github.com/AGI4Sci/SciForge" target="_blank" rel="noopener">Repository <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="https://agi4sci.github.io/sciforge-docs-v2/en/" target="_blank" rel="noopener">Documentation <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></p>
         </article>
         <article class="sel-item eng-item">
           <div class="sel-meta">04 · AI oversight</div>
           <h3 class="sel-title">RL oversight</h3>
-          <p class="sel-blurb">Where should limited human review go in a pipeline whose errors propagate?</p>
+          <p class="sel-blurb">Where should limited human review go in a pipeline whose errors propagate? A benchmark on dependency graphs and real sleep-EMA data.</p>
           
           <dl class="eng-dl">
-            <dt>Engineering problem</dt><dd>Allocating a fixed review budget across a research pipeline modelled as a dependency graph, when the true error state is only observed through noisy confidence signals.</dd><dt>My contribution</dt><dd>Team project in progress; I will add my specific role here once the work is released.</dd><dt>Stack</dt><dd>Dependency graphs · sequential decision-making (MDP) · belief-state estimation</dd><dt>Status</dt><dd>Unpublished, in progress.</dd>
+            <dt>Engineering problem</dt><dd>Allocating a fixed review budget across a research pipeline modelled as a dependency graph, when the true error state is only observed through noisy confidence signals.</dd><dt>My contribution</dt><dd>Principal contributor to the repository (248 of 276 commits): the review-scheduling benchmark and experiments, written up as a paper draft whose numbers are guarded by 32 automated consistency checks.</dd><dt>Stack</dt><dd>Python · dependency graphs · sequential decision-making (MDP) · learned policies vs rule baselines</dd><dt>Evidence</dt><dd>Learned policies lose to a one-line rule in all 36 (family, learner, seed) cells, and the gap grows with graph size (+0.04 sink errors at N=21, +17 at N=500); on real data the same confidence flag scores 0.966 on validity sinks but 0.569 on the raw inputs a reviewer opens.</dd><dt>Status</dt><dd>Yonsei STA3145 group project (course track frozen 2026-11-10); paper draft 2026-11-25, unpublished.</dd>
           </dl>
-          
+          <p class="eng-links"><a href="https://github.com/cyracaid/rl-oversight-dag" target="_blank" rel="noopener">Repository <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="https://cyracaid.github.io/rl-oversight-dag/PAPER_DRAFT.html" target="_blank" rel="noopener">Paper draft <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></p>
         </article>
         <article class="sel-item eng-item">
           <div class="sel-meta">05 · LLM evaluation</div>
@@ -354,7 +354,7 @@
     </div>
     <div class="section" id="skills">
       <div class="section-header"><span class="section-title">Methods &amp; tools</span><div class="section-rule"></div></div>
-      <div class="honors-grid"><div class="honor-item"><strong>Methods</strong> — the nerdy toolbox: GLMM/HLM, NLP, meta-analysis, EMA, multimodal analysis, fNIRS, fMRI quality control, pupillometry preprocessing.</div><div class="honor-item"><strong>Tools</strong> — R, Python, MATLAB, SQL, Git/GitHub, PsychoPy, and an unreasonable number of terminal tabs.</div></div>
+      <div class="honors-grid"><div class="honor-item"><strong>Methods</strong> — the nerdy toolbox: GLMM/HLM, NLP, meta-analysis, EMA, multimodal analysis, fNIRS, fMRI quality control, pupillometry preprocessing.</div><div class="honor-item"><strong>Tools</strong> — Python, TypeScript, R, SQL, MATLAB; Git/GitHub, GitHub Actions, testthat, renv, pkgdown, OpenSpec; PsychoPy for experiments, and an unreasonable number of terminal tabs.</div></div>
     </div></div>
     </section>
     <section class="panel" id="panel-publications" role="dialog" aria-modal="true" aria-label="Publications" hidden="">
@@ -565,6 +565,6 @@
   <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
 </div>
 
-<script src="app.js?v=4a121bf0"></script>
+<script src="app.js?v=66c55dab"></script>
 </body>
 </html>
