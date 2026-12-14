@@ -201,7 +201,7 @@
       "url": "https://spl.stanford.edu/",
       "date": "Oct 2025 —",
       "with": "With Maia ten Brink",
-      "what": "Building splsleep, an R package for cleaning self-reported sleep data while preserving a transparent audit trail."
+      "what": "Building sleepcleanr, an R package for cleaning self-reported sleep data while preserving a transparent audit trail."
     },
     {
       "org": "Department of Psychiatry, Penn Medicine",
@@ -731,31 +731,45 @@
     "desc": "Fiction & academic essays"
   },
   "engineering": {
-    "intro": "I build research infrastructure, machine learning evaluation pipelines, and verification-oriented AI systems. My work focuses on making computational outputs reliable, auditable, and scientifically meaningful.",
+    "intro": "Building reproducible, auditable data pipelines and AI-native research infrastructure for noisy behavioral and clinical data. I build research infrastructure, machine learning evaluation pipelines, and verification-oriented AI systems. My work focuses on making computational outputs reliable, auditable, and scientifically meaningful.",
     "label": "Selected work",
     "labels": {
       "problem": "Engineering problem",
       "contribution": "My contribution",
       "stack": "Stack",
-      "status": "Status"
+      "status": "Status",
+      "evidence": "Evidence"
     },
     "items": [
       {
         "kind": "Research infrastructure",
-        "title": "splsleep",
+        "title": "sleepcleanr",
         "metric": "10,000+",
         "metricLabel": "sleep-diary and EMA records",
         "blurb": "An auditable R pipeline for cleaning self-reported sleep data.",
         "problem": "Self-reported sleep diaries contain timestamp, AM/PM and ordering errors that silently corrupt downstream sleep metrics.",
         "contribution": "Built the package: timestamp parsing, AM/PM and temporal-order error detection, sleep metrics (TST, SOL, WASO, SE), 27 quality-control figures, and a human-in-the-loop CSV audit trail.",
-        "stack": "R · data validation · automated testing · CI",
+        "stack": "R · testthat · renv · GitHub Actions (R-CMD-check, Codecov) · pkgdown",
         "status": "CI-tested package; manuscript in preparation (Stanford Psychophysiology Lab).",
         "links": [
           {
             "label": "Source code",
             "href": "https://github.com/cyracaid/sleepdiary-cleaner"
+          },
+          {
+            "label": "Documentation",
+            "href": "https://cyracaid.github.io/sleepdiary-cleaner/"
+          },
+          {
+            "label": "Validation report",
+            "href": "https://github.com/cyracaid/sleepdiary-cleaner/blob/main/VALIDATION_REPORT.md"
+          },
+          {
+            "label": "Archive (DOI)",
+            "href": "https://doi.org/10.5281/zenodo.23077702"
           }
-        ]
+        ],
+        "evidence": "Validated on a synthetic benchmark with known ground truth (pooled recall 0.988 [0.985, 0.991], specificity 1.0) and a real-data audit (n = 13,990). Ambiguous cases are flagged for human review instead of being silently corrected."
       },
       {
         "kind": "Multimodal machine learning",
@@ -772,17 +786,21 @@
       {
         "kind": "Scientific agents",
         "title": "SciForge",
-        "metric": "~5,000",
-        "metricLabel": "tests in the suite · 26 merge conflicts resolved",
-        "blurb": "Open-source scientific-agent workbench with auditable evidence management.",
+        "metric": "290+",
+        "metricLabel": "commits on the team’s private main · Sep–Dec 2026",
+        "blurb": "Scientific-agent workbench with auditable evidence chains.",
         "problem": "Agent runtimes and scientific workflows need verifiable evidence chains and human review rather than unchecked outputs.",
-        "contribution": "Integrated DeepSeek Harness as the third ACP runtime (3+ merged PRs); led the evidence-chain audit design, identifying two critical gaps and authoring an OpenSpec change; fixed macOS and concurrency test failures across four domain packages.",
-        "stack": "Agent runtimes · verification · testing · OpenSpec",
-        "status": "Open source, in active development (Shanghai AI Laboratory · Macrowing).",
+        "contribution": "Contributed 290+ commits to the team’s private main branch: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), knowledge-net indexing, deep-read artifacts for the paper radar, OpenSpec change specs, plus tests and bug fixes.",
+        "stack": "TypeScript · agent runtimes · verification · testing · OpenSpec",
+        "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
         "links": [
           {
             "label": "Repository",
             "href": "https://github.com/AGI4Sci/SciForge"
+          },
+          {
+            "label": "Documentation (zh)",
+            "href": "https://github.com/AGI4Sci/sciforge-docs-v2"
           }
         ]
       },
@@ -807,7 +825,7 @@
         "problem": "Before/after comparisons of LLM outputs are uninterpretable unless the model’s own repeat-call variation is measured first.",
         "contribution": "Designed the test–retest control, the paired statistical analysis, and the design arithmetic for how many repeat calls a study needs.",
         "stack": "LLM evaluation · test–retest reliability · perturbation testing · statistical auditing",
-        "status": "Manuscript in revision for ARR; details withheld until the review process allows.",
+        "status": "Short version reviewed at ARR (Oct 2026); an expanded version is in preparation. Details withheld.",
         "links": []
       }
     ]

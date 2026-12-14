@@ -201,7 +201,7 @@
       "url": "https://spl.stanford.edu/",
       "date": "2025 年 10 月 —",
       "with": "与 Maia ten Brink",
-      "what": "做 splsleep——一个清理自陈睡眠日记、同时保留可追溯审计痕迹的 R 包。"
+      "what": "做 sleepcleanr——一个清理自陈睡眠日记、同时保留可追溯审计痕迹的 R 包。"
     },
     {
       "org": "宾夕法尼亚大学医学院精神医学系",
@@ -731,31 +731,45 @@
     "desc": "小说与学术随笔"
   },
   "engineering": {
-    "intro": "我构建研究基础设施、机器学习评估流水线和以验证为导向的 AI 系统。我的工作重点是让计算输出可靠、可审计，并且在科学上有意义。",
+    "intro": "为高噪声的行为与临床数据，构建可复现、可审计的数据流水线和 AI 原生的科研基础设施。 我构建研究基础设施、机器学习评估流水线和以验证为导向的 AI 系统。我的工作重点是让计算输出可靠、可审计，并且在科学上有意义。",
     "label": "精选工作",
     "labels": {
       "problem": "工程问题",
       "contribution": "我的贡献",
       "stack": "技术栈",
-      "status": "状态"
+      "status": "状态",
+      "evidence": "证据"
     },
     "items": [
       {
         "kind": "研究基础设施",
-        "title": "splsleep",
+        "title": "sleepcleanr",
         "metric": "10,000+",
         "metricLabel": "条睡眠日记与 EMA 记录",
         "blurb": "一个可审计的 R 流水线，用于清理自陈睡眠数据。",
         "problem": "自陈睡眠日记里的时间戳、AM/PM 和顺序错误，会悄悄污染下游的睡眠指标。",
         "contribution": "独立构建这个包：时间戳解析、AM/PM 与时间顺序错误检测、睡眠指标（TST、SOL、WASO、SE）、27 张质控图，以及人在回路的 CSV 审计记录。",
-        "stack": "R · 数据校验 · 自动化测试 · CI",
+        "stack": "R · testthat · renv · GitHub Actions（R-CMD-check、Codecov）· pkgdown",
         "status": "带 CI 测试的 R 包；论文准备中（斯坦福心理生理学实验室）。",
         "links": [
           {
             "label": "源代码",
             "href": "https://github.com/cyracaid/sleepdiary-cleaner"
+          },
+          {
+            "label": "文档",
+            "href": "https://cyracaid.github.io/sleepdiary-cleaner/"
+          },
+          {
+            "label": "验证报告",
+            "href": "https://github.com/cyracaid/sleepdiary-cleaner/blob/main/VALIDATION_REPORT.md"
+          },
+          {
+            "label": "存档（DOI）",
+            "href": "https://doi.org/10.5281/zenodo.23077702"
           }
-        ]
+        ],
+        "evidence": "在已知真值的合成基准上验证（合并召回 0.988 [0.985, 0.991]，特异度 1.0），并做了真实数据审计（n = 13,990）。有歧义的情况交给人工复核，而不是悄悄修正。"
       },
       {
         "kind": "多模态机器学习",
@@ -772,17 +786,21 @@
       {
         "kind": "科学智能体",
         "title": "SciForge",
-        "metric": "~5,000",
-        "metricLabel": "个测试 · 解决 26 处合并冲突",
-        "blurb": "开源的科学智能体工作台，带可审计的证据管理。",
+        "metric": "290+",
+        "metricLabel": "次提交（团队私有主分支 · 2026 年 9–12 月）",
+        "blurb": "带可审计证据链的科学智能体工作台。",
         "problem": "智能体运行时和科研工作流需要可验证的证据链和人工复核，而不是未经检查的输出。",
-        "contribution": "把 DeepSeek Harness 接入为第三个 ACP 运行时（合并 3+ 个 PR）；主导证据链审计设计，找出两处关键缺口并撰写 OpenSpec 变更；修复四个领域包里 macOS 和并发相关的测试失败。",
-        "stack": "智能体运行时 · 验证 · 测试 · OpenSpec",
-        "status": "开源，持续开发中（上海人工智能实验室 · 鸿翼）。",
+        "contribution": "向团队私有主分支贡献 290+ 次提交：证据链（带核验引用的结构化推理、报告范围缺陷的审计运行、固定的交接契约）、知识网络索引、论文雷达的精读产物、OpenSpec 变更规格，以及测试和缺陷修复。",
+        "stack": "TypeScript · 智能体运行时 · 验证 · 测试 · OpenSpec",
+        "status": "团队项目（上海人工智能实验室 · 鸿翼）。公开仓库是项目主页；我的工作在团队的私有仓库里。",
         "links": [
           {
             "label": "仓库",
             "href": "https://github.com/AGI4Sci/SciForge"
+          },
+          {
+            "label": "文档（中文）",
+            "href": "https://github.com/AGI4Sci/sciforge-docs-v2"
           }
         ]
       },
@@ -807,7 +825,7 @@
         "problem": "除非先测出模型自身重复调用的波动，否则对 LLM 输出做前后对比无法解释。",
         "contribution": "设计重测对照、配对统计分析，以及一项研究需要多少次重复调用的设计算术。",
         "stack": "LLM 评估 · 重测信度 · 扰动测试 · 统计审计",
-        "status": "论文修改中（ARR）；在审稿流程允许前不公开细节。",
+        "status": "短版本已在 ARR（2026 年 10 月）审过；扩展版准备中。细节暂不公开。",
         "links": []
       }
     ]
