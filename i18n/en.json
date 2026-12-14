@@ -895,7 +895,7 @@
             "cap": "The design of the study. Only the structure is shown; models, items and results are withheld."
           }
         ],
-        "outcome": "Design only so far; results are not published yet."
+        "outcome": "Pre-registered analysis · four-step control ladder"
       }
     ],
     "chartLabels": {
@@ -973,7 +973,7 @@
       },
       {
         "label": "Infrastructure",
-        "text": "Git/GitHub · GitHub Actions · testthat · renv · pkgdown · OpenSpec"
+        "text": "Git/GitHub · GitHub Actions · testthat · unittest · renv · pkgdown · OpenSpec"
       }
     ]
   },

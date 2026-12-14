@@ -895,7 +895,7 @@
             "cap": "研究设计示意。只展示结构，模型、材料和结果暂不公开。"
           }
         ],
-        "outcome": "目前只公开设计，结果尚未发表。"
+        "outcome": "预注册分析 · 四步对照阶梯"
       }
     ],
     "chartLabels": {
@@ -973,7 +973,7 @@
       },
       {
         "label": "基础设施",
-        "text": "Git/GitHub · GitHub Actions · testthat · renv · pkgdown · OpenSpec"
+        "text": "Git/GitHub · GitHub Actions · testthat · unittest · renv · pkgdown · OpenSpec"
       }
     ]
   },

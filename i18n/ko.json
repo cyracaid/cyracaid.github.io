@@ -895,7 +895,7 @@
             "cap": "연구 설계 도식. 구조만 보여 주며 모델, 자료, 결과는 공개하지 않습니다."
           }
         ],
-        "outcome": "현재는 설계만 공개했으며 결과는 아직 발표하지 않았습니다."
+        "outcome": "사전 등록 분석 · 4단계 대조 사다리"
       }
     ],
     "chartLabels": {
@@ -973,7 +973,7 @@
       },
       {
         "label": "인프라",
-        "text": "Git/GitHub · GitHub Actions · testthat · renv · pkgdown · OpenSpec"
+        "text": "Git/GitHub · GitHub Actions · testthat · unittest · renv · pkgdown · OpenSpec"
       }
     ]
   },
