@@ -1926,6 +1926,20 @@ body.project-view .top-nav { display: flex; }
     .eng-metric__n { font-size: 30px; }
     .res-main .sel-fig { max-width: 420px; }
   }
+
+  /* ---- video: enlarge control, bigger start button, half-fullscreen stage ---- */
+  .vid__expand { all: unset; cursor: pointer; position: absolute; top: 8px; right: 8px; z-index: 3; padding: 5px 9px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(236, 230, 233, 0.95); background: rgba(24, 20, 23, 0.55); border-radius: 2px; transition: background 150ms ease; }
+  .vid__expand:hover, .vid__expand:focus-visible { background: rgba(24, 20, 23, 0.82); }
+  .vid__x-close { display: none; }
+  .vid.is-theater .vid__x-open { display: none; }
+  .vid.is-theater .vid__x-close { display: inline; }
+  .vid:not(.is-started) .vid__play, .vid.is-theater:not(.is-playing) .vid__play { opacity: 0.95; }
+  .vid__play { width: 76px; height: 76px; margin: -38px 0 0 -38px; background: rgba(24, 20, 23, 0.28); }
+  .vid__play svg { width: 30px; height: 30px; }
+  .vid.is-playing .vid__play { opacity: 0; }
+  .vid-backdrop { position: fixed; inset: 0; z-index: 410; background: rgba(28, 24, 27, 0.84); cursor: zoom-out; }
+  .vid.is-theater { position: fixed !important; z-index: 420; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 1180px, calc((100vh - 72px) * 1.5)) !important; margin: 0 !important; max-width: none !important; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+  .vid.is-theater .vid__bar { opacity: 1; }
   .eng-links { margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; }
   @media (max-width: 640px) {
     .eng-dl { grid-template-columns: 1fr; gap: 2px 0; }

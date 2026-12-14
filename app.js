@@ -554,6 +554,7 @@ function renderHome() {
           <video playsinline preload="none" poster="assets/video/portfolio-poster.jpg?v=3">
             <source src="assets/video/portfolio.mp4" type="video/mp4">
           </video>
+          <button type="button" class="vid__expand" aria-label="${attr(d.personal.detour.enlarge)}"><span class="vid__x-open">${d.personal.detour.enlarge} ⤢</span><span class="vid__x-close">${d.personal.detour.shrink} ×</span></button>
           <button type="button" class="vid__play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
           <div class="vid__bar">
             <input type="range" class="vid__seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
@@ -714,6 +715,7 @@ function renderProjectPage(slug) {
 
 let lastTrigger = null;
 function syncPanel(id) {
+  document.querySelectorAll('.vid.is-theater').forEach((w) => { w.classList.remove('is-theater'); const b = w.parentElement.querySelector('.vid-backdrop'); if (b) b.remove(); });
   const target = document.getElementById(`panel-${id}`);
   document.querySelectorAll('.panel').forEach((p) => { p.hidden = p !== target; });
   document.body.classList.toggle('panel-open', !!target);
@@ -728,12 +730,28 @@ function closePanel() {
 /* --------------------------------------------------------- minimal video --- */
 
 function vidOf(el) { const w = el.closest && el.closest('.vid'); return w ? { w, v: w.querySelector('video') } : null; }
+// "Half fullscreen": the video grows into a large centred stage over a dimmed backdrop.
+function vidTheater(w, v, on) {
+  w.classList.toggle('is-theater', on);
+  const host = w.parentElement;
+  let back = host.querySelector('.vid-backdrop');
+  if (on) {
+    if (!back) { back = document.createElement('div'); back.className = 'vid-backdrop'; back.addEventListener('click', () => vidTheater(w, v, false)); host.appendChild(back); }
+    v.play().catch(() => {});
+  } else if (back) back.remove();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const w = document.querySelector('.vid.is-theater'); if (!w) return;
+  e.stopImmediatePropagation(); e.preventDefault(); vidTheater(w, w.querySelector('video'), false);
+}, true);
 function vidToggle(w, v) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
 document.addEventListener('click', (e) => {
   const o = vidOf(e.target); if (!o) return;
   const { w, v } = o;
   if (e.target.closest('.vid__bar') && !e.target.closest('button')) return;
   if (e.target.closest('.vid__mute')) { v.muted = !v.muted; w.classList.toggle('is-muted', v.muted); return; }
+  if (e.target.closest('.vid__expand')) { vidTheater(w, v, !w.classList.contains('is-theater')); return; }
   if (e.target.closest('.vid__fs')) {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (w.requestFullscreen) w.requestFullscreen();
