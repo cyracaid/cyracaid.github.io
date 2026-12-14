@@ -537,11 +537,15 @@ function renderHome() {
     ['photo-graffiti', 934], ['photo-lighthouse', 934],
   ];
   const photos = PHOTOS.map(([n]) => `assets/${n}.jpg`);
+  // Fixed spread of the 12 photos over four columns of slightly unequal width (heights balance out).
+  const ZW = [1.15, 1, 1.08, 1];
+  const zineCols = [[1, 3, 5], [0, 6, 7], [2, 4, 8], [9, 10, 11]];
+
   const personal = `
     <div class="section" id="personal">
       <p class="pers-sub">${d.profile.tags.map((t) => t.text).join(' · ')}</p>
-      <div class="gallery gallery--zine">${PHOTOS.map(([n, h], i) =>
-        `<img class="g${i}" src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
+      <div class="gallery gallery--zine">${zineCols.map((col) => `<div class="gcol">${col.map((i) =>
+        `<img class="g${i}" src="assets/gallery/${attr(PHOTOS[i][0])}.webp" width="700" height="${PHOTOS[i][1]}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>`).join('')}</div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>
@@ -562,8 +566,8 @@ function renderHome() {
           <span class="detour__go">${d.personal.detour.link} <span class="hero__arrow">↗</span></span>
         </a>
       </div>
-      ${header(d.personal.cat)}
-      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div>
+      <div class="cats-block">${header(d.personal.cat)}
+      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div></div>
       <div class="now">
         <div class="detour__kicker">${d.personal.now.kicker}</div>
         <p class="now__text">${d.profile.bio}</p>
