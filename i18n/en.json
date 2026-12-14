@@ -83,7 +83,7 @@
         "date": "Dec 2026",
         "tagCls": "news-tag role",
         "tagText": "New Role",
-        "body": "Signed on as a paid <strong>Agent R&amp;D intern</strong> with <strong>Macrowing</strong> (上海鸿翼软件技术股份有限公司), Dec 2026 – Jun 2027 — one joint track with <strong>Shanghai AI Laboratory</strong>, continuing the AI4BioSci / SciForge work on verification-oriented scientific-agent infrastructure."
+        "body": "Signed on as a paid <strong>Agent R&amp;D intern</strong> at <strong>Macrowing</strong> (上海鸿翼), Dec 2026 – Jun 2027, continuing SciForge with <strong>Shanghai AI Laboratory</strong>."
       },
       {
         "date": "Nov 2026",
@@ -220,7 +220,7 @@
     },
     {
       "org": "Shanghai AI Laboratory",
-      "affil": "AI4BioSci · SciForge · Macrowing Agent R&amp;D internship (paid, Dec 2026 – Jun 2027)",
+      "affil": "AI4BioSci · SciForge · Macrowing (paid Agent R&amp;D intern, Dec 2026 – Jun 2027)",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "May 2026 —",
       "with": "",

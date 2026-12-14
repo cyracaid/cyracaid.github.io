@@ -83,7 +83,7 @@
         "date": "2026 年 12 月",
         "tagCls": "news-tag role",
         "tagText": "新角色",
-        "body": "与<strong>上海鸿翼软件技术股份有限公司</strong>（Macrowing）签署实习协议，担任带薪 <strong>Agent 研发实习生</strong>（2026 年 12 月至 2027 年 6 月），与<strong>上海人工智能实验室</strong>合为同一条线，延续 AI4BioSci / SciForge 面向可验证的科研智能体基础设施的工作。"
+        "body": "加入<strong>鸿翼</strong>（Macrowing）担任带薪 <strong>Agent 研发实习生</strong>（2026 年 12 月至 2027 年 6 月），与<strong>上海人工智能实验室</strong>一起继续做 SciForge。"
       },
       {
         "date": "2026 年 11 月",
@@ -220,7 +220,7 @@
     },
     {
       "org": "上海人工智能实验室",
-      "affil": "AI4BioSci · SciForge · 鸿翼 Agent 研发实习（带薪，2026 年 12 月至 2027 年 6 月）",
+      "affil": "AI4BioSci · SciForge · 鸿翼（带薪 Agent 研发实习，2026 年 12 月至 2027 年 6 月）",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "2026 年 5 月 —",
       "with": "",

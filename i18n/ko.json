@@ -83,7 +83,7 @@
         "date": "2026년 12월",
         "tagCls": "news-tag role",
         "tagText": "새 역할",
-        "body": "<strong>상하이 훙이 소프트웨어기술(上海鸿翼软件技术股份有限公司, Macrowing)</strong>과 계약을 맺고 유급 <strong>Agent R&amp;D 인턴</strong>으로 일해요(2026년 12월~2027년 6월). <strong>Shanghai AI Laboratory</strong>와 하나로 이어진 트랙으로, AI4BioSci / SciForge의 검증 가능한 과학적 에이전트 인프라 작업을 계속해요."
+        "body": "<strong>Macrowing(上海鸿翼)</strong>에서 유급 <strong>Agent R&amp;D 인턴</strong>으로 일해요(2026년 12월~2027년 6월). <strong>Shanghai AI Laboratory</strong>와 SciForge 작업을 이어가요."
       },
       {
         "date": "2026년 11월",
@@ -220,7 +220,7 @@
     },
     {
       "org": "상하이 인공지능 연구소",
-      "affil": "AI4BioSci · SciForge · Macrowing Agent R&amp;D 인턴(유급, 2026년 12월~2027년 6월)",
+      "affil": "AI4BioSci · SciForge · Macrowing(유급 Agent R&amp;D 인턴, 2026년 12월~2027년 6월)",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "2026년 5월 —",
       "with": "",
