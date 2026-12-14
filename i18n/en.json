@@ -738,7 +738,7 @@
     "desc": "Fiction & academic essays"
   },
   "engineering": {
-    "intro": "I build reproducible data pipelines, ML evaluation harnesses, and verification-oriented AI systems for noisy behavioral and clinical domains — turning fragile research code into auditable infrastructure.",
+    "intro": "Reproducible data pipelines, ML evaluation, and verification-oriented AI systems for noisy behavioral and clinical research.",
     "label": "Selected work",
     "labels": {
       "problem": "Engineering problem",
@@ -788,15 +788,15 @@
       {
         "kind": "Multimodal machine learning",
         "title": "Multimodal FIS assessment",
-        "metric": "~2,600",
-        "metricLabel": "therapist response videos",
+        "metric": "2,171",
+        "metricLabel": "therapist responses · 153 therapists",
         "blurb": "Multimodal AI scoring of therapists’ interpersonal skills, audited against observer ratings.",
         "problem": "Turning heterogeneous behavioral signals (text, voice, face) into reliable estimates of a clinical construct without leaking information across participants.",
         "contribution": "Built a leakage-safe Python pipeline with reproducible feature extraction, automated tests and quality controls; evaluated models with participant-wise nested cross-validation and bootstrap confidence intervals.",
         "stack": "Python · MediaPipe · Py-Feat · OpenSMILE · nested cross-validation",
         "status": "Manuscript in preparation (Penn Medicine Psychiatry). Clinical recordings are not public.",
         "links": [],
-        "evidence": "Participant-wise nested cross-validation with bootstrap confidence intervals; preliminary transcript-based predictions reached Spearman ρ ≈ .60.",
+        "evidence": "Participant-wise nested cross-validation with bootstrap confidence intervals; primary-analysis transcript predictions reached Spearman ρ = .61 [.56, .66].",
         "charts": [
           {
             "kind": "fis",
@@ -811,7 +811,7 @@
         "metricLabel": "commits on the team’s private main · Sep–Dec 2026",
         "blurb": "Scientific-agent workbench with auditable evidence chains.",
         "problem": "Agent runtimes and scientific workflows need verifiable evidence chains and human review rather than unchecked outputs.",
-        "contribution": "Contributed 290+ commits to the team’s private main branch: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), knowledge-net indexing, deep-read artifacts for the paper radar, OpenSpec change specs, plus tests and bug fixes.",
+        "contribution": "Contributed 290+ commits to the team’s private main branch: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), knowledge-net indexing, deep-read artifacts for the paper radar, OpenSpec change specs, plus tests and bug fixes. Also integrated DeepSeek Harness as the third agent runtime (fail-closed).",
         "stack": "TypeScript · agent runtimes · verification · testing · OpenSpec",
         "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
         "links": [
@@ -875,7 +875,8 @@
             "cap": "The same confidence flag ranks validity sinks well (0.966) and the raw timestamps a reviewer opens barely above chance (0.569)."
           }
         ],
-        "data": "Public code and synthetic benchmarks only. The lab’s sleep-diary records are IRB-protected: they were never committed or shared, even de-identified, and only fitted aggregates are published."
+        "data": "Public code and synthetic benchmarks only. The lab’s sleep-diary records are IRB-protected: they were never committed or shared, even de-identified, and only fitted aggregates are published.",
+        "outcome": "Learned policies lose to a one-line rule in all 36 settings."
       },
       {
         "kind": "LLM evaluation",
@@ -893,7 +894,8 @@
             "kind": "ladder",
             "cap": "The design of the study. Only the structure is shown; models, items and results are withheld."
           }
-        ]
+        ],
+        "outcome": "Design only so far; results are not published yet."
       }
     ],
     "chartLabels": {
@@ -945,7 +947,7 @@
       "fisModel": "model,|tuned inside|each fold",
       "fisOut": "predicted|skill rating",
       "fisHeld": "held-out participants never appear in training",
-      "fisNote": "Scored against observer ratings; bootstrap confidence intervals.|Preliminary transcript-only result: Spearman ρ ≈ .60.",
+      "fisNote": "Scored against observer ratings; bootstrap confidence intervals.|Transcript-only primary analysis: Spearman ρ = .61 [.56, .66].",
       "ladAlt": "Four-step design: diagnosis, human reference, intervention, body-based expression, all measured against a retest noise floor.",
       "lad0": "Diagnosis",
       "ladS0": "control ladder",
@@ -957,7 +959,23 @@
       "ladS3": "intensity-matched|invariance test",
       "ladBase": "retest noise floor from repeated calls: the yardstick for every step",
       "ladNote": "design only; no results are shown"
-    }
+    },
+    "more": "Details",
+    "back": "Engineering",
+    "index": [
+      {
+        "label": "Languages",
+        "text": "Python · R · TypeScript · SQL · MATLAB"
+      },
+      {
+        "label": "Methods",
+        "text": "ML evaluation · statistical auditing · nested cross-validation · agent verification · test–retest reliability"
+      },
+      {
+        "label": "Infrastructure",
+        "text": "Git/GitHub · GitHub Actions · testthat · renv · pkgdown · OpenSpec"
+      }
+    ]
   },
   "affil": {
     "label": "Academic & professional affiliations",

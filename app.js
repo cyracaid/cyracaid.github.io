@@ -394,43 +394,59 @@ function renderHome() {
   };
 
   const eg = d.engineering;
+  const engSlot = (it) => it.metric ? `${it.metric} ${it.metricLabel}` : (it.outcome || '');
   const engineering = !eg ? '' : `
-    <div class="section-lg" id="engineering">
-      ${header(s.engineering, true)}
-      <p class="eng-intro">${eg.intro}</p>
-      <div class="eng-layout">
-        <aside class="eng-aside" aria-label="${attr(s.engineering)}">
-          <ol class="eng-index">${eg.items.map((it, i) =>
-            `<li><a href="#eng-${i}" data-eng-jump="eng-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${it.title}</a></li>`).join('')}</ol>
-          <p class="eng-aside__links"><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a><a href="assets/CV_Cai_Dong.pdf?v=20261113" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></p>
-        </aside>
-        <div class="selected-list eng-list">
+    <div class="section-lg eng-root" id="engineering">
+      <div class="eng-overview">
+        ${header(s.engineering, true)}
+        <p class="eng-intro">${eg.intro}</p>
+        <div class="eng-grid">
           ${eg.items.map((it, i) => `
-          <article class="sel-item eng-item" id="eng-${i}">
-            <div class="eng-head">
-              <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
-              <h3 class="sel-title">${it.title}</h3>
-              <p class="sel-blurb">${it.blurb}</p>
-              ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
-            </div>
-            <div class="eng-body">
-              <div class="eng-media">
-                ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
-                  <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
-                ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((sh) => `
-                  <figure class="eng-fig eng-shot"><a href="${attr(sh.src)}" target="_blank" rel="noopener"><img src="${attr(sh.src)}" width="${sh.w}" height="${sh.h}" loading="lazy" alt="${attr(sh.alt)}"></a><figcaption>${sh.cap}</figcaption></figure>`).join('')}</div>` : ''}
-              </div>
-              <div class="eng-text">
-                <dl class="eng-dl">
-                  ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
-                </dl>
-                ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
-                  `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
-              </div>
-            </div>
-          </article>`).join('')}
+          <a class="eng-card" href="#engineering/${i}" data-eng-card="${i}">
+            <div class="eng-card__vis">${it.charts && it.charts.length ? chartSvg(it.charts[0].kind, eg.chartLabels) : ''}</div>
+            <div class="eng-card__meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
+            <h3 class="eng-card__title">${it.title}</h3>
+            <p class="eng-card__blurb">${it.blurb}</p>
+            <p class="eng-card__stack">${it.stack}</p>
+            ${engSlot(it) ? `<p class="eng-card__out">${engSlot(it)}</p>` : ''}
+            <span class="eng-card__more">${eg.more} →</span>
+          </a>`).join('')}
         </div>
+        <dl class="eng-tools">
+          ${eg.index.map((r) => `<dt>${r.label}</dt><dd>${r.text}</dd>`).join('')}
+          <dt>Links</dt><dd><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a> <a href="${attr(cvLink)}" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></dd>
+        </dl>
       </div>
+      ${eg.items.map((it, i) => `
+      <div class="eng-detail" hidden>
+        <nav class="eng-switch" aria-label="${attr(s.engineering)}">
+          <a class="eng-switch__back" href="#engineering">← ${eg.back}</a>
+          ${eg.items.map((o, j) => `<a href="#engineering/${j}"${j === i ? ' aria-current="page"' : ''}>${o.title}</a>`).join('')}
+        </nav>
+        <article class="sel-item eng-item" id="eng-${i}">
+          <div class="eng-head">
+            <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
+            <h3 class="sel-title">${it.title}</h3>
+            <p class="sel-blurb">${it.blurb}</p>
+            ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
+          </div>
+          <div class="eng-body">
+            <div class="eng-media">
+              ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
+                <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
+              ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((sh) => `
+                <figure class="eng-fig eng-shot"><a href="${attr(sh.src)}" target="_blank" rel="noopener"><img src="${attr(sh.src)}" width="${sh.w}" height="${sh.h}" loading="lazy" alt="${attr(sh.alt)}"></a><figcaption>${sh.cap}</figcaption></figure>`).join('')}</div>` : ''}
+            </div>
+            <div class="eng-text">
+              <dl class="eng-dl">
+                ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+              </dl>
+              ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
+                `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
+            </div>
+          </div>
+        </article>
+      </div>`).join('')}
     </div>`;
 
   const experience = `
@@ -599,7 +615,7 @@ function renderHome() {
 
   $('#resume').innerHTML =
     panel('research', resIndex + '<div class="res-main">' + research + selected + experience + affilHtml + honors + '</div>') +
-    panel('engineering', engineering + skills) +
+    panel('engineering', engineering) +
     panel('publications', publications + repos) +
     panel('personal', personal) +
     panel('updates', news, d.updates);
@@ -722,6 +738,15 @@ function syncPanel(id) {
   if (target) { target.scrollTop = 0; const c = target.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); }
   else if (lastTrigger) { lastTrigger.focus({ preventScroll: true }); lastTrigger = null; }
 }
+// Engineering: overview grid, or one project's detail (#engineering/N).
+function engView(n) {
+  const root = document.querySelector('#panel-engineering .eng-root'); if (!root) return;
+  const details = root.querySelectorAll('.eng-detail');
+  const k = n != null && n >= 0 && n < details.length ? n : null;
+  root.querySelector('.eng-overview').hidden = k != null;
+  details.forEach((el, i) => { el.hidden = i !== k; });
+  const p = document.getElementById('panel-engineering'); if (p) p.scrollTop = 0;
+}
 function closePanel() {
   history.pushState(null, '', location.pathname + location.search);
   handleRoute({ scroll: false });
@@ -799,6 +824,7 @@ function handleRoute({ scroll = true } = {}) {
     hash = '';
   }
   const m = hash.match(/^#\/project\/([\w-]+)$/);
+  const em = hash.match(/^#engineering\/(\d+)$/);
 
   if (m && renderProjectPage(m[1])) {
     document.body.classList.add('project-view');
@@ -817,9 +843,10 @@ function handleRoute({ scroll = true } = {}) {
   const wasProject = document.body.classList.contains('project-view');
   document.body.classList.remove('project-view');
   $('#view-project').innerHTML = '';
-  syncPanel(hash === '#experience' ? 'research' : hash.slice(1));
+  syncPanel(em ? 'engineering' : hash === '#experience' ? 'research' : hash.slice(1));
+  engView(em ? +em[1] : null);
   // The Engineering drawer gets its own tab title, so the link reads as an engineering profile.
-  document.title = (hash === '#engineering' && state.data.meta.titleEngineering) || state.data.meta.title;
+  document.title = ((hash === '#engineering' || em) && state.data.meta.titleEngineering) || state.data.meta.title;
   // Back from a project page lands in the Publications panel where it was left.
   if (wasProject && hash === '#publications' && pubScroll != null) {
     const pp = document.getElementById('panel-publications');
