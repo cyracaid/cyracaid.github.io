@@ -154,8 +154,8 @@ function renderChrome() {
     if (d.nav[key]) a.textContent = d.nav[key];
     if (key === 'writing') a.href = '/writing/?lang=' + state.lang;
   });
-  $('#sb-name').textContent = d.profile.name;
-  $('#sb-alt').textContent = d.profile.alt;
+  const sbName = $('#sb-name'); if (sbName) sbName.textContent = d.profile.name;
+  const sbAlt = $('#sb-alt'); if (sbAlt) sbAlt.textContent = d.profile.alt;
   makeNameListenable(d);
   const sbAffil = $('#sb-affil'); if (sbAffil) sbAffil.textContent = d.profile.affiliation;
   renderHero(d.hero);
