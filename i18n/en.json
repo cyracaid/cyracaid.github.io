@@ -47,9 +47,10 @@
     "publications": "Publications & Presentations",
     "skills": "Methods, Tools & Languages",
     "repos": "GitHub Repositories",
-    "beyond": "Beyond Research",
+    "beyond": "Small things",
     "engineering": "Engineering & AI R&amp;D",
-    "methods": "Methods & tools"
+    "methods": "Methods & tools",
+    "honors": "Honors & training"
   },
   "research": {
     "title": "Research Overview",
@@ -450,8 +451,8 @@
   ],
   "repos": "Explore projects → <a href=\"https://github.com/cyracaid\" target=\"_blank\">github.com/cyracaid</a>",
   "footer": {
-    "heading": "Let's Connect",
-    "text": "Thanks for stopping by 🦦<br/>Got a research idea, a weird question, a collab, or a coffee chat in mind? My inbox is open 🧚‍♀️",
+    "heading": "Thanks for stopping by 🦦",
+    "text": "A research idea, a weird question, a coffee chat: my inbox is open.",
     "tagline": "",
     "copy": "© 2026 Cai (“Cyra”) Dong"
   },
@@ -711,13 +712,16 @@
   ],
   "personal": {
     "photos": "Photographs",
-    "cat": "Guagua",
+    "cat": "Guagua’s corner",
     "detour": {
       "kicker": "Personal · Archive",
       "title": "Before the detour",
       "body": "I was admitted to the Photography program at the Communication University of China, but for various reasons I chose to study abroad instead. This is the portfolio I made back then (that was my state of mind as a teenager, not now).",
       "caption": "Photography portfolio · Communication University of China",
       "link": "Original on Bilibili"
+    },
+    "now": {
+      "kicker": "Currently · December 2026"
     }
   },
   "pubUi": {
@@ -739,7 +743,8 @@
       "contribution": "My contribution",
       "stack": "Stack",
       "status": "Status",
-      "evidence": "Evidence"
+      "evidence": "Evidence",
+      "data": "Data"
     },
     "items": [
       {
@@ -825,11 +830,11 @@
         ],
         "shots": [
           {
-            "src": "assets/sciforge-collab-board.jpg?v=2",
-            "w": 880,
-            "h": 700,
+            "src": "assets/sciforge-collab-board.jpg?v=4",
+            "w": 1700,
+            "h": 556,
             "alt": "SciForge collaboration board with task columns and a task drawer",
-            "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Screenshot from the public SciForge documentation, recolored to match this site."
+            "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Demo project with sample data, recolored to match this site."
           }
         ]
       },
@@ -867,7 +872,8 @@
             "kind": "auc",
             "cap": "The same confidence flag ranks validity sinks well (0.966) and the raw timestamps a reviewer opens barely above chance (0.569)."
           }
-        ]
+        ],
+        "data": "Public code and synthetic benchmarks only. The lab’s sleep-diary records are IRB-protected: they were never committed or shared, even de-identified, and only fitted aggregates are published."
       },
       {
         "kind": "LLM evaluation",

@@ -47,9 +47,10 @@
     "publications": "发表与展示",
     "skills": "方法、工具与语言",
     "repos": "GitHub 仓库",
-    "beyond": "研究之外",
+    "beyond": "零碎的小事",
     "engineering": "工程与 AI 研发",
-    "methods": "方法与工具"
+    "methods": "方法与工具",
+    "honors": "荣誉与培训"
   },
   "research": {
     "title": "研究总览",
@@ -450,8 +451,8 @@
   ],
   "repos": "探索项目 → <a href=\"https://github.com/cyracaid\" target=\"_blank\">github.com/cyracaid</a>",
   "footer": {
-    "heading": "联系我",
-    "text": "谢谢路过 🦦<br/>想聊研究、问个怪问题、谈合作，或者约杯咖啡，都欢迎，邮箱一直开着 🧚‍♀️",
+    "heading": "谢谢路过 🦦",
+    "text": "研究想法、怪问题、咖啡聊天，邮箱一直开着。",
     "tagline": "",
     "copy": "© 2026 Cai (“Cyra”) Dong"
   },
@@ -711,13 +712,16 @@
   ],
   "personal": {
     "photos": "照片",
-    "cat": "瓜瓜",
+    "cat": "瓜瓜的角落",
     "detour": {
       "kicker": "个人 · 档案",
       "title": "绕路之前",
       "body": "我曾被中国传媒大学摄影系录取，但出于种种原因，最后选择了出国读书。这是我当时做的作品集（那是我作为 teenager 时的心境，不是现在）。",
       "caption": "摄影作品集 · 中国传媒大学",
       "link": "Bilibili 原视频"
+    },
+    "now": {
+      "kicker": "此刻 · 2026 年 12 月"
     }
   },
   "pubUi": {
@@ -739,7 +743,8 @@
       "contribution": "我的贡献",
       "stack": "技术栈",
       "status": "状态",
-      "evidence": "证据"
+      "evidence": "证据",
+      "data": "数据"
     },
     "items": [
       {
@@ -825,11 +830,11 @@
         ],
         "shots": [
           {
-            "src": "assets/sciforge-collab-board.jpg?v=2",
-            "w": 880,
-            "h": 700,
+            "src": "assets/sciforge-collab-board.jpg?v=4",
+            "w": 1700,
+            "h": 556,
             "alt": "SciForge 协作看板，含任务列和任务抽屉",
-            "cap": "SciForge 的协作看板：需求变成任务卡，被认领、交付并复核。截图来自 SciForge 公开文档，已调色以配合本站。"
+            "cap": "SciForge 的协作看板：需求变成任务卡，被认领、交付并复核。演示项目与示例数据，已调色以配合本站。"
           }
         ]
       },
@@ -867,7 +872,8 @@
             "kind": "auc",
             "cap": "同一个置信度标记对有效性汇点排序很好（0.966），对复核者实际打开的原始时间戳则几乎只比随机好一点（0.569）。"
           }
-        ]
+        ],
+        "data": "公开的只有代码和合成基准。实验室的睡眠日记记录受 IRB 保护：从未提交或共享，即使去标识化也没有，对外只发布拟合后的汇总结果。"
       },
       {
         "kind": "LLM 评估",

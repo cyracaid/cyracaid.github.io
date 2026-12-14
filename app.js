@@ -408,9 +408,9 @@ function renderHome() {
           ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
             <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
           ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((s) => `
-            <figure class="eng-fig eng-shot"><img src="${attr(s.src)}" width="${s.w}" height="${s.h}" loading="lazy" alt="${attr(s.alt)}"><figcaption>${s.cap}</figcaption></figure>`).join('')}</div>` : ''}
+            <figure class="eng-fig eng-shot"><a href="${attr(s.src)}" target="_blank" rel="noopener"><img src="${attr(s.src)}" width="${s.w}" height="${s.h}" loading="lazy" alt="${attr(s.alt)}"></a><figcaption>${s.cap}</figcaption></figure>`).join('')}</div>` : ''}
           <dl class="eng-dl">
-            ${['problem', 'contribution', 'stack', 'evidence', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+            ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
           </dl>
           ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
             `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
@@ -485,12 +485,18 @@ function renderHome() {
       }).join('')}
     </div>`;
 
-  const SKILL_IDX = [4, 5, 6]; // Methods, Tools, Languages; the rest is "Beyond Research"
+  const BEYOND_IDX = [2, 3, 7]; // good deeds, clubs, side quests stay personal
+  const HONOR_IDX = [0, 1, 8]; // gold stars, field trips, certificate move to Research
   const grid = (items) => `<div class="honors-grid">${items.map((h) => `<div class="honor-item">${h}</div>`).join('')}</div>`;
   const beyond = `
     <div class="section" id="beyond">
       ${header(s.beyond)}
-      ${grid(d.skills.filter((_, i) => !SKILL_IDX.includes(i)))}
+      ${grid(d.skills.filter((_, i) => BEYOND_IDX.includes(i)))}
+    </div>`;
+  const honors = `
+    <div class="section" id="honors">
+      ${header(s.honors)}
+      ${grid(d.skills.filter((_, i) => HONOR_IDX.includes(i)))}
     </div>`;
   const skills = `
     <div class="section" id="skills">
@@ -518,13 +524,9 @@ function renderHome() {
   const photos = PHOTOS.map(([n]) => `assets/${n}.jpg`);
   const personal = `
     <div class="section" id="personal">
-      <p class="personal-bio">${d.profile.bio}</p>
-      <div class="sidebar-tags">${d.profile.tags.map((t) => `<span class="${attr(t.cls)}">${t.text}</span>`).join('')}</div>
-      ${header(d.personal.photos)}
-      <div class="gallery">${PHOTOS.map(([n, h], i) =>
-        `<img src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
-      ${header(d.personal.cat)}
-      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div>
+      <p class="pers-sub">${d.profile.tags.map((t) => t.text).join(' · ')}</p>
+      <div class="gallery gallery--zine">${PHOTOS.map(([n, h], i) =>
+        `<img class="g${i}" src="assets/gallery/${attr(n)}.webp" width="700" height="${h}" alt="" loading="lazy" decoding="async" data-lightbox="${i}">`).join('')}</div>
       <div class="detour">
         <div class="detour__kicker">${d.personal.detour.kicker}</div>
         <h3 class="detour__title">${d.personal.detour.title}</h3>
@@ -545,6 +547,13 @@ function renderHome() {
           <span class="detour__go">${d.personal.detour.link} <span class="hero__arrow">↗</span></span>
         </a>
       </div>
+      ${header(d.personal.cat)}
+      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div>
+      <div class="now">
+        <div class="detour__kicker">${d.personal.now.kicker}</div>
+        <p class="now__text">${d.profile.bio}</p>
+      </div>
+      ${beyond}
       <footer class="site-footer" id="site-footer"></footer>
     </div>`;
 
@@ -564,10 +573,10 @@ function renderHome() {
   };
 
   $('#resume').innerHTML =
-    panel('research', research + selected + experience + affilHtml) +
+    panel('research', research + selected + experience + affilHtml + honors) +
     panel('engineering', engineering + skills) +
     panel('publications', publications + repos) +
-    panel('personal', personal + beyond) +
+    panel('personal', personal) +
     panel('updates', news, d.updates);
   window.__photos = photos;
 }

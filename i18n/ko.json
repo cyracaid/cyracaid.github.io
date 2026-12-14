@@ -47,9 +47,10 @@
     "publications": "출판 및 발표",
     "skills": "방법, 도구, 언어",
     "repos": "GitHub 저장소",
-    "beyond": "연구 너머",
+    "beyond": "소소한 것들",
     "engineering": "엔지니어링 & AI R&amp;D",
-    "methods": "방법과 도구"
+    "methods": "방법과 도구",
+    "honors": "수상과 연수"
   },
   "research": {
     "title": "연구 개요",
@@ -450,8 +451,8 @@
   ],
   "repos": "프로젝트 보기 → <a href=\"https://github.com/cyracaid\" target=\"_blank\">github.com/cyracaid</a>",
   "footer": {
-    "heading": "연락하기",
-    "text": "들러줘서 고마워요 🦦<br/>연구 얘기, 엉뚱한 질문, 협업, 커피챗 뭐든 좋아요. 편하게 메일 주세요 🧚‍♀️",
+    "heading": "들러줘서 고마워요 🦦",
+    "text": "연구 아이디어, 엉뚱한 질문, 커피챗, 메일함은 열려 있어요.",
     "tagline": "",
     "copy": "© 2026 Cai (“Cyra”) Dong"
   },
@@ -711,13 +712,16 @@
   ],
   "personal": {
     "photos": "사진",
-    "cat": "Guagua",
+    "cat": "과과의 코너",
     "detour": {
       "kicker": "개인 · 아카이브",
       "title": "돌아가기 전에",
       "body": "중국전매대학교 사진학과에 합격했지만, 여러 사정으로 유학을 택했습니다. 그때 만든 포트폴리오입니다 (십 대였던 제 마음 상태였고, 지금은 아니에요).",
       "caption": "사진 포트폴리오 · 중국전매대학교",
       "link": "Bilibili 원본"
+    },
+    "now": {
+      "kicker": "지금 · 2026년 12월"
     }
   },
   "pubUi": {
@@ -739,7 +743,8 @@
       "contribution": "내 기여",
       "stack": "기술 스택",
       "status": "상태",
-      "evidence": "근거"
+      "evidence": "근거",
+      "data": "데이터"
     },
     "items": [
       {
@@ -825,11 +830,11 @@
         ],
         "shots": [
           {
-            "src": "assets/sciforge-collab-board.jpg?v=2",
-            "w": 880,
-            "h": 700,
+            "src": "assets/sciforge-collab-board.jpg?v=4",
+            "w": 1700,
+            "h": 556,
             "alt": "작업 열과 작업 서랍이 있는 SciForge 협업 보드",
-            "cap": "SciForge 협업 보드: 요구사항이 작업 카드가 되어 맡고, 전달하고, 검토됩니다. SciForge 공개 문서의 스크린샷이며, 이 사이트에 맞게 색을 조정했습니다."
+            "cap": "SciForge 협업 보드: 요구사항이 작업 카드가 되어 맡고, 전달하고, 검토됩니다. 샘플 데이터의 데모 프로젝트이며, 이 사이트에 맞게 색을 조정했습니다."
           }
         ]
       },
@@ -867,7 +872,8 @@
             "kind": "auc",
             "cap": "같은 신뢰도 플래그는 유효성 싱크는 잘 가려내지만(0.966), 검토자가 여는 원시 타임스탬프에서는 우연 수준을 겨우 넘습니다(0.569)."
           }
-        ]
+        ],
+        "data": "공개된 것은 코드와 합성 벤치마크뿐입니다. 연구실의 수면일기 기록은 IRB 보호 대상으로, 비식별화하더라도 커밋하거나 공유한 적이 없고 적합된 집계 결과만 공개합니다."
       },
       {
         "kind": "LLM 평가",
