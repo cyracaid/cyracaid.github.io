@@ -398,23 +398,38 @@ function renderHome() {
     <div class="section-lg" id="engineering">
       ${header(s.engineering, true)}
       <p class="eng-intro">${eg.intro}</p>
-      <div class="selected-list eng-list">
-        ${eg.items.map((it, i) => `
-        <article class="sel-item eng-item">
-          <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
-          <h3 class="sel-title">${it.title}</h3>
-          <p class="sel-blurb">${it.blurb}</p>
-          ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
-          ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
-            <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
-          ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((s) => `
-            <figure class="eng-fig eng-shot"><a href="${attr(s.src)}" target="_blank" rel="noopener"><img src="${attr(s.src)}" width="${s.w}" height="${s.h}" loading="lazy" alt="${attr(s.alt)}"></a><figcaption>${s.cap}</figcaption></figure>`).join('')}</div>` : ''}
-          <dl class="eng-dl">
-            ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
-          </dl>
-          ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
-            `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
-        </article>`).join('')}
+      <div class="eng-layout">
+        <aside class="eng-aside" aria-label="${attr(s.engineering)}">
+          <ol class="eng-index">${eg.items.map((it, i) =>
+            `<li><a href="#eng-${i}" data-eng-jump="eng-${i}"><span>${String(i + 1).padStart(2, '0')}</span>${it.title}</a></li>`).join('')}</ol>
+          <p class="eng-aside__links"><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a><a href="assets/CV_Cai_Dong.pdf?v=20261113" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></p>
+        </aside>
+        <div class="selected-list eng-list">
+          ${eg.items.map((it, i) => `
+          <article class="sel-item eng-item" id="eng-${i}">
+            <div class="eng-head">
+              <div class="sel-meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
+              <h3 class="sel-title">${it.title}</h3>
+              <p class="sel-blurb">${it.blurb}</p>
+              ${it.metric ? `<p class="eng-metric"><span class="eng-metric__n">${it.metric}</span> <span class="eng-metric__l">${it.metricLabel}</span></p>` : ''}
+            </div>
+            <div class="eng-body">
+              <div class="eng-media">
+                ${it.charts && it.charts.length ? `<div class="eng-figs">${it.charts.map((c) => `
+                  <figure class="eng-fig">${chartSvg(c.kind, eg.chartLabels)}<figcaption>${c.cap}</figcaption></figure>`).join('')}</div>` : ''}
+                ${it.shots && it.shots.length ? `<div class="eng-figs">${it.shots.map((sh) => `
+                  <figure class="eng-fig eng-shot"><a href="${attr(sh.src)}" target="_blank" rel="noopener"><img src="${attr(sh.src)}" width="${sh.w}" height="${sh.h}" loading="lazy" alt="${attr(sh.alt)}"></a><figcaption>${sh.cap}</figcaption></figure>`).join('')}</div>` : ''}
+              </div>
+              <div class="eng-text">
+                <dl class="eng-dl">
+                  ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+                </dl>
+                ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
+                  `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
+              </div>
+            </div>
+          </article>`).join('')}
+        </div>
       </div>
     </div>`;
 
@@ -563,7 +578,7 @@ function renderHome() {
     const it = plainTitle ? { title: plainTitle } : (d.index.find((x) => x.id === id) || { title: '' });
     const n = plainTitle ? '' : String(d.index.indexOf(it) + 1).padStart(2, '0');
     return `
-    <section class="panel" id="panel-${id}" role="dialog" aria-modal="true" aria-label="${attr(it.title)}" hidden>
+    <section class="panel${['engineering', 'personal', 'research', 'publications'].includes(id) ? ' panel--wide' : ''}" id="panel-${id}" role="dialog" aria-modal="true" aria-label="${attr(it.title)}" hidden>
       <div class="panel__bar">
         <span class="panel__title">${n ? `<span class="panel__no">${n}</span> ` : ''}${it.title}</span>
         <button type="button" class="panel__close" data-close aria-label="${attr(d.a11y.close)}">${d.a11y.close} ×</button>
@@ -572,8 +587,13 @@ function renderHome() {
     </section>`;
   };
 
+  const resNav = [['research', s.research], sel ? ['selected', sel.label] : null, ['experience', s.experience],
+    af ? ['affiliations', s.affiliations || af.label] : null, ['honors', s.honors]].filter(Boolean);
+  const resIndex = `<nav class="res-index" aria-label="${attr(s.research)}"><ol>${resNav.map(([id, label], i) =>
+    `<li><a href="#${id}" data-eng-jump="${id}"><span>${String(i + 1).padStart(2, '0')}</span>${label}</a></li>`).join('')}</ol></nav>`;
+
   $('#resume').innerHTML =
-    panel('research', research + selected + experience + affilHtml + honors) +
+    panel('research', resIndex + '<div class="res-main">' + research + selected + experience + affilHtml + honors + '</div>') +
     panel('engineering', engineering + skills) +
     panel('publications', publications + repos) +
     panel('personal', personal) +
@@ -1017,6 +1037,9 @@ document.addEventListener('click', (e) => {
   const row = e.target.closest('[data-panel]');
   if (row) { lastTrigger = row; }
   if (e.target.closest('[data-close]')) { closePanel(); return; }
+
+  const jump = e.target.closest('[data-eng-jump]');
+  if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.engJump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
 
   const chip = e.target.closest('.pub-chip');
   if (chip) {
