@@ -1801,3 +1801,16 @@ body.project-view .top-nav { display: flex; }
     .eng-dl { grid-template-columns: 1fr; gap: 2px 0; }
     .eng-dl dd { margin-bottom: 10px; }
   }
+
+
+  /* ========== Home: affiliations index ========== */
+  .affil { padding: 4px 2px 36px; max-width: 760px; }
+  .affil__edu { font-size: 14.5px; line-height: 1.7; color: var(--text); margin: 0 0 26px; max-width: 60ch; }
+  .affil__label, .affil__langs span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .affil__rows { list-style: none; margin: 10px 0 0; padding: 0; border-top: 0.5px solid var(--rule); }
+  .affil__rows li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 0.5px solid var(--rule); font-size: 14px; }
+  .affil__org { color: var(--text); }
+  .affil__role { color: var(--text-secondary); font-style: italic; text-align: right; }
+  .affil__langs { margin: 18px 0 0; font-size: 13.5px; color: var(--text-secondary); }
+  .affil__langs span { margin-right: 10px; }
+  .affil__cv { display: inline-block; margin-top: 18px; font-size: 13.5px; }

@@ -185,6 +185,13 @@ function renderHero(h) {
       { id: 'writing', href: '/writing/?lang=' + state.lang, title: w.title, desc: w.desc });
     return rows;
   };
+  const af = state.data.affil;
+  set('#affil', !af ? '' : `
+    <p class="affil__edu">${af.edu}</p>
+    <div class="affil__label">${af.label}</div>
+    <ul class="affil__rows">${af.rows.map((r) => `<li><span class="affil__org">${r.org}</span><span class="affil__role">${r.role}</span></li>`).join('')}</ul>
+    <p class="affil__langs"><span>${af.langLabel}</span> ${af.langs}</p>
+    <a class="affil__cv" href="${attr(h.links.find((l) => /CV|简历|이력/.test(l.text)).href)}" target="_blank" rel="noopener">${af.cv}</a>`);
   set('#index', indexRows().map((it, i) =>
     `<a class="index__row" href="${it.href ? attr(it.href) : '#' + attr(it.id)}"` +
     (it.href ? '' : ` data-panel="${attr(it.id)}"`) + `>` +
@@ -354,8 +361,8 @@ function renderHome() {
     </div>`;
   const skills = `
     <div class="section" id="skills">
-      ${header(s.skills)}
-      ${grid(d.skills.filter((_, i) => SKILL_IDX.includes(i)))}
+      ${header(s.methods || s.skills)}
+      ${grid(d.skills.filter((_, i) => i === 4 || i === 5))}
     </div>`;
 
   const repos = `
@@ -425,10 +432,9 @@ function renderHome() {
 
   $('#resume').innerHTML =
     panel('research', research + selected + experience) +
-    panel('engineering', engineering) +
-    panel('background', education + beyond + skills) +
+    panel('engineering', engineering + skills) +
     panel('publications', publications + repos) +
-    panel('personal', personal) +
+    panel('personal', personal + beyond) +
     panel('updates', news, d.updates);
   window.__photos = photos;
 }
@@ -602,7 +608,12 @@ function lbHide() { $('#lightbox').hidden = true; document.body.classList.remove
 let pubScroll = null;   // Publications panel scroll position, restored on Back
 
 function handleRoute({ scroll = true } = {}) {
-  const hash = location.hash || '';
+  let hash = location.hash || '';
+  // Background was folded into the home page, Engineering and Personal.
+  if (hash === '#background' || hash === '#education') {
+    history.replaceState(null, '', location.pathname + location.search);
+    hash = '';
+  }
   const m = hash.match(/^#\/project\/([\w-]+)$/);
 
   if (m && renderProjectPage(m[1])) {

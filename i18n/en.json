@@ -47,7 +47,8 @@
     "skills": "Methods, Tools & Languages",
     "repos": "GitHub Repositories",
     "beyond": "Beyond Research",
-    "engineering": "Engineering & AI R&amp;D"
+    "engineering": "Engineering & AI R&amp;D",
+    "methods": "Methods & tools"
   },
   "research": {
     "title": "Research Overview",
@@ -697,11 +698,6 @@
       "desc": "Machine learning, scientific agents & evaluation"
     },
     {
-      "id": "background",
-      "title": "Background",
-      "desc": "Education, work & community"
-    },
-    {
       "id": "publications",
       "title": "Publications",
       "desc": "Papers, posters & projects"
@@ -815,5 +811,38 @@
         "links": []
       }
     ]
+  },
+  "affil": {
+    "label": "Academic & professional affiliations",
+    "edu": "B.A. in Philosophy, Yonsei University — interdisciplinary major in Cognitive Science, minor in Applied Statistics. Expected June 2027.",
+    "rows": [
+      {
+        "org": "Yonsei University",
+        "role": "Education"
+      },
+      {
+        "org": "Stanford",
+        "role": "Research"
+      },
+      {
+        "org": "Penn Medicine",
+        "role": "Research"
+      },
+      {
+        "org": "WashU",
+        "role": "Research & Exchange"
+      },
+      {
+        "org": "MGH IHP",
+        "role": "Education"
+      },
+      {
+        "org": "AI R&amp;D · Macrowing",
+        "role": "Industry"
+      }
+    ],
+    "langLabel": "Languages",
+    "langs": "Mandarin (native) · English (IELTS 8.0) · Korean (TOPIK 6) · Japanese (JLPT N2)",
+    "cv": "Full academic and professional history → CV"
   }
 }

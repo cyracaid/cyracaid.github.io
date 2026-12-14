@@ -47,7 +47,8 @@
     "skills": "방법, 도구, 언어",
     "repos": "GitHub 저장소",
     "beyond": "연구 너머",
-    "engineering": "엔지니어링 & AI R&amp;D"
+    "engineering": "엔지니어링 & AI R&amp;D",
+    "methods": "방법과 도구"
   },
   "research": {
     "title": "연구 개요",
@@ -697,11 +698,6 @@
       "desc": "머신러닝, 과학 에이전트, 평가"
     },
     {
-      "id": "background",
-      "title": "배경",
-      "desc": "학력, 직장, 공동체"
-    },
-    {
       "id": "publications",
       "title": "발표",
       "desc": "논문, 포스터, 프로젝트"
@@ -815,5 +811,38 @@
         "links": []
       }
     ]
+  },
+  "affil": {
+    "label": "학술·직업 소속",
+    "edu": "연세대학교 철학 학사 — 인지과학 연계전공, 응용통계 부전공. 2027년 6월 졸업 예정.",
+    "rows": [
+      {
+        "org": "연세대학교",
+        "role": "학업"
+      },
+      {
+        "org": "스탠퍼드",
+        "role": "연구"
+      },
+      {
+        "org": "펜 메디신",
+        "role": "연구"
+      },
+      {
+        "org": "워싱턴대 세인트루이스",
+        "role": "연구·교환"
+      },
+      {
+        "org": "MGH IHP",
+        "role": "학업"
+      },
+      {
+        "org": "AI R&amp;D · Macrowing",
+        "role": "산업"
+      }
+    ],
+    "langLabel": "언어",
+    "langs": "중국어(모국어) · 영어(IELTS 8.0) · 한국어(TOPIK 6) · 일본어(JLPT N2)",
+    "cv": "전체 학술·직업 이력 → CV"
   }
 }
