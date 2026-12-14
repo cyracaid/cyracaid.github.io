@@ -65,9 +65,23 @@ function merge(base, over) {
   return over === undefined || over === null || over === '' ? base : over;
 }
 
+// A dropped connection or a request that lands mid-deploy fails once and works a moment later.
+async function fetchRetry(url, tries = 3) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (res.ok || res.status < 500) return res;
+      last = new Error(`${url} → HTTP ${res.status}`);
+    } catch (err) { last = err; }
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, 700 * (i + 1)));
+  }
+  throw last;
+}
+
 async function loadLang(code) {
   if (state.cache[code]) return state.cache[code];
-  const res = await fetch(`i18n/${code}.json`, { cache: 'no-cache' });
+  const res = await fetchRetry(`i18n/${code}.json`);
   if (!res.ok) throw new Error(`i18n/${code}.json → HTTP ${res.status}`);
   const json = await res.json();
   state.cache[code] = json;
@@ -1129,7 +1143,7 @@ document.addEventListener('keydown', (e) => {
 
 (async function boot() {
   try {
-    state.langs = await (await fetch('i18n/langs.json', { cache: 'no-cache' })).json();
+    state.langs = await (await fetchRetry('i18n/langs.json')).json();
     state.base = await loadLang(DEFAULT_LANG);
     initDraggableCat();
     await setLang(resolveLang(), { push: true });
@@ -1139,6 +1153,7 @@ document.addEventListener('keydown', (e) => {
       `<div class="boot-error"><strong>Content failed to load.</strong><br>` +
       `The <code>i18n/</code> files could not be fetched (${attr(err.message)}).<br><br>` +
       `If you opened this file directly from disk, run a local server instead — ` +
-      `<code>python3 -m http.server</code> — or view it on GitHub Pages.</div>`;
+      `<code>python3 -m http.server</code> — or view it on GitHub Pages.<br><br>` +
+      `<a href="" onclick="location.reload();return false">Reload</a></div>`;
   }
 })();
