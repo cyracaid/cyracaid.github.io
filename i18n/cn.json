@@ -444,7 +444,7 @@
     "<strong>做点好事</strong>——Artists First 艺术项目志愿者；给百度百科写了 80+ 条临床心理学词条；陪着一位农村低收入家庭的学生一路考上大学（2021–2025）。",
     "<strong>社团</strong>——AYUI（免疫学！2026 届）、一个边读书边品酒的读书会，还有一个名字不方便印出来的诗社（똥동아리）💩。",
     "<strong>方法</strong>——硬核工具箱：GLMM/HLM、NLP、元分析、EMA、多模态分析、fNIRS、fMRI 质量控制、瞳孔测量预处理。",
-    "<strong>工具</strong>——Python、TypeScript、R、SQL、MATLAB；Git/GitHub、GitHub Actions、testthat、renv、pkgdown、OpenSpec；做实验用 PsychoPy，以及数量夸张的终端标签页。",
+    "<strong>工具</strong>——Python、TypeScript、R、MATLAB；Git/GitHub、GitHub Actions、testthat、renv、pkgdown、OpenSpec；做实验用 PsychoPy，以及数量夸张的终端标签页。",
     "<strong>语言</strong>——四种语言，一个大脑：中文（母语）、英语（IELTS 8.0）、韩语（TOPIK 6）、日语（JLPT N2）。",
     "<strong>支线任务</strong>——在首尔一家诊所做韩英医疗口译；顺便教韩语和中文。",
     "<strong>证书</strong>——Autism and Neurodiversity in the Childcare Setting（UBC CIRCA）。"
@@ -966,15 +966,19 @@
     "index": [
       {
         "label": "语言",
-        "text": "Python · R · TypeScript · SQL · MATLAB"
+        "text": "Python · R · TypeScript · MATLAB"
       },
       {
-        "label": "方法",
-        "text": "机器学习评估 · 统计审计 · 嵌套交叉验证 · 智能体验证 · 重测信度"
+        "label": "机器学习与统计",
+        "text": "机器学习评估 · 嵌套交叉验证 · 重测信度 · 智能体验证"
+      },
+      {
+        "label": "认知科学",
+        "text": "GLMM/HLM · 元分析 · EMA · 多模态分析 · fNIRS · fMRI 质量控制 · 瞳孔测量预处理 · PsychoPy"
       },
       {
         "label": "基础设施",
-        "text": "Git/GitHub · GitHub Actions · testthat · unittest · renv · pkgdown · OpenSpec"
+        "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
       }
     ]
   },
@@ -1001,6 +1005,14 @@
       {
         "org": "MGH 健康职业学院",
         "role": "教育"
+      },
+      {
+        "org": "UBC CIRCA",
+        "role": "证书"
+      },
+      {
+        "org": "AYUI",
+        "role": "社团"
       },
       {
         "org": "AI 研发 · 鸿翼 · 上海人工智能实验室",

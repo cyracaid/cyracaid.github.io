@@ -444,7 +444,7 @@
     "<strong>Good deeds</strong> — art-program volunteer at Artists First; wrote 80+ clinical-psychology entries for Baidu Encyclopedia; cheered a student from a rural, low-income family all the way into university (2021–2025).",
     "<strong>Clubs</strong> — AYUI (immunology!, 2026 cohort), a book-and-wine society, and a poetry club whose name I can't print (똥동아리) 💩.",
     "<strong>Methods</strong> — the nerdy toolbox: GLMM/HLM, NLP, meta-analysis, EMA, multimodal analysis, fNIRS, fMRI quality control, pupillometry preprocessing.",
-    "<strong>Tools</strong> — Python, TypeScript, R, SQL, MATLAB; Git/GitHub, GitHub Actions, testthat, renv, pkgdown, OpenSpec; PsychoPy for experiments, and an unreasonable number of terminal tabs.",
+    "<strong>Tools</strong> — Python, TypeScript, R, MATLAB; Git/GitHub, GitHub Actions, testthat, renv, pkgdown, OpenSpec; PsychoPy for experiments, and an unreasonable number of terminal tabs.",
     "<strong>Languages</strong> — four, one brain: Mandarin (native), English (IELTS 8.0), Korean (TOPIK 6), Japanese (JLPT N2).",
     "<strong>Side quests</strong> — live-interpreting Korean ↔ English at a Seoul clinic; teaching Korean and Chinese on the side.",
     "<strong>Certificate</strong> — Autism and Neurodiversity in the Childcare Setting (UBC CIRCA)."
@@ -966,15 +966,19 @@
     "index": [
       {
         "label": "Languages",
-        "text": "Python · R · TypeScript · SQL · MATLAB"
+        "text": "Python · R · TypeScript · MATLAB"
       },
       {
-        "label": "Methods",
-        "text": "ML evaluation · statistical auditing · nested cross-validation · agent verification · test–retest reliability"
+        "label": "ML & statistics",
+        "text": "ML evaluation · nested cross-validation · test–retest reliability · agent verification"
+      },
+      {
+        "label": "Cognitive science",
+        "text": "GLMM/HLM · meta-analysis · EMA · multimodal analysis · fNIRS · fMRI quality control · pupillometry preprocessing · PsychoPy"
       },
       {
         "label": "Infrastructure",
-        "text": "Git/GitHub · GitHub Actions · testthat · unittest · renv · pkgdown · OpenSpec"
+        "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
       }
     ]
   },
@@ -1001,6 +1005,14 @@
       {
         "org": "MGH IHP",
         "role": "Education"
+      },
+      {
+        "org": "UBC CIRCA",
+        "role": "Certificate"
+      },
+      {
+        "org": "AYUI",
+        "role": "Club"
       },
       {
         "org": "AI R&amp;D · Macrowing · Shanghai AI Lab",
