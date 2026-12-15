@@ -747,7 +747,9 @@
       "stack": "Stack",
       "status": "Status",
       "evidence": "Evidence",
-      "data": "Data"
+      "data": "Data",
+      "decisions": "Design decisions",
+      "access": "Architecture"
     },
     "items": [
       {
@@ -839,7 +841,9 @@
             "alt": "SciForge collaboration board with task columns and a task drawer",
             "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Demo project with sample data, recolored to match this site."
           }
-        ]
+        ],
+        "decisions": "Fail closed: if the harness cannot verify a step, it stops and hands the case to a person instead of continuing. The owner approves the exact issue draft, not a summary of it. The filing key is derived from the project and the source message, so a retry or a duplicate group message files one issue and reports once.",
+        "access": "The architecture diagram and design notes are not public. Happy to walk through them on request: cyracaid[at]gmail.com."
       },
       {
         "kind": "AI oversight",
@@ -877,7 +881,8 @@
           }
         ],
         "data": "Public code and synthetic benchmarks only. The lab’s sleep-diary records are IRB-protected: they were never committed or shared, even de-identified, and only fitted aggregates are published.",
-        "outcome": "Learned policies lose to a one-line rule in all 36 settings."
+        "outcome": "Learned policies lose to a one-line rule in all 36 settings.",
+        "decisions": "Learned policies are compared with a one-line rule, not only with each other. Every number in the paper draft is checked by 32 automated consistency checks. Real lab data never leaves the lab; only fitted aggregates are published."
       },
       {
         "kind": "LLM evaluation",
@@ -896,7 +901,8 @@
             "cap": "The design of the study. Only the structure is shown; models, items and results are withheld."
           }
         ],
-        "outcome": "Pre-registered analysis · four-step control ladder"
+        "outcome": "Pre-registered analysis · four-step control ladder",
+        "decisions": "Measure the retest noise floor first, so a perturbation effect is read against repeated calls on the same text. Keep a human reference. Commit the analysis plan before any data and freeze parameters in one manifest. Runs are deterministic, resumable and checksummed."
       }
     ],
     "chartLabels": {

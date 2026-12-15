@@ -453,7 +453,7 @@ function renderHome() {
             </div>
             <div class="eng-text">
               <dl class="eng-dl">
-                ${['problem', 'contribution', 'stack', 'evidence', 'data', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
+                ${['problem', 'contribution', 'decisions', 'stack', 'evidence', 'data', 'access', 'status'].filter((k) => it[k]).map((k) => `<dt>${eg.labels[k]}</dt><dd>${it[k]}</dd>`).join('')}
               </dl>
               ${it.links.length ? `<p class="eng-links">${it.links.map((l) =>
                 `<a href="${attr(l.href)}" target="_blank" rel="noopener">${l.label} ${EXT_ARROW}</a>`).join('')}</p>` : ''}
