@@ -413,8 +413,8 @@ function renderHome() {
     <div class="section-lg eng-root" id="engineering">
       <div class="eng-overview">
         ${header(s.engineering, true)}
+        ${eg.tagline ? `<p class="eng-tagline">${eg.tagline}</p>` : ''}
         <p class="eng-intro">${eg.intro}</p>
-        ${eg.resume ? `<p class="eng-links eng-resume"><a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">${eg.resume} ↗</a></p>` : ''}
         <div class="eng-grid">
           ${eg.items.map((it, i) => `
           <a class="eng-card" href="#engineering/${i}" data-eng-card="${i}">
@@ -429,7 +429,7 @@ function renderHome() {
         </div>
         <dl class="eng-tools">
           ${eg.index.map((r) => `<dt>${r.label}</dt><dd>${r.text}</dd>`).join('')}
-          <dt>Links</dt><dd><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a> <a href="${attr(cvLink)}" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></dd>
+          <dt>Links</dt><dd><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a> ${eg.resume ? `<a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">${eg.resume} ${EXT_ARROW}</a> ` : ''}<a href="${attr(cvLink)}" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></dd>
         </dl>
       </div>
       ${eg.items.map((it, i) => `

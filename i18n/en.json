@@ -48,7 +48,7 @@
     "skills": "Methods, Tools & Languages",
     "repos": "GitHub Repositories",
     "beyond": "Small things",
-    "engineering": "Engineering & AI R&amp;D",
+    "engineering": "Engineering",
     "methods": "Methods & tools",
     "honors": "Honors & training"
   },
@@ -987,7 +987,8 @@
         "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
       }
     ],
-    "resume": "Resume (PDF, 1 page)"
+    "resume": "Resume",
+    "tagline": "Building agents. Questioning their answers."
   },
   "affil": {
     "label": "Academic & professional affiliations",

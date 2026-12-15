@@ -48,7 +48,7 @@
     "skills": "방법, 도구, 언어",
     "repos": "GitHub 저장소",
     "beyond": "소소한 것들",
-    "engineering": "엔지니어링 & AI R&amp;D",
+    "engineering": "엔지니어링",
     "methods": "방법과 도구",
     "honors": "수상과 연수"
   },
@@ -987,7 +987,8 @@
         "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
       }
     ],
-    "resume": "이력서 (PDF, 1페이지)"
+    "resume": "이력서",
+    "tagline": "에이전트를 만들고, 그 답을 의심합니다."
   },
   "affil": {
     "label": "학술·직업 소속",

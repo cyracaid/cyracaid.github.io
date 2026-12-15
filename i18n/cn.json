@@ -48,7 +48,7 @@
     "skills": "方法、工具与语言",
     "repos": "GitHub 仓库",
     "beyond": "零碎的小事",
-    "engineering": "工程与 AI 研发",
+    "engineering": "工程",
     "methods": "方法与工具",
     "honors": "荣誉与培训"
   },
@@ -987,7 +987,8 @@
         "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
       }
     ],
-    "resume": "简历（PDF，一页）"
+    "resume": "简历",
+    "tagline": "造智能体，也质疑它们的答案。"
   },
   "affil": {
     "label": "学术与职业机构",

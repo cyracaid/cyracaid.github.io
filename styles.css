@@ -1995,4 +1995,6 @@ body.project-view .top-nav { display: flex; }
 
   /* ========== Home: subtraction pass ========== */
 
-.eng-resume { margin: -14px 0 22px; }
+
+.eng-tagline { margin: 0 0 10px; font-size: 19px; line-height: 1.4; font-style: italic; color: var(--text); }
+@media (max-width: 767px) { .eng-tagline { font-size: 17px; } }
