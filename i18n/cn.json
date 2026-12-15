@@ -972,11 +972,11 @@
     "index": [
       {
         "label": "语言",
-        "text": "Python · R · TypeScript · MATLAB"
+        "text": "Python（NumPy · SciPy · scikit-learn · NetworkX · PyTorch）· TypeScript · R（tidyverse · knitr）· MATLAB"
       },
       {
         "label": "机器学习与统计",
-        "text": "机器学习评估 · 嵌套交叉验证 · 重测信度 · 智能体验证"
+        "text": "机器学习评估 · Hugging Face Transformers · 嵌套交叉验证 · 重测信度 · 智能体验证 · MCP/ACP 工具桥"
       },
       {
         "label": "认知科学",
