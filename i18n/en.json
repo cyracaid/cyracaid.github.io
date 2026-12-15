@@ -778,7 +778,7 @@
             "href": "https://doi.org/10.5281/zenodo.23077702"
           }
         ],
-        "evidence": "Validated on a synthetic benchmark with known ground truth (pooled recall 0.988 [0.985, 0.991], specificity 1.0) and a real-data audit (n = 13,990). Ambiguous cases are flagged for human review instead of being silently corrected.",
+        "evidence": "Validated on a synthetic benchmark with known ground truth (5,110 injected errors in 13 categories; pooled detection recall 0.988 [0.985, 0.991], specificity 1.0; detected means flagged for review, not necessarily corrected) and a real-data audit (n = 13,990 rows). Ambiguous cases are flagged for human review instead of being silently corrected.",
         "charts": [
           {
             "kind": "reversed",
