@@ -414,6 +414,7 @@ function renderHome() {
       <div class="eng-overview">
         ${header(s.engineering, true)}
         <p class="eng-intro">${eg.intro}</p>
+        ${eg.resume ? `<p class="eng-links eng-resume"><a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">${eg.resume} ↗</a></p>` : ''}
         <div class="eng-grid">
           ${eg.items.map((it, i) => `
           <a class="eng-card" href="#engineering/${i}" data-eng-card="${i}">
