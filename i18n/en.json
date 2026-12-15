@@ -810,10 +810,10 @@
         "title": "SciForge",
         "metric": "290+",
         "metricLabel": "commits on the team’s private main · Sep–Dec 2026",
-        "blurb": "Scientific-agent workbench with auditable evidence chains.",
-        "problem": "Agent runtimes and scientific workflows need verifiable evidence chains and human review rather than unchecked outputs.",
-        "contribution": "Contributed 290+ commits to the team’s private main branch: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), knowledge-net indexing, deep-read artifacts for the paper radar, OpenSpec change specs, plus tests and bug fixes. Also integrated DeepSeek Harness as the third agent runtime (fail-closed).",
-        "stack": "TypeScript · agent runtimes · verification · testing · OpenSpec",
+        "blurb": "Scientific-agent platform: auditable evidence chains and a team collaboration layer.",
+        "problem": "Scientific-agent work needs verifiable evidence chains and human review, and a team needs a shared place where agents and people hand work to each other.",
+        "contribution": "Contributed 290+ commits to the team’s private main branch. Recently: the collaboration workspace (project overview, a decision inbox ranked by blocked downstream modules and waiting time, per-member task focus, an activity timeline) and Feishu twin agents wired to an issue-driven development loop, in which a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; also group-chat progress commands and a weekly report. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), Knowledge Net, and DeepSeek Harness as the third agent runtime (fail-closed).",
+        "stack": "TypeScript · agent runtimes · collaboration server · Feishu integration · OpenSpec · testing",
         "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
         "links": [
           {
@@ -850,7 +850,7 @@
         "problem": "Allocating a fixed review budget across a research pipeline modelled as a dependency graph, when the true error state is only observed through noisy confidence signals.",
         "contribution": "Principal contributor to the repository (248 of 276 commits): the review-scheduling benchmark and experiments, written up as a paper draft whose numbers are guarded by 32 automated consistency checks.",
         "stack": "Python · dependency graphs · sequential decision-making (MDP) · learned policies vs rule baselines",
-        "status": "Yonsei STA3145 group project (course track frozen 2026-11-10); paper draft 2026-11-25, unpublished.",
+        "status": "Shanghai AI Laboratory project; paper draft 2026-11-25, unpublished.",
         "links": [
           {
             "label": "Repository",
@@ -886,9 +886,9 @@
         "metricLabel": "",
         "blurb": "Does an LLM’s affect readout track affective evidence, or just unfamiliar linguistic form?",
         "problem": "An affect readout can move because a text carries affective evidence, or because it looks unfamiliar: a heritage-language switch, a body-word expression. Without a retest noise floor and a human reference, the two cannot be told apart.",
-        "contribution": "Contributing to the study design and pipeline of an ACL 2027 long paper: a ladder of controls, a retest noise floor from repeated calls, a human reference, and interventions, tested on heritage-language switches and body-based expression. Analyses are pre-specified and committed before any data; model runs are deterministic and resumable.",
+        "contribution": "First author. Designed the study and wrote the analysis plan and pipeline for an ACL 2027 long paper: a ladder of controls, a retest noise floor from repeated calls, a human reference, and interventions, tested on heritage-language switches and body-based expression. Analyses are pre-specified and committed before any data; model runs are deterministic and resumable.",
         "stack": "Python · open-weight and API models · pre-registered analysis · permutation, equivalence (TOST) and bootstrap tests",
-        "status": "Long paper in preparation. An earlier short version was reviewed at ARR (Oct 2026). Models, results and materials are withheld until the review process allows; source texts are third-party and stay private.",
+        "status": "Long paper in preparation (ACL 2027). The earlier short version, reviewed at ARR (Oct 2026), has been folded into it. Models, results and materials are withheld until the review process allows; source texts are third-party and stay private.",
         "links": [],
         "charts": [
           {
