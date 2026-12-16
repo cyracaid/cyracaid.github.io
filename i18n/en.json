@@ -814,7 +814,7 @@
         "metricLabel": "commits on the team’s private main · Sep–Dec 2026",
         "blurb": "Scientific-agent platform: auditable evidence chains and a team collaboration layer.",
         "problem": "Scientific-agent work needs verifiable evidence chains and human review, and a team needs a shared place where agents and people hand work to each other.",
-        "contribution": "Contributed 290+ commits to the team’s private main branch. Recently: the collaboration workspace (project overview, a decision inbox ranked by blocked downstream modules and waiting time, per-member task focus, an activity timeline) and Feishu twin agents wired to an issue-driven development loop, in which a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; also group-chat progress commands and a weekly report. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), Knowledge Net, and DeepSeek Harness as the third agent runtime (fail-closed).",
+        "contribution": "Contributed 290+ commits to the team’s private main branch. Collaboration workspace: project overview and per-member task focus (tasks in hand and tasks waiting on them), a decision inbox (including Feishu approvals waiting on the owner) ranked by blocked downstream modules and waiting time, a project board that shows the tracked repository’s work items to every member, and an activity timeline. Feishu twin agents, built on the team’s owner-approval design: a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; the group commands /进展, /卡住了 and /谁在做 and a weekly report read the whole repository, with Chinese summary lines written under one owner approval that lasts at most 30 days; a meeting-minutes summary goes out only after the owner signs the reply and the transcript together. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), the preregistered hypotheses of Evidence DAG (a hypothesis, prediction and falsifier are sealed as one version, and a judgment on a replaced version is rejected), which replaced the earlier Knowledge Net package, and DeepSeek Harness as the third agent runtime (fail-closed).",
         "stack": "TypeScript · agent runtimes · collaboration server · Feishu integration · OpenSpec · testing",
         "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
         "links": [
@@ -852,9 +852,9 @@
         "metricLabel": "",
         "blurb": "Where should limited human review go in a pipeline whose errors propagate? A benchmark on dependency graphs and real sleep-EMA data.",
         "problem": "Allocating a fixed review budget across a research pipeline modelled as a dependency graph, when the true error state is only observed through noisy confidence signals.",
-        "contribution": "Principal contributor to the repository (248 of 276 commits): the review-scheduling benchmark and experiments, written up as a paper draft whose numbers are guarded by 32 automated consistency checks.",
+        "contribution": "Principal contributor to the repository (292 of 320 commits): the review-scheduling benchmark and experiments, written up as a paper draft whose numbers are guarded by 32 automated consistency checks. A follow-up synthetic study (December 2026, separate branch, not yet merged) asks when a project agent should interject under a limited budget.",
         "stack": "Python · dependency graphs · sequential decision-making (MDP) · learned policies vs rule baselines",
-        "status": "Shanghai AI Laboratory project; paper draft 2026-11-25, unpublished.",
+        "status": "Shanghai AI Laboratory project; paper draft 2026-11-25, unpublished. The December follow-up is not in the draft.",
         "links": [
           {
             "label": "Repository",
@@ -865,7 +865,7 @@
             "href": "https://cyracaid.github.io/rl-oversight-dag/PAPER_DRAFT.html"
           }
         ],
-        "evidence": "Learned policies lose to a one-line rule in all 36 (family, learner, seed) cells, and the gap grows with graph size (+0.04 sink errors at N=21, +17 at N=500); on real data the same confidence flag scores 0.966 on validity sinks but 0.569 on the raw inputs a reviewer opens.",
+        "evidence": "Learned policies lose to a one-line rule in all 36 (family, learner, seed) cells, and the gap grows with graph size (+0.04 sink errors at N=21, +17 at N=500); on real data the same confidence flag scores 0.966 on validity sinks but 0.569 on the raw inputs a reviewer opens. In the follow-up study, weighting items by the conclusions they can still reach beats a confidence threshold by 0.82–1.20 sink errors in every setting. Of the anticipatory signals only time weighting helped (−0.22 [−0.29, −0.15] with owner drift); the owner signal did not (+0.08 [0.00, +0.15] with owner effects only), and adding every signal was worse than the best pair (+0.08 [+0.01, +0.15]). Synthetic only, with no sealed confirmation set yet.",
         "charts": [
           {
             "kind": "gap",
