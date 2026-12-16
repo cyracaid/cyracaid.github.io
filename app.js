@@ -415,10 +415,11 @@ function renderHome() {
         ${header(s.engineering, true)}
         ${eg.tagline ? `<p class="eng-tagline">${eg.tagline}</p>` : ''}
         <p class="eng-intro">${eg.intro}</p>
+        <p class="eng-top-links"><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a>${eg.resume ? `<a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">${eg.resume} ${EXT_ARROW}</a>` : ''}<a href="${attr(cvLink)}" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></p>
         <div class="eng-grid">
           ${eg.items.map((it, i) => `
           <a class="eng-card" href="#engineering/${i}" data-eng-card="${i}">
-            <div class="eng-card__vis">${it.charts && it.charts.length ? chartSvg(it.charts[0].kind, eg.chartLabels) : ''}</div>
+            <div class="eng-card__vis">${i === 0 && it.shots && it.shots.length ? `<img src="${attr(it.shots[0].src)}" width="${it.shots[0].w}" height="${it.shots[0].h}" alt="${attr(it.shots[0].alt)}" loading="lazy">` : it.charts && it.charts.length ? chartSvg(it.charts[0].kind, eg.chartLabels) : ''}</div>
             <div class="eng-card__meta">${String(i + 1).padStart(2, '0')} · ${it.kind}</div>
             <h3 class="eng-card__title">${it.title}</h3>
             <p class="eng-card__blurb">${it.blurb}</p>
@@ -427,9 +428,9 @@ function renderHome() {
             <span class="eng-card__more">${eg.more} →</span>
           </a>`).join('')}
         </div>
+        ${eg.toolsLabel ? `<h4 class="eng-tools-h">${eg.toolsLabel}</h4>` : ''}
         <dl class="eng-tools">
           ${eg.index.map((r) => `<dt>${r.label}</dt><dd>${r.text}</dd>`).join('')}
-          <dt>Links</dt><dd><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub ${EXT_ARROW}</a> ${eg.resume ? `<a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">${eg.resume} ${EXT_ARROW}</a> ` : ''}<a href="${attr(cvLink)}" target="_blank" rel="noopener">CV ${EXT_ARROW}</a></dd>
         </dl>
       </div>
       ${eg.items.map((it, i) => `

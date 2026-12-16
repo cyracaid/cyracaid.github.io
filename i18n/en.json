@@ -753,13 +753,50 @@
     },
     "items": [
       {
+        "kind": "Scientific agents",
+        "title": "SciForge",
+        "blurb": "Scientific-agent platform: auditable evidence chains and a team collaboration layer.",
+        "problem": "Scientific-agent work needs verifiable evidence chains and human review, and a team needs a shared place where agents and people hand work to each other.",
+        "contribution": "Collaboration workspace: project overview and per-member task focus (tasks in hand and tasks waiting on them), a decision inbox (including Feishu approvals waiting on the owner) ranked by blocked downstream modules and waiting time, a project board that shows the tracked repository’s work items to every member, and an activity timeline. Feishu twin agents, built on the team’s owner-approval design: a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; the group commands /进展, /卡住了 and /谁在做 and a weekly report read the whole repository, with Chinese summary lines written under one owner approval that lasts at most 30 days; a meeting-minutes summary goes out only after the owner signs the reply and the transcript together. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), the preregistered hypotheses of Evidence DAG (a hypothesis, prediction and falsifier are sealed as one version, and a judgment on a replaced version is rejected), which replaced the earlier Knowledge Net package, and DeepSeek Harness as the third agent runtime (fail-closed).",
+        "stack": "TypeScript · agent runtimes · collaboration server · Feishu integration · OpenSpec · testing",
+        "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
+        "links": [
+          {
+            "label": "Repository",
+            "href": "https://github.com/AGI4Sci/SciForge"
+          },
+          {
+            "label": "Documentation",
+            "href": "https://agi4sci.github.io/sciforge-docs-v2/en/"
+          }
+        ],
+        "charts": [
+          {
+            "kind": "decision",
+            "cap": "The evidence chain separates how sure the error judgement is from how much a fix changes the data. Regions are illustrative."
+          }
+        ],
+        "shots": [
+          {
+            "src": "assets/sciforge-collab-board.jpg?v=4",
+            "w": 1700,
+            "h": 556,
+            "alt": "SciForge collaboration board with task columns and a task drawer",
+            "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Demo project with sample data, recolored to match this site."
+          }
+        ],
+        "decisions": "Fail closed: if the harness cannot verify a step, it stops and hands the case to a person instead of continuing. The owner approves the exact issue draft, not a summary of it. The filing key is derived from the project and the source message, so a retry or a duplicate group message files one issue and reports once.",
+        "access": "The architecture diagram and design notes are not public. Happy to walk through them on request: cyracaid[at]gmail.com.",
+        "outcome": "Human-authorized, fail-closed agent execution, with evidence and hypothesis tracking."
+      },
+      {
         "kind": "Research infrastructure",
         "title": "sleepcleanr",
         "metric": "10,000+",
         "metricLabel": "sleep-diary and EMA records",
         "blurb": "An auditable R pipeline for cleaning self-reported sleep data.",
         "problem": "Self-reported sleep diaries contain timestamp, AM/PM and ordering errors that silently corrupt downstream sleep metrics.",
-        "contribution": "Built the package: timestamp parsing, AM/PM and temporal-order error detection, sleep metrics (TST, SOL, WASO, SE), 27 quality-control figures, and a human-in-the-loop CSV audit trail.",
+        "contribution": "Built the package: timestamp parsing, AM/PM and temporal-order error detection, sleep metrics (TST, SOL, WASO, SE), 36 figures (20 quality-control, 16 research-ready), and a human-in-the-loop CSV audit trail.",
         "stack": "R · testthat · renv · GitHub Actions (R-CMD-check, Codecov) · pkgdown",
         "status": "CI-tested package; manuscript in preparation (Stanford Psychophysiology Lab).",
         "links": [
@@ -806,44 +843,6 @@
             "cap": "Evaluation design only: no recordings or participant data are shown."
           }
         ]
-      },
-      {
-        "kind": "Scientific agents",
-        "title": "SciForge",
-        "metric": "290+",
-        "metricLabel": "commits on the team’s private main · Sep–Dec 2026",
-        "blurb": "Scientific-agent platform: auditable evidence chains and a team collaboration layer.",
-        "problem": "Scientific-agent work needs verifiable evidence chains and human review, and a team needs a shared place where agents and people hand work to each other.",
-        "contribution": "Contributed 290+ commits to the team’s private main branch. Collaboration workspace: project overview and per-member task focus (tasks in hand and tasks waiting on them), a decision inbox (including Feishu approvals waiting on the owner) ranked by blocked downstream modules and waiting time, a project board that shows the tracked repository’s work items to every member, and an activity timeline. Feishu twin agents, built on the team’s owner-approval design: a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; the group commands /进展, /卡住了 and /谁在做 and a weekly report read the whole repository, with Chinese summary lines written under one owner approval that lasts at most 30 days; a meeting-minutes summary goes out only after the owner signs the reply and the transcript together. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), the preregistered hypotheses of Evidence DAG (a hypothesis, prediction and falsifier are sealed as one version, and a judgment on a replaced version is rejected), which replaced the earlier Knowledge Net package, and DeepSeek Harness as the third agent runtime (fail-closed).",
-        "stack": "TypeScript · agent runtimes · collaboration server · Feishu integration · OpenSpec · testing",
-        "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
-        "links": [
-          {
-            "label": "Repository",
-            "href": "https://github.com/AGI4Sci/SciForge"
-          },
-          {
-            "label": "Documentation",
-            "href": "https://agi4sci.github.io/sciforge-docs-v2/en/"
-          }
-        ],
-        "charts": [
-          {
-            "kind": "decision",
-            "cap": "The evidence chain separates how sure the error judgement is from how much a fix changes the data. Regions are illustrative."
-          }
-        ],
-        "shots": [
-          {
-            "src": "assets/sciforge-collab-board.jpg?v=4",
-            "w": 1700,
-            "h": 556,
-            "alt": "SciForge collaboration board with task columns and a task drawer",
-            "cap": "The collaboration board of SciForge: requirements become task cards that are claimed, delivered and reviewed. Demo project with sample data, recolored to match this site."
-          }
-        ],
-        "decisions": "Fail closed: if the harness cannot verify a step, it stops and hands the case to a person instead of continuing. The owner approves the exact issue draft, not a summary of it. The filing key is derived from the project and the source message, so a retry or a duplicate group message files one issue and reports once.",
-        "access": "The architecture diagram and design notes are not public. Happy to walk through them on request: cyracaid[at]gmail.com."
       },
       {
         "kind": "AI oversight",
@@ -972,23 +971,20 @@
     "index": [
       {
         "label": "Languages",
-        "text": "Python (NumPy · SciPy · scikit-learn · NetworkX · PyTorch · Transformers) · TypeScript · R (tidyverse · knitr) · MATLAB"
+        "text": "Python · TypeScript · R · MATLAB"
       },
       {
-        "label": "ML & statistics",
-        "text": "ML evaluation · nested cross-validation · test–retest reliability · agent verification · MCP/ACP tool bridge"
+        "label": "Systems",
+        "text": "Agent runtimes · MCP/ACP tool bridge · human oversight · GitHub Actions · renv · pkgdown · OpenSpec"
       },
       {
-        "label": "Cognitive science",
-        "text": "GLMM/HLM · meta-analysis · EMA · multimodal analysis · fNIRS · fMRI quality control · pupillometry preprocessing · PsychoPy"
-      },
-      {
-        "label": "Infrastructure",
-        "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
+        "label": "Evaluation",
+        "text": "ML evaluation · nested cross-validation · test–retest reliability · statistical inference · reproducibility"
       }
     ],
     "resume": "Resume",
-    "tagline": "Building agents. Questioning their answers."
+    "tagline": "Making things work. Checking that they actually do.",
+    "toolsLabel": "What I work with"
   },
   "affil": {
     "label": "Academic & professional affiliations",

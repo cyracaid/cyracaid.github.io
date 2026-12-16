@@ -753,13 +753,50 @@
     },
     "items": [
       {
+        "kind": "科学智能体",
+        "title": "SciForge",
+        "blurb": "科学智能体平台：可审计的证据链，以及团队协作层。",
+        "problem": "科学智能体的工作需要可验证的证据链和人工复核，团队也需要一个让智能体与人互相交接工作的共同空间。",
+        "contribution": "协作工作台：项目总览和每人任务焦点（手头任务与等着他处理的任务）、按阻塞的下游模块和等待时间排序的决策收件箱（含等待负责人批准的飞书审批）、向每位成员展示被跟踪仓库工作项的项目看板，以及活动时间线。飞书分身智能体（基于团队的负责人审批设计）：分身从群里的请求起草 agent-task issue，负责人批准这份确切的草稿，服务器每条源消息只提交一次，并把每一步进展回报到同一串消息下；群命令 /进展、/卡住了、/谁在做 和周报读取整个仓库，中文摘要行在一次最长 30 天有效的负责人批准下写成；会议纪要摘要要等负责人对回复和逐字稿一起签名批准后才会发出。此前：证据链（带核验引用的结构化推理、报告范围缺陷的审计运行、固定的交接契约）、Evidence DAG 的预注册假设（假设、预测和证伪条件封成一个版本，对被替换版本的判定会被拒绝；它取代了早先的 Knowledge Net 包），以及作为第三个智能体运行时（失败即关闭）接入的 DeepSeek Harness。",
+        "stack": "TypeScript · 智能体运行时 · 协作服务器 · 飞书集成 · OpenSpec · 测试",
+        "status": "团队项目（上海人工智能实验室 · 鸿翼）。公开仓库是项目主页；我的工作在团队的私有仓库里。",
+        "links": [
+          {
+            "label": "仓库",
+            "href": "https://github.com/AGI4Sci/SciForge"
+          },
+          {
+            "label": "文档（中文）",
+            "href": "https://agi4sci.github.io/sciforge-docs-v2/"
+          }
+        ],
+        "charts": [
+          {
+            "kind": "decision",
+            "cap": "证据链把“错误判断有多确定”和“修正会多大程度改动数据”分开处理。区域仅为示意。"
+          }
+        ],
+        "shots": [
+          {
+            "src": "assets/sciforge-collab-board.jpg?v=4",
+            "w": 1700,
+            "h": 556,
+            "alt": "SciForge 协作看板，含任务列和任务抽屉",
+            "cap": "SciForge 的协作看板：需求变成任务卡，被认领、交付并复核。演示项目与示例数据，已调色以配合本站。"
+          }
+        ],
+        "decisions": "失败即停：运行时无法验证某一步时，停下来交给人，而不是继续往下跑。负责人批准的是确切的 issue 草稿，而不是它的摘要。提交键由项目和源消息生成，所以重试或重复的群消息只会提交一个 issue，并只回报一次。",
+        "access": "架构图和设计说明目前不公开。欢迎按需交流：cyracaid[at]gmail.com。",
+        "outcome": "人工授权、失败即停止的智能体执行，带证据与假设追踪。"
+      },
+      {
         "kind": "研究基础设施",
         "title": "sleepcleanr",
         "metric": "10,000+",
         "metricLabel": "条睡眠日记与 EMA 记录",
         "blurb": "一个可审计的 R 流水线，用于清理自陈睡眠数据。",
         "problem": "自陈睡眠日记里的时间戳、AM/PM 和顺序错误，会悄悄污染下游的睡眠指标。",
-        "contribution": "独立构建这个包：时间戳解析、AM/PM 与时间顺序错误检测、睡眠指标（TST、SOL、WASO、SE）、27 张质控图，以及人在回路的 CSV 审计记录。",
+        "contribution": "独立构建这个包：时间戳解析、AM/PM 与时间顺序错误检测、睡眠指标（TST、SOL、WASO、SE）、36 张图（20 张质控、16 张研究用），以及人在回路的 CSV 审计记录。",
         "stack": "R · testthat · renv · GitHub Actions（R-CMD-check、Codecov）· pkgdown",
         "status": "带 CI 测试的 R 包；论文准备中（斯坦福心理生理学实验室）。",
         "links": [
@@ -806,44 +843,6 @@
             "cap": "这里只展示评估设计，不含任何录像或被试数据。"
           }
         ]
-      },
-      {
-        "kind": "科学智能体",
-        "title": "SciForge",
-        "metric": "290+",
-        "metricLabel": "次提交（团队私有主分支 · 2026 年 9–12 月）",
-        "blurb": "科学智能体平台：可审计的证据链，以及团队协作层。",
-        "problem": "科学智能体的工作需要可验证的证据链和人工复核，团队也需要一个让智能体与人互相交接工作的共同空间。",
-        "contribution": "向团队私有主分支贡献 290+ 次提交。协作工作台：项目总览和每人任务焦点（手头任务与等着他处理的任务）、按阻塞的下游模块和等待时间排序的决策收件箱（含等待负责人批准的飞书审批）、向每位成员展示被跟踪仓库工作项的项目看板，以及活动时间线。飞书分身智能体（基于团队的负责人审批设计）：分身从群里的请求起草 agent-task issue，负责人批准这份确切的草稿，服务器每条源消息只提交一次，并把每一步进展回报到同一串消息下；群命令 /进展、/卡住了、/谁在做 和周报读取整个仓库，中文摘要行在一次最长 30 天有效的负责人批准下写成；会议纪要摘要要等负责人对回复和逐字稿一起签名批准后才会发出。此前：证据链（带核验引用的结构化推理、报告范围缺陷的审计运行、固定的交接契约）、Evidence DAG 的预注册假设（假设、预测和证伪条件封成一个版本，对被替换版本的判定会被拒绝；它取代了早先的 Knowledge Net 包），以及作为第三个智能体运行时（失败即关闭）接入的 DeepSeek Harness。",
-        "stack": "TypeScript · 智能体运行时 · 协作服务器 · 飞书集成 · OpenSpec · 测试",
-        "status": "团队项目（上海人工智能实验室 · 鸿翼）。公开仓库是项目主页；我的工作在团队的私有仓库里。",
-        "links": [
-          {
-            "label": "仓库",
-            "href": "https://github.com/AGI4Sci/SciForge"
-          },
-          {
-            "label": "文档（中文）",
-            "href": "https://agi4sci.github.io/sciforge-docs-v2/"
-          }
-        ],
-        "charts": [
-          {
-            "kind": "decision",
-            "cap": "证据链把“错误判断有多确定”和“修正会多大程度改动数据”分开处理。区域仅为示意。"
-          }
-        ],
-        "shots": [
-          {
-            "src": "assets/sciforge-collab-board.jpg?v=4",
-            "w": 1700,
-            "h": 556,
-            "alt": "SciForge 协作看板，含任务列和任务抽屉",
-            "cap": "SciForge 的协作看板：需求变成任务卡，被认领、交付并复核。演示项目与示例数据，已调色以配合本站。"
-          }
-        ],
-        "decisions": "失败即停：运行时无法验证某一步时，停下来交给人，而不是继续往下跑。负责人批准的是确切的 issue 草稿，而不是它的摘要。提交键由项目和源消息生成，所以重试或重复的群消息只会提交一个 issue，并只回报一次。",
-        "access": "架构图和设计说明目前不公开。欢迎按需交流：cyracaid[at]gmail.com。"
       },
       {
         "kind": "AI 监督",
@@ -972,23 +971,20 @@
     "index": [
       {
         "label": "语言",
-        "text": "Python（NumPy · SciPy · scikit-learn · NetworkX · PyTorch · Transformers）· TypeScript · R（tidyverse · knitr）· MATLAB"
+        "text": "Python · TypeScript · R · MATLAB"
       },
       {
-        "label": "机器学习与统计",
-        "text": "机器学习评估 · 嵌套交叉验证 · 重测信度 · 智能体验证 · MCP/ACP 工具桥"
+        "label": "系统",
+        "text": "智能体运行时 · MCP/ACP 工具桥 · 人工监督 · GitHub Actions · renv · pkgdown · OpenSpec"
       },
       {
-        "label": "认知科学",
-        "text": "GLMM/HLM · 元分析 · EMA · 多模态分析 · fNIRS · fMRI 质量控制 · 瞳孔测量预处理 · PsychoPy"
-      },
-      {
-        "label": "基础设施",
-        "text": "GitHub Actions · testthat / unittest · renv · pkgdown · OpenSpec"
+        "label": "评估",
+        "text": "机器学习评估 · 嵌套交叉验证 · 重测信度 · 统计推断 · 可复现性"
       }
     ],
     "resume": "简历",
-    "tagline": "造智能体，也质疑它们的答案。"
+    "tagline": "让东西跑起来，再确认它真的有效。",
+    "toolsLabel": "我用的工具"
   },
   "affil": {
     "label": "学术与职业机构",
