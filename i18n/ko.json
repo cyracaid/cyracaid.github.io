@@ -972,11 +972,11 @@
     "index": [
       {
         "label": "언어",
-        "text": "Python(NumPy · SciPy · scikit-learn · NetworkX · PyTorch) · TypeScript · R(tidyverse · knitr) · MATLAB"
+        "text": "Python(NumPy · SciPy · scikit-learn · NetworkX · PyTorch · Transformers) · TypeScript · R(tidyverse · knitr) · MATLAB"
       },
       {
         "label": "ML·통계",
-        "text": "ML 평가 · Hugging Face Transformers · 중첩 교차검증 · 검사–재검사 신뢰도 · 에이전트 검증 · MCP/ACP 도구 브리지"
+        "text": "ML 평가 · 중첩 교차검증 · 검사–재검사 신뢰도 · 에이전트 검증 · MCP/ACP 도구 브리지"
       },
       {
         "label": "인지과학",
