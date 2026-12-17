@@ -1599,8 +1599,6 @@ body.project-view .top-nav { display: flex; }
   #personal .site-footer .footer-ornament { display: none; }
   #personal .site-footer .footer-art { width: 96px; height: 65px; margin: 0 auto 10px; }
   #personal .site-footer .footer-text { font-size: 13px; }
-  .cats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; margin-bottom: 40px; }
-  .cats img { height: clamp(120px, 22vw, 170px); width: auto; display: block; }
 
   .detour { margin: 8px 0 72px; padding-top: 36px; border-top: 0.5px solid var(--rule); }
   .detour__kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
@@ -1898,11 +1896,6 @@ body.project-view .top-nav { display: flex; }
     #personal .cats-block { grid-column: 1; grid-row: 3; }
     #personal .cats-block .section-header { margin-bottom: 10px; }
     #personal .cats-block .section-title { font-size: 13px; }
-    #personal .cats { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin: 0; }
-    #personal .cats img { height: auto; width: 100%; }
-    #personal .cats img:first-child { grid-column: 1 / -1; }
-    #personal .cats img:nth-child(2) { width: 104px; }
-    #personal .cats img:nth-child(3) { width: 84px; justify-self: end; }
     #personal .gallery--zine { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: 1.15fr 1fr 1.08fr 1fr; column-gap: 10px; columns: auto; margin: 0; align-items: start; }
     #personal .gallery--zine .gcol { display: flex; flex-direction: column; gap: 10px; }
     #personal .gallery--zine img { margin: 0; }
@@ -2031,5 +2024,8 @@ body.project-view .top-nav { display: flex; }
     .eng-card:nth-child(2) .eng-card__vis, .eng-card:nth-child(3) .eng-card__vis { margin-bottom: 4px; }
   }
 
-  /* the peeking cat is a portrait cut-out: keep it the same scale as the others */
-  @media (min-width: 1024px) { #personal .cats img:first-child { width: 150px; justify-self: start; } }
+
+  /* Guagua's corner: the pixel-cat pet walks along a hairline floor */
+  .pet { position: relative; width: 100%; margin: 4px 0 40px; border-bottom: 0.5px solid var(--rule); }
+  .pet canvas { display: block; image-rendering: pixelated; cursor: pointer; }
+  @media (min-width: 1024px) { #personal .pet { margin: 4px 0 0; } }

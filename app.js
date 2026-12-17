@@ -600,7 +600,7 @@ function renderHome() {
         </a>
       </div>
       <div class="cats-block">${header(d.personal.cat)}
-      <div class="cats">${[[1, 188, 212], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=7" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div></div>
+      <div class="pet" id="guagua-pet" role="img" aria-label="Guagua, a pixel cat that wanders, naps and peeks over the counter. Click her."></div></div>
       <div class="now">
         <div class="detour__kicker">${d.personal.now.kicker}</div>
         <p class="now__text">${d.profile.bio}</p>
@@ -608,6 +608,16 @@ function renderHome() {
       ${beyond}
       <footer class="site-footer" id="site-footer"></footer>
     </div>`;
+
+  // Guagua's corner: a small pixel-cat pet (pet.js), loaded on first use.
+  const mountPet = () => {
+    const host = document.getElementById('guagua-pet');
+    if (!host) return;
+    const go = () => { if (window.__pet) window.__pet.destroy(); window.GuaguaPet.mount(host).then((p) => { window.__pet = p; }); };
+    if (window.GuaguaPet) return go();
+    const sc = document.createElement('script');
+    sc.src = 'pet.js?v=1'; sc.onload = go; document.head.appendChild(sc);
+  };
 
   const panel = (id, body, plainTitle) => {
     // A cached app.js can outlive a freshly fetched i18n file; if the panel's
@@ -636,6 +646,7 @@ function renderHome() {
     panel('personal', personal) +
     panel('updates', news, d.updates);
   window.__photos = photos;
+  mountPet();
 }
 
 function renderFooter() {
