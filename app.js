@@ -600,7 +600,7 @@ function renderHome() {
         </a>
       </div>
       <div class="cats-block">${header(d.personal.cat)}
-      <div class="cats">${[[1, 460, 366], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=4" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div></div>
+      <div class="cats">${[[1, 188, 212], [3, 329, 460]].map(([n, w, h]) => `<img src="assets/video/cat-${n}.webp?v=7" width="${w}" height="${h}" alt="Guagua" loading="lazy" decoding="async">`).join('')}<img src="assets/guagua_cutout.webp?v=20261213" width="200" height="357" alt="Guagua" loading="lazy" decoding="async"></div></div>
       <div class="now">
         <div class="detour__kicker">${d.personal.now.kicker}</div>
         <p class="now__text">${d.profile.bio}</p>

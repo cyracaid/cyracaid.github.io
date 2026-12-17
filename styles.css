@@ -2030,3 +2030,6 @@ body.project-view .top-nav { display: flex; }
     .eng-card:nth-child(1) .eng-card__title { font-size: 32px; }
     .eng-card:nth-child(2) .eng-card__vis, .eng-card:nth-child(3) .eng-card__vis { margin-bottom: 4px; }
   }
+
+  /* the peeking cat is a portrait cut-out: keep it the same scale as the others */
+  @media (min-width: 1024px) { #personal .cats img:first-child { width: 150px; justify-self: start; } }
