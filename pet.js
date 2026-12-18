@@ -138,7 +138,7 @@
       this.idleRecent = []; this.sideRun = 0; this.queue = [];
       this.fi = 0; this.loops = 1; this.until = 0; this.nextAt = 0;
       this.x = 0; this.wOrigin = 0; this.wTarget = 0; this.speed = 80; this.wLast = null; this.wElapsed = 0; this.wFrameElapsed = 0; this.wSettleUntil = null;
-      this.sink = 0; this.fx = null; this.fxSprite = 'idle'; this.afterHide = 'peek-in';
+      this.sink = 0; this.fx = null; this.fxSprite = 'idle'; this.afterHide = '_emerge';
       this.riseFrom = 0; this.riseT0 = 0; this.riseDur = 1;
       this.xf = null; this.cur = null; this.clicks = []; this.cool = {};
       this.lastInput = performance.now(); this.awaySince = null; this.hoverT0 = null; this.pointer = null;
@@ -316,9 +316,10 @@
         else if (kind === '_emerge') this.sink = 1 - ease(p);
         this.dirty = true;
         if (p < 1) return this.schedule(now, 30);
-        if (kind === '_duck') { this.afterHide = 'peek-in'; this.enter('_hide', {}, now); }
+        if (kind === '_duck') { this.afterHide = '_emerge'; this.enter('_hide', {}, now); }
         else if (kind === '_unduck') { this.afterHide = '_emerge'; this.enter('_hide', {}, now); }
         else if (kind === '_hide') this.enter(this.afterHide, {}, now);
+        else if (kind === '_emerge') { this.queue = ['head-tilt', 'ear-perk']; this.enter('ear-perk', {}, now); }
         else this.enter('idle', {}, now);
         return;
       }
@@ -410,7 +411,7 @@
       }
       if (idle > 45 && this.awaySince == null) this.awaySince = now - idle * 1000;
       if (idle > 240 && !asleep && !this.busy() && this.cooldown('sleep', 600)) return this.goHome();
-      if (idle > 60 && idle < 230 && this.state === 'idle' && !this.busy() && this.available('peek-in') && this.cooldown('peek', 420)) {
+      if (idle > 60 && idle < 230 && this.state === 'idle' && !this.busy() && this.available('head-tilt') && this.cooldown('peek', 420)) {
         return this.enter('_duck', {}, now);
       }
       if (idle >= 30 || this.busy() || asleep) return;
