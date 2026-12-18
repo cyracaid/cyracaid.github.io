@@ -616,7 +616,7 @@ function renderHome() {
     const go = () => { if (window.__pet) window.__pet.destroy(); window.GuaguaPet.mount(host).then((p) => { window.__pet = p; }); };
     if (window.GuaguaPet) return go();
     const sc = document.createElement('script');
-    sc.src = 'pet.js?v=1'; sc.onload = go; document.head.appendChild(sc);
+    sc.src = 'pet.js?v=4'; sc.onload = go; document.head.appendChild(sc);
   };
 
   const panel = (id, body, plainTitle) => {

@@ -11,7 +11,7 @@
   const TABLE = {
     idle: [['walk', .23], ['yawn', .04], ['tail-swish', .12], ['head-tilt', .10], ['ear-perk', .10], ['sniff', .09],
       ['knead', .14], ['stretch', .12], ['meow', .04], ['crossed-paws', .08], ['penguin-sit', .06], ['paw-wave', .10],
-      ['tap-yarn-ball', .12], ['butt-up-peek', .05], ['melting-in-a-box', .04], ['upside-down-peek', .04]],
+      ['tap-yarn-ball', .12], ['groom', .08], ['butt-up-peek', .05], ['melting-in-a-box', .04], ['upside-down-peek', .04]],
     yawn: [['doze-sitting', .45], ['idle', .40], ['stretch', .15]],
     'doze-sitting': [['SLEEP', .85], ['idle', .15]],
     stretch: [['walk', .35], ['sniff', .10], ['idle', .55]],
@@ -24,6 +24,7 @@
     'tail-swish': [['idle', .65], ['walk', .35]],
     'head-tilt': [['idle', .55], ['ear-perk', .20], ['meow', .25]],
     'ear-perk': [['idle', .50], ['head-tilt', .25], ['sniff', .25]],
+    groom: [['idle', .80], ['ear-perk', .20]],
     meow: [['idle', .85], ['ear-perk', .15]],
     'paw-wave': [['idle', 1]],
     'crossed-paws': [['idle', .6], ['doze-sitting', .4]],
@@ -60,6 +61,24 @@
   'sleep-on-side sleep-belly-up sleep-sploot sleep-loaf sleep-paw-over-eyes upside-down-peek'.split(' ').forEach(n => GROUP[n] = 'lie');
   GROUP['melting-in-a-box'] = 'box';
   PEEKS.forEach(n => GROUP[n] = 'peek');
+  GROUP.groom = 'sit';
+  // Any pose change routes through hub poses (sit - loaf - lie, sit - side, loaf - box). Each hop is a
+  // squash-through: the old pose is compressed toward the midpoint of the two silhouettes, then the new
+  // pose grows out of it, so two poses are never drawn on top of each other.
+  const HUBS = { sit: ['idle', 0], loaf: ['knead', 0], lie: ['sleep-on-side', 0], side: ['walk', 0], box: ['melting-in-a-box', 0] };
+  const EDGES = { sit: ['loaf', 'side'], loaf: ['sit', 'lie', 'side', 'box'], lie: ['loaf'], side: ['sit', 'loaf'], box: ['loaf'] };
+  function groupPath(a, b) {
+    const prev = { [a]: null }, q = [a];
+    while (q.length) {
+      const g = q.shift();
+      if (g === b) break;
+      for (const n of EDGES[g] || []) if (!(n in prev)) { prev[n] = g; q.push(n); }
+    }
+    if (!(b in prev)) return null;
+    const path = [];
+    for (let g = b; g != null; g = prev[g]) path.unshift(g);
+    return path;
+  }
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   const rint = (a, b) => Math.floor(rnd(a, b + 1));
@@ -90,13 +109,13 @@
   let dataPromise = null;
   function loadData() {
     if (!dataPromise) {
-      dataPromise = fetch('assets/pet/pet.json?v=1').then(r => r.json()).then(D => {
+      dataPromise = fetch('assets/pet/pet.json?v=4').then(r => r.json()).then(D => {
         D.imgs = {};
         const load = k => new Promise(res => {
           const im = new Image();
           im.onload = () => { D.imgs[k] = im; res(); };
           im.onerror = () => res();
-          im.src = D.sheets[k] + '?v=1';
+          im.src = D.sheets[k] + '?v=4';
         });
         // the base sheets gate start-up; the long sleep/quirk sheets follow in the background
         const rest = ['extra', 'quirky'];
@@ -195,10 +214,8 @@
       const ga = GROUP[a], gb = GROUP[b];
       const c = ((this.COST[a] || {})[b]) || 0;
       if (!ga || !gb || ga === 'peek' || gb === 'peek') return c >= .2 ? 'step' : null;
-      if (ga === gb) return c >= .2 ? 'step' : null;
-      if (ga === 'sit' && gb === 'side' && this.L['turn-sit-side']) return 'front-turn';
-      if (ga === 'side' || gb === 'side') return 'step';
-      return 'settle';
+      if (ga === gb) return c >= .2 ? 'path' : null;
+      return groupPath(ga, gb) ? 'path' : 'step';
     }
     available(name) { const a = this.L[name]; return !!(a && this.D.imgs[a[0]]); }
     pick(cur, sleepy) {
@@ -236,7 +253,7 @@
     schedule(now, ms) { if (this.xf || this.riseFrom) ms = Math.min(ms, 33); this.nextAt = now + ms; }
 
     enter(name, o = {}, now = performance.now()) {
-      if (name === 'groom' || name === 'ear-scratch') name = 'ear-perk';
+      if (name === 'ear-scratch') name = 'ear-perk'; // ear-scratch still has the tail crossing the head
       const prev = this.state;
       this.prev = prev; this.state = name; this.woke = !!o.woke; this.fi = 0;
       this.xf = null; this.wSettleUntil = null; this.riseFrom = 0; this.dirty = true;
@@ -250,16 +267,18 @@
       if (!this.available(name)) return this.enter('idle', {}, now);
       let br = this.L[prev] && name !== 'peek-in' ? this.bridge(prev, name) : null;
       if (prev === 'walk' && name === 'sniff') br = 'step';
-      if (this.cur && br) {
-        const dur = { step: 75, settle: 220, 'front-turn': 210 }[br];
-        this.xf = { old: this.cur, t0: now, dur, kind: br };
+      if (this.cur && br === 'path') {
+        const seq = this.buildPath(prev, name);
+        if (seq.length) this.xf = { seq, t0: now, dur: seq.length * 55, kind: 'path' };
+      } else if (this.cur && br) {
+        this.xf = { old: this.cur, t0: now, dur: 75, kind: 'step' };
       }
       const d = DWELL[SLEEPERS.has(name) ? 'sleep' : name];
       if (name === 'walk') this.startWalk(o.target, now);
       else if (d && d[0] === 'secs') { this.until = now + rnd(d[1], d[2]) * 1000; this.loops = 0; }
       else { this.until = 0; this.loops = d ? rint(d[1], d[2]) : 1; }
       if (name === 'peek-in') { this.riseFrom = 1; this.riseT0 = now; this.riseDur = 1300; }
-      this.schedule(now, name === 'walk' || br === 'front-turn' ? 16 : this.frameMs());
+      this.schedule(now, name === 'walk' || this.xf ? 16 : this.frameMs());
     }
 
     startWalk(target, now) {
@@ -404,6 +423,52 @@
       } else this.hoverT0 = null;
     }
 
+    // ── pose bridges ──
+    tileOf(d) { // 66px canvas of one frame with its pose-fit applied, plus its silhouette bounds
+      const key = d.sheet + ':' + d.row + ':' + d.col + ':' + (d.fit ? d.fit.join(',') : '');
+      this.tiles = this.tiles || {};
+      if (this.tiles[key]) return this.tiles[key];
+      const cv = document.createElement('canvas'); cv.width = cv.height = SHEET_PX;
+      const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+      if (d.fit) { const [m, x, of, nf] = d.fit; c.translate(33, nf); c.scale(m, m); c.translate(-x, -of); }
+      c.drawImage(this.D.imgs[d.sheet], d.col * SHEET_PX, d.row * SHEET_PX, SHEET_PX, SHEET_PX, 0, 0, SHEET_PX, SHEET_PX);
+      const px = c.getImageData(0, 0, SHEET_PX, SHEET_PX).data;
+      let x0 = SHEET_PX, y0 = SHEET_PX, x1 = 0, y1 = 0;
+      for (let y = 0; y < SHEET_PX; y++) for (let x = 0; x < SHEET_PX; x++) if (px[(y * SHEET_PX + x) * 4 + 3] > 10) {
+        if (x < x0) x0 = x; if (x + 1 > x1) x1 = x + 1; if (y < y0) y0 = y; if (y + 1 > y1) y1 = y + 1;
+      }
+      return (this.tiles[key] = { cv, box: x1 > x0 ? [x0, y0, x1, y1] : [0, 0, SHEET_PX, SHEET_PX] });
+    }
+    squash(a, b, n) { // a, b: tiles. Compress a toward the mid silhouette, then grow b out of it.
+      const mid = a.box.map((v, i) => (v + b.box[i]) / 2), out = [];
+      for (let k = 1; k <= n; k++) {
+        const t = k / (n + 1);
+        if (t <= .5) { const u = t / .5 * .9; out.push({ t: a, dst: a.box.map((v, i) => v + (mid[i] - v) * u) }); }
+        else { const u = (t - .5) / .5; out.push({ t: b, dst: mid.map((v, i) => v * (1 - u) + b.box[i] * u) }); }
+      }
+      return out;
+    }
+    buildPath(prev, name) {
+      const ga = GROUP[prev], gb = GROUP[name], path = groupPath(ga, gb);
+      if (!path || !this.cur) return [];
+      const flip = this.facing > 0, kf = [this.cur];
+      for (let i = 1; i < path.length; i++) {
+        const e = path[i - 1] + '>' + path[i];
+        if (this.L['turn-sit-side'] && (e === 'sit>side' || e === 'side>sit')) {
+          (e === 'sit>side' ? [0, 3] : [3, 0]).forEach(c => kf.push(this.desc('turn-sit-side', c, flip, 0)));
+        }
+        if (i < path.length - 1) { const [hn, hf] = HUBS[path[i]]; if (this.available(hn)) kf.push(this.desc(hn, hf, flip, 0)); }
+      }
+      kf.push(this.desc(name, 0, flip, 0));
+      const tiles = kf.map(d => this.tileOf(d)), seq = [];
+      for (let i = 0; i + 1 < tiles.length; i++) {
+        seq.push(...this.squash(tiles[i], tiles[i + 1], 3));
+        if (i + 2 < tiles.length) seq.push({ t: tiles[i + 1], dst: tiles[i + 1].box });
+      }
+      seq.forEach(f => { f.flip = flip; });
+      return seq;
+    }
+
     // ── painting ──
     desc(name, fi, flip, offset) {
       const a = this.L[name], cut = a[4];
@@ -417,6 +482,14 @@
       if (d.flip) { c.translate(SHEET_PX, 0); c.scale(-1, 1); }
       if (d.fit) { const [m, x, of, nf] = d.fit; c.translate(33, nf); c.scale(m, m); c.translate(-x, -of); }
       c.drawImage(img, d.col * SHEET_PX, d.row * SHEET_PX, SHEET_PX, SHEET_PX, 0, 0, SHEET_PX, SHEET_PX);
+      c.restore();
+    }
+    blitSquash(f, xt, off) {
+      const c = this.ctx, [sx0, sy0, sx1, sy1] = f.t.box, [dx0, dy0, dx1, dy1] = f.dst;
+      c.save();
+      c.translate(Math.round(xt * this.ps) / this.ps, Math.round(off * this.ps) / this.ps);
+      if (f.flip) { c.translate(SHEET_PX, 0); c.scale(-1, 1); }
+      c.drawImage(f.t.cv, sx0, sy0, sx1 - sx0, sy1 - sy0, dx0, dy0, dx1 - dx0, dy1 - dy0);
       c.restore();
     }
     draw() {
@@ -437,11 +510,11 @@
       d = this.desc(name, this.fi, flip, off);
       if (this.xf) {
         const el = now - this.xf.t0;
-        if (this.xf.kind === 'front-turn') {
-          const i = el >= 27 && el < 95 ? 0 : (el >= 95 && el < 170 ? 3 : null);
-          if (i != null) d = this.desc('turn-sit-side', i, this.facing > 0, 0);
-          else if (el < 27) d = this.xf.old;
-        } else if (el < this.xf.dur / 2) d = this.xf.old;
+        if (this.xf.kind === 'path') {
+          const f = this.xf.seq[Math.min(this.xf.seq.length - 1, Math.floor(el / 55))];
+          return this.blitSquash(f, xt, off);
+        }
+        if (el < this.xf.dur / 2) d = this.xf.old;
       }
       this.blit(d, xt, 0); this.cur = d;
     }
