@@ -623,7 +623,10 @@ function renderHome() {
     // A cached app.js can outlive a freshly fetched i18n file; if the panel's
     // index entry is gone, degrade instead of taking the whole page down.
     const it = plainTitle ? { title: plainTitle } : (d.index.find((x) => x.id === id) || { title: '' });
-    const n = plainTitle ? '' : String(d.index.indexOf(it) + 1).padStart(2, '0');
+    // Numbered as on the home index, where Writing (a page of its own, not a
+    // drawer) is spliced in before Personal — so Personal is 05 in both places.
+    const at = d.index.indexOf(it), pAt = d.index.findIndex((x) => x.id === 'personal');
+    const n = plainTitle ? '' : String(at + 1 + (pAt >= 0 && at >= pAt ? 1 : 0)).padStart(2, '0');
     return `
     <section class="panel${['engineering', 'personal', 'research', 'publications'].includes(id) ? ' panel--wide' : ''}" id="panel-${id}" role="dialog" aria-modal="true" aria-label="${attr(it.title)}" hidden>
       <div class="panel__bar">
@@ -647,6 +650,7 @@ function renderHome() {
     panel('updates', news, d.updates);
   window.__photos = photos;
   mountPet();
+  initResSpy();
 }
 
 function renderFooter() {
@@ -760,10 +764,35 @@ let lastTrigger = null;
 function syncPanel(id) {
   document.querySelectorAll('.vid.is-theater').forEach((w) => { w.classList.remove('is-theater'); const b = w.parentElement.querySelector('.vid-backdrop'); if (b) b.remove(); });
   const target = document.getElementById(`panel-${id}`);
-  document.querySelectorAll('.panel').forEach((p) => { p.hidden = p !== target; });
+  document.querySelectorAll('.panel').forEach((p) => { p.hidden = p !== target; if (p !== target) p.style.animation = ''; });
   document.body.classList.toggle('panel-open', !!target);
-  if (target) { target.scrollTop = 0; const c = target.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); }
+  if (target) { target.scrollTop = 0; const c = target.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); if (target.__spy) target.__spy(); }
   else if (lastTrigger) { lastTrigger.focus({ preventScroll: true }); lastTrigger = null; }
+}
+// Research index: mark the section being read (aria-current), and on narrow
+// screens keep its entry in view in the strip under the bar. A scroll listener
+// rather than an IntersectionObserver because the last section is too short to
+// ever reach the top of the drawer; the cost is five rect reads per frame.
+function initResSpy() {
+  const panel = document.getElementById('panel-research'); if (!panel) return;
+  const nav = panel.querySelector('.res-index'); if (!nav) return;
+  const links = [...nav.querySelectorAll('a[data-eng-jump]')];
+  const secs = links.map((a) => document.getElementById(a.dataset.engJump));
+  let cur = -1, queued = false;
+  const update = () => {
+    queued = false;
+    if (panel.hidden || !links.length) return;
+    const line = panel.getBoundingClientRect().top + 140;
+    let k = 0;
+    secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) k = i; });
+    if (panel.scrollTop > 0 && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2) k = links.length - 1;
+    if (k === cur) return;
+    cur = k;
+    links.forEach((a, i) => { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (nav.scrollTo && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: links[k].offsetLeft - 20, behavior: 'smooth' });
+  };
+  panel.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  panel.__spy = () => { cur = -1; update(); };
 }
 // Engineering: overview grid, or one project's detail (#engineering/N).
 function engView(n) {
@@ -773,6 +802,9 @@ function engView(n) {
   root.querySelector('.eng-overview').hidden = k != null;
   details.forEach((el, i) => { el.hidden = i !== k; });
   const p = document.getElementById('panel-engineering'); if (p) p.scrollTop = 0;
+  // On phones the switcher is a single swipeable line; bring the open project into it.
+  const here = k != null && details[k].querySelector('.eng-switch [aria-current]');
+  if (here && here.scrollIntoView) here.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 function closePanel() {
   history.pushState(null, '', location.pathname + location.search);
@@ -1100,6 +1132,12 @@ function initDraggableCat() {
 /* ------------------------------------------------------------ listeners --- */
 
 document.addEventListener('click', (e) => {
+  // The address is written "name[at]host" in the markup to keep it away from
+  // scrapers. Left like that, the link opened a draft to an address that does
+  // not exist, so it becomes a real one at the moment somebody clicks it.
+  const mail = e.target.closest('a[href^="mailto:"]');
+  if (mail && mail.getAttribute('href').includes('[at]')) mail.setAttribute('href', mail.getAttribute('href').replace('[at]', '@'));
+
   const langBtn = e.target.closest('.lang-btn');
   if (langBtn) {
     const sw = $('#lang-switch');
@@ -1160,8 +1198,16 @@ document.addEventListener('keydown', (e) => {
     state.base = await loadLang(DEFAULT_LANG);
     initDraggableCat();
     await setLang(resolveLang(), { push: true });
+    // Deep link: open on the drawer itself. The home page was held back by
+    // html.deep (set in <head>), so the drawer skips its fade this once;
+    // syncPanel gives the fade back when the drawer closes.
+    const root = document.documentElement;
+    const opened = root.classList.contains('deep') && document.querySelector('.panel:not([hidden])');
+    if (opened) opened.style.animation = 'none';
+    root.classList.remove('deep');
   } catch (err) {
     console.error(err);
+    document.documentElement.classList.remove('deep');
     document.querySelector('#view-home').innerHTML =
       `<div class="boot-error"><strong>Content failed to load.</strong><br>` +
       `The <code>i18n/</code> files could not be fetched (${attr(err.message)}).<br><br>` +

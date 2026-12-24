@@ -30,8 +30,7 @@
       next: 'Next',
       authorNote: 'Author’s note',
       genre: 'genres',
-      readingIn: 'Read in {lang}',
-      sourceLang: 'Original {lang}',
+      translatedFrom: 'Translated from {lang}',
       openJournal: 'Open the journal',
       /* colophon, reading page (used only when reading a translation) */
       colophon: 'Translated from the original {lang} by {translator}, aiming to stay faithful to the original text.',
@@ -58,8 +57,7 @@
       next: '下一篇',
       authorNote: '作者附记',
       genre: '篇',
-      readingIn: '读的是{lang}',
-      sourceLang: '原文{lang}',
+      translatedFrom: '译自{lang}',
       openJournal: '打开手记',
       colophon: '本文由 {translator} 译自{lang}原文，力求忠实于原作。',
       readOriginal: '阅读原文',
@@ -84,8 +82,7 @@
       next: '다음 글',
       authorNote: '글쓴이의 말',
       genre: '편',
-      readingIn: '{lang}로 읽기',
-      sourceLang: '원문 {lang}',
+      translatedFrom: '{lang} 원문 번역',
       openJournal: '저널 열기',
       colophon: '{translator}가 {lang} 원문을 바탕으로 원문에 충실하게 번역했습니다.',
       readOriginal: '원문 보기',
@@ -168,7 +165,7 @@
     return (names && names[code]) || (window.LANGS || {})[code] || code;
   }
 
-  /* Per-language fields: `blurbs.<lang>`, `metaByLang.<lang>`. Fall back to the
+  /* Per-language fields: `blurbs.<lang>`, `courses.<lang>`. Fall back to the
      canonical English value stored directly on the work.
      Blurbs are not written for every language, so a Korean reader on a
      Chinese-canonical entry falls through `blurbs.en` before `w.blurb`. */
@@ -186,9 +183,8 @@
     return w.blurb || '';
   }
 
-  function localizedMeta(w) {
-    if (w.metaByLang && w.metaByLang[lang]) return w.metaByLang[lang];
-    return w.meta || [];
+  function localizedCourse(w) {
+    return (w.courses && w.courses[lang]) || w.course || '';
   }
 
   /* Translation object for `code`, or null when none is published. */
@@ -570,13 +566,13 @@
   }
 
   /* Fields differ per language: a translation may carry its own `blurb`,
-     `type`, `words`, `meta`. The title row already reads from `tr`; the
+     `type`, `course`. The title row already reads from `tr`; the
      description tag, the meta line and the head did not, so an English page
      could still announce a Chinese lede. Resolve all of them in one place. */
   function fieldOf(work, tr, key, fallback) {
     if (tr && tr[key] != null) return tr[key];
     if (key === 'blurb') return localizedBlurb(work);
-    if (key === 'meta') return localizedMeta(work);
+    if (key === 'course') return localizedCourse(work);
     return work[key] != null ? work[key] : fallback;
   }
 
@@ -612,18 +608,22 @@
     // head content
     var head = document.getElementById('article-head');
     if (head) {
-      var metaBits = [work.year, t('readingIn', { lang: langLabel(shown) }), (UI[lang].types || {})[fieldOf(work, tr, 'type')] || fieldOf(work, tr, 'type')]
-        .concat(fieldOf(work, tr, 'meta'));
-      // Source language is a fact about the piece, so it is stated even when
-      // the reader is already reading the original — just said plainly.
-      if (shown !== work.originalLang) {
-        var original = lang === 'zh' ? langLabel(work.originalLang) : langShort(work.originalLang);
-        metaBits.push(t('sourceLang', { lang: original }));
-      }
-      metaBits = metaBits.filter(Boolean);
-      var words = fieldOf(work, tr, 'words');
+      // One line, the same slots in the same order on every piece:
+      // year · type · course · language · length. Only the course can be
+      // absent (not every piece was written for one).
+      // Language is one slot: the original names its language and nothing
+      // more; a translation says what it was translated from.
+      var typeKey = fieldOf(work, tr, 'type');
+      var langBit = shown === work.originalLang
+        ? langLabel(shown)
+        : t('translatedFrom', { lang: lang === 'zh' ? langLabel(work.originalLang) : langShort(work.originalLang) });
+      var metaBits = [work.year, (UI[lang].types || {})[typeKey] || typeKey, fieldOf(work, tr, 'course'), langBit];
+      // The length is the original's, on every edition: it sits right after
+      // the language, and its unit (words or characters) says whose it is.
+      var words = work.words;
       if (words) metaBits.push(words.replace(/ words$/, lang === 'zh' ? ' 词' : lang === 'ko' ? '단어' : ' words')
         .replace(/ characters$/, lang === 'zh' ? ' 字' : lang === 'ko' ? '자' : ' characters'));
+      metaBits = metaBits.filter(Boolean);
 
       var longTitle = String(titleText).length > 60 ? ' data-long' : '';
       var quote = (work.quotes && work.quotes[lang]) || work.quote;

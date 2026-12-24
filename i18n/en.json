@@ -338,7 +338,7 @@
       "snippet": "Contributor: figure editing, translation, and introduction writing for a review poster on Treg biology, mechanisms, and therapeutic strategies, presented at the STEM Union Academic Conference 2026 (Immunology Session).",
       "thumbs": [
         {
-          "src": "assets/pub-ayui-stem-union-2026.png",
+          "src": "assets/pub-ayui-stem-union-2026-thumb.jpg",
           "alt": "AYUI STEM Union poster"
         }
       ],
@@ -385,7 +385,7 @@
       ],
       "links": [
         {
-          "label": "View project →",
+          "label": "Project details →",
           "href": "#/project/inequality-proenvironment",
           "ext": false
         },
@@ -409,7 +409,7 @@
           "alt": "CUHK poster"
         },
         {
-          "src": "assets/CUHK_poster.jpg",
+          "src": "assets/CUHK_poster-thumb.jpg",
           "alt": "CUHK poster 2"
         }
       ],

@@ -236,9 +236,9 @@ server.listen(0, async () => {
 
     // article head — same markup writing.js produces. The baked page is the
     // original-language edition, so reading language == source language here.
-    const metaBits = [work.year, `Read in ${(NATIVE_NAME[original] || {})[original] || original}`, work.type]
-      .concat(work.meta || []).filter(Boolean);
-    if (work.words) metaBits.push(work.words);
+    // Same slots, same order as writing.js: year · type · course · language · length.
+    const metaBits = [work.year, work.type, work.course,
+      (NATIVE_NAME[original] || {})[original] || original, work.words].filter(Boolean);
     const cat = CATEGORY[work.category] || work.category;
     const headHtml =
       '<div class="article-head__kicker">' +

@@ -1,5 +1,12 @@
 // The archive. One entry per work. Everything the index and the reading page
 // need lives here; the prose lives in essays/<slug>.md.
+//
+// The line under an article's title is built from the same fields on every
+// entry, in one order: year · type · course · language · words. `course`
+// (the class a piece was written for, `courses` for its name in other
+// languages) is the only one a work may leave out. The language slot is the
+// original's language, or "Translated from …" on a translated edition.
+// `words` is the length of the original and is shown on every edition.
 
 window.WORKS = [
   {
@@ -12,11 +19,8 @@ window.WORKS = [
     year: '2026',
     type: 'Final research report',
     template: 'academic',
-    meta: ['Data Analysis in Brain and Cognitive Science', 'June 2026'],
-    metaByLang: {
-      zh: ['脑与认知科学中的数据分析', '2026 年 6 月'],
-      ko: ['뇌인지과학 데이터 분석', '2026년 6월']
-    },
+    course: 'Data Analysis in Brain and Cognitive Science',
+    courses: { zh: '脑与认知科学中的数据分析', ko: '뇌인지과학 데이터 분석' },
     words: '5,464 words',
     blurb: 'A pilot study of four participants: whether intention clarity, imitability and '
          + 'prefrontal fNIRS responses differ by agent and by familiarity. The analysis '
@@ -39,6 +43,9 @@ window.WORKS = [
     year: '2025',
     type: 'Course essay',
     template: 'academic',
+    course: 'Asian American Queer Literature',
+    courses: { zh: '亚裔美国酷儿文学', ko: '아시아계 미국 퀴어 문학' },
+    words: '2,203 words',
     blurb: 'A reading of Maxine Hong Kingston’s “White Tigers” and Frank Chin’s argument about authenticity in Asian American literature.',
     blurbs: {
       zh: '细读汤婷婷的〈白虎〉，重访 Frank Chin 对亚裔美国文学「真实性」的争论。',
@@ -56,8 +63,8 @@ window.WORKS = [
     year: '2024',
     type: 'Final term paper',
     template: 'academic',
-    meta: ['화엄철학', '철학과'],
-    metaByLang: { en: ['Huayan philosophy', 'Dept. of Philosophy'], zh: ['华严哲学', '哲学系'] },
+    course: '화엄철학',
+    courses: { en: 'Huayan Philosophy', zh: '华严哲学' },
     quote: '“We live in a house of mirrors and think we are looking out the windows.” — Fritz Perls',
     quotes: { zh: '“我们住在一间满是镜子的房子里，却以为自己正透过窗户向外看。”——弗里茨·珀尔斯' },
     words: '14,382 characters',
@@ -96,8 +103,8 @@ window.WORKS = [
     year: '2024',
     type: 'Final term paper',
     template: 'academic',
-    meta: ['선불교', '철학과'],
-    metaByLang: { en: ['Zen Buddhism', 'Dept. of Philosophy'], zh: ['禅佛教', '哲学系'] },
+    course: '선불교',
+    courses: { en: 'Zen Buddhism', zh: '禅佛教' },
     words: '6,490 characters',
     blurb: '从《原人论》出发，经华严的「事事无碍」走到禅的「本来面目」，最后把八字读作'
          + '一场与人生互为镜像的幻梦与世俗化方便——一条关于如何在语言失效处仍能言说的路径。',
@@ -122,8 +129,8 @@ window.WORKS = [
     year: '2024',
     type: 'Final examination essay',
     template: 'academic',
-    meta: ['Spring 2024', 'Dept. of Philosophy'],
-    metaByLang: { zh: ['2024 年春', '哲学系'], ko: ['2024년 봄', '철학과'] },
+    course: 'Hermeneutics',
+    courses: { zh: '诠释学', ko: '해석학' },
     words: '2,709 words',
     blurb: 'Heidegger’s inheritance and criticism of Husserl’s phenomenological method, '
          + 'and second-person philosophy as a framework that cannot be derived from either '
@@ -146,8 +153,8 @@ window.WORKS = [
     year: '2023',
     type: 'Course essay',
     template: 'academic',
-    meta: ['Gender and Culture', 'Dept. of Philosophy'],
-    metaByLang: { en: ['Gender and Culture', 'Dept. of Philosophy'], zh: ['性别与文化', '哲学系'], ko: ['젠더와 문화', '철학과'] },
+    course: 'Gender and Culture',
+    courses: { zh: '性别与文化', ko: '젠더와 문화' },
     words: '2,622 words',
     blurb: '以被拐卖妇女作为象征性缩影，论证「正常」农村女性的处境本身已到了与非法状态'
          + '不可比较的地步——而父权制最先确立的地方是家庭，不是市场。',
@@ -256,9 +263,7 @@ translation('2022', '2022.en.md', '2022', {
      must not keep the Chinese lede or the Chinese category label. */
   blurb: 'Harbin, winter. Someone preparing for an exam lives between a study room and '
     + 'a public bathhouse, a stranger to the world and the world to her.',
-  type: 'Novella — unfinished',
-  words: '2,040 characters',
-  meta: ['Fiction']
+  type: 'Novella — unfinished'
 });
 translation(
   'seon-bulgyo',
@@ -277,21 +282,18 @@ translation('huayan-gender', 'huayan-gender.en.md',
 
 translation('2022', '2022.ko.md', '2022', {
   translator: 'Codex',
-  type: '미완성 소설',
-  words: ''
+  type: '미완성 소설'
 }, 'ko');
 
 window.WORKS.forEach(function (work) {
   if (work.originalLang === 'en') {
     translation(work.slug, work.slug + '.ko.md', work.titles.ko, {
-      translator: 'Codex',
-      words: ''
+      translator: 'Codex'
     }, 'ko');
   }
   if (work.originalLang !== 'zh') {
     translation(work.slug, work.slug + '.zh.md', work.titles.zh, {
-      translator: 'Codex',
-      words: ''
+      translator: 'Codex'
     }, 'zh');
   }
 });

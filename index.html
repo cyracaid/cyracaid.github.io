@@ -90,8 +90,18 @@
 </script>
 <link rel="preload" href="assets/fonts/Inter-100_900-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/EB-Garamond-400_800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* A link straight to a drawer (#research, #/project/...) should open on the
+     drawer. Until app.js has routed, hide the baked home page instead of
+     flashing it; styles.css reads html.deep. The timeout is the way out if
+     app.js never arrives. */
+  if (/^#(research|engineering|publications|personal|updates|experience|\/project\/)/.test(location.hash)) {
+    document.documentElement.classList.add('deep');
+    setTimeout(function () { document.documentElement.classList.remove('deep'); }, 4000);
+  }
+</script>
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="styles.css?v=fb32a558">
+<link rel="stylesheet" href="styles.css?v=ad0b101b">
 <noscript><style>
   /* Without JavaScript the drawers cannot open, so they are simply laid out
      one after another and the index links become plain anchors. */
@@ -304,7 +314,7 @@
         <div class="section-header"><span class="section-title section-title-lg">Engineering</span><div class="section-rule"></div></div>
         <p class="eng-tagline">Making things work. Checking that they actually do.</p>
         <p class="eng-intro">Reproducible data pipelines, ML evaluation, and verification-oriented AI systems for noisy behavioral and clinical research.</p>
-        <p class="eng-top-links"><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261224b" target="_blank" rel="noopener">Resume <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="assets/CV_Cai_Dong.pdf?v=20261224b" target="_blank" rel="noopener">CV <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></p>
+        <p class="eng-top-links"><a href="https://github.com/cyracaid" target="_blank" rel="noopener">GitHub <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="assets/Resume_Cai_Dong_AI_RD.pdf?v=20261215" target="_blank" rel="noopener">Resume <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a><a href="assets/CV_Cai_Dong.pdf?v=20261224b" target="_blank" rel="noopener">CV <svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></p>
         <div class="eng-grid">
           
           <a class="eng-card" href="#engineering/0" data-eng-card="0">
@@ -561,7 +571,7 @@
         </div>
         <div class="pub-showcase clickable" data-cat="poster" data-project="ayui-stem-union-2026">
           <div class="pub-showcase-inner">
-            <div class="pub-thumb"><img src="assets/pub-ayui-stem-union-2026.png" alt="AYUI STEM Union poster" loading="lazy"></div>
+            <div class="pub-thumb"><img src="assets/pub-ayui-stem-union-2026-thumb.jpg" alt="AYUI STEM Union poster" loading="lazy"></div>
             <div class="pub-body">
               <div class="pub-body-title">Regulatory T cells: Biology, Mechanisms, and Therapeutic Potential</div>
               <div class="pub-body-authors">Hwang, H.Y., Dong, C., Jeong, S.Y., &amp; Kim, J.E.</div>
@@ -591,13 +601,13 @@
               <div class="pub-body-authors">Rongmian Huo, Shasha Yang, <strong>Cai Dong</strong>, Sijing Chen</div>
               <div class="pub-body-venue">British Journal of Social Psychology, 64(2), e12815 <span class="venue-tag">2024</span></div>
               <div class="pub-body-snip">Multi-study investigation showing that perceived economic inequality reduces pro-environmental behavior through decreased collective efficacy and future-oriented concern.</div>
-              <div class="pub-body-links"><a href="#/project/inequality-proenvironment" data-stop="">View project →</a><a href="https://doi.org/10.1111/bjso.12815" target="_blank" rel="noopener" data-stop="">DOI<svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></div>
+              <div class="pub-body-links"><a href="#/project/inequality-proenvironment" data-stop="">Project details →</a><a href="https://doi.org/10.1111/bjso.12815" target="_blank" rel="noopener" data-stop="">DOI<svg class="xa" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4"></path></svg></a></div>
             </div>
           </div>
         </div>
         <div class="pub-showcase clickable" data-cat="poster" data-project="cuhk-sin-fnirs">
           <div class="pub-showcase-inner">
-            <div class="pub-thumb-duo"><img src="assets/pub-cuhk.jpg" alt="CUHK poster" loading="lazy"><img src="assets/CUHK_poster.jpg" alt="CUHK poster 2" loading="lazy"></div>
+            <div class="pub-thumb-duo"><img src="assets/pub-cuhk.jpg" alt="CUHK poster" loading="lazy"><img src="assets/CUHK_poster-thumb.jpg" alt="CUHK poster 2" loading="lazy"></div>
             <div class="pub-body">
               <div class="pub-body-title">Neural Features of Speech-in-Noise (SIN) Perception Deficits Affecting Social Cooperation Among College Students: An fNIRS Hyperscanning Study</div>
               <div class="pub-body-authors"><strong>Cai Dong</strong>, Alvina Au, Xin Zhou, Patrick C. M. Wong</div>
@@ -627,7 +637,7 @@
     </section>
     <section class="panel panel--wide" id="panel-personal" role="dialog" aria-modal="true" aria-label="Personal" hidden="">
       <div class="panel__bar">
-        <span class="panel__title"><span class="panel__no">04</span> Personal</span>
+        <span class="panel__title"><span class="panel__no">05</span> Personal</span>
         <button type="button" class="panel__close" data-close="" aria-label="Close">Close ×</button>
       </div>
       <div class="panel__body">
@@ -711,6 +721,6 @@
   <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
 </div>
 
-<script src="app.js?v=09c0e69a"></script>
+<script src="app.js?v=c2d7ff7a"></script>
 </body>
 </html>

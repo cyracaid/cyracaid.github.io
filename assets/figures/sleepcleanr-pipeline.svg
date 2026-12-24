@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 960 380" role="img">
 <style>.s{font-family:Georgia,'Times New Roman',serif}.n{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}.k{font-family:ui-monospace,Menlo,monospace}</style>
-<text x="40" y="52" class="k" font-size="14" letter-spacing="2" fill="#6b6672">PIPELINE</text>
+<text x="40" y="52" class="k" font-size="18" letter-spacing="2" fill="#6b6672">PIPELINE</text>
 <line x1="70" y1="210" x2="890" y2="210" stroke="#b9b3bb" stroke-width="1"/>
 <circle cx="70" cy="210" r="5" fill="#f4f1f4" stroke="#6b6672" stroke-width="1.2"/>
 <text x="70" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#2b2830">Load</text>
-<text x="70" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">schema check</text>
+<text x="70" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">schema check</text>
 <circle cx="234" cy="210" r="5" fill="#f4f1f4" stroke="#6b6672" stroke-width="1.2"/>
 <text x="234" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#2b2830">Parse</text>
-<text x="234" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">timestamps</text>
+<text x="234" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">timestamps</text>
 <circle cx="398" cy="210" r="5" fill="#f4f1f4" stroke="#6b6672" stroke-width="1.2"/>
 <text x="398" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#2b2830">Classify</text>
-<text x="398" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">for review</text>
+<text x="398" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">for review</text>
 <circle cx="562" cy="210" r="9" fill="#4e5227" stroke="#4e5227" stroke-width="1.2"/>
 <text x="562" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#4e5227">Review</text>
-<text x="562" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">by hand</text>
+<text x="562" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">by hand</text>
 <circle cx="726" cy="210" r="5" fill="#f4f1f4" stroke="#6b6672" stroke-width="1.2"/>
 <text x="726" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#2b2830">Correct</text>
-<text x="726" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">all logged</text>
+<text x="726" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">all logged</text>
 <circle cx="890" cy="210" r="5" fill="#f4f1f4" stroke="#6b6672" stroke-width="1.2"/>
 <text x="890" y="170" text-anchor="middle" class="s" font-size="34" font-style="italic" fill="#2b2830">Deliver</text>
-<text x="890" y="258" text-anchor="middle" class="n" font-size="17" fill="#6b6672">clean data</text>
+<text x="890" y="258" text-anchor="middle" class="n" font-size="22" fill="#6b6672">clean data</text>
 <path d="M398 300 H726" stroke="#4e5227" stroke-width="1"/><path d="M398 294 V306 M726 294 V306" stroke="#4e5227" stroke-width="1"/>
-<text x="562" y="330" text-anchor="middle" class="n" font-size="17" fill="#4e5227">human in the loop</text>
-<text x="920" y="402" text-anchor="end" class="n" font-size="16" font-style="italic" fill="#6b6672">Conceptual diagram, not an empirical figure</text>
+<text x="562" y="330" text-anchor="middle" class="n" font-size="22" fill="#4e5227">human in the loop</text>
+<text x="920" y="402" text-anchor="end" class="n" font-size="20" font-style="italic" fill="#6b6672">Conceptual diagram, not an empirical figure</text>
 </svg>

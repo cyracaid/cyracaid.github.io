@@ -37,7 +37,8 @@
     --accent-gold: #7A6738;
     --glow: rgba(183, 190, 117, 0.16);
     --glow-strong: rgba(183, 190, 117, 0.30);
-    --muted: #94858D;          /* Muted Mauve — decoration, not copy */
+    --muted: #6A5E66;          /* label copy (dates, kickers, mono caps): 4.8:1 on paper.
+                                 The lighter Muted Mauve lives on as --mauve, for marks only. */
 
     /* THE FACES. Approved by Cai on 1 Dec 2026 — this exact pair of a humanist
        serif for headings and Inter for everything else, at these sizes. Do not
@@ -82,11 +83,11 @@
 
   .top-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    /* Nearly opaque paper, no backdrop-filter. A live blur behind a fixed bar
+    /* Opaque paper, no backdrop-filter. A live blur behind a fixed bar
        has to be re-computed under every scroll frame (worst in Safari and on
        integrated GPUs) and this bar covers a flat paper background anyway, so
        the blur bought nothing but dropped frames. */
-    background: rgba(232, 226, 230, 0.97);
+    background: var(--paper) url("assets/paper-grain.webp") 0 0 / 256px 256px;
     border-bottom: 0.5px solid var(--border);
     padding: 0 24px;
     display: flex;
@@ -513,7 +514,7 @@
   }
   .news-date {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--accent-ink);
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -529,7 +530,7 @@
   .news-tags { display: inline-flex; margin-right: 4px; vertical-align: middle; }
   .news-tag {
     display: inline-block;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     padding: 1px 7px;
     border-radius: 3px;
@@ -537,14 +538,14 @@
     text-transform: uppercase;
   }
   .news-tag.pub { background: rgba(183, 190, 117, 0.26); color: var(--accent-ink); }
-  .news-tag.role { background: rgba(111,135,148,0.14); color: #5E7885; }
-  .news-tag.leave { background: rgba(190,120,140,0.14); color: #A8647A; }
-  .news-tag.award { background: rgba(111,133,112,0.16); color: #5E7560; }
+  .news-tag.role { background: rgba(111,135,148,0.14); color: #506672; }
+  .news-tag.leave { background: rgba(190,120,140,0.14); color: #905165; }
+  .news-tag.award { background: rgba(111,133,112,0.16); color: #546856; }
   .news-tag.talk { background: rgba(123,106,140,0.15); color: #6E5C80; }
-  .news-tag.poster { background: rgba(160,138,94,0.16); color: #8F7A4C; }
-  .news-tag.side { background: rgba(90,150,150,0.14); color: #4A8484; }
-  .news-tag.exchange { background: rgba(200,110,90,0.13); color: #B2503A; }
-  .news-tag.cert { background: rgba(108,124,160,0.15); color: #5A6B92; }
+  .news-tag.poster { background: rgba(160,138,94,0.16); color: #73623D; }
+  .news-tag.side { background: rgba(90,150,150,0.14); color: #3C6B6B; }
+  .news-tag.exchange { background: rgba(200,110,90,0.13); color: #A34935; }
+  .news-tag.cert { background: rgba(108,124,160,0.15); color: #546489; }
 
   /* Publication Cards — Unified Showcase Component */
   .pub-showcase {
@@ -616,7 +617,7 @@
     overflow: hidden;
   }
   .pub-body-venue {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-muted);
     font-style: italic;
     margin-bottom: 8px;
@@ -654,14 +655,14 @@
   .pub-ref summary:hover { color: var(--accent-hover); }
   .pub-ref-body {
     margin: 2px 0 6px 3px; padding-left: 12px; border-left: 1px solid var(--rule);
-    font-size: 11.5px; line-height: 1.55; color: var(--text-muted);
+    font-size: 12px; line-height: 1.55; color: var(--text-muted);
   }
   /* In-preparation manuscripts: same card, quieter and tighter */
   .pub-showcase.compact { cursor: default; }
   .pub-showcase.compact .pub-showcase-inner { padding: 14px 0; }
   .pub-showcase.compact .pub-body-title { font-size: 13.5px; line-height: 1.35; margin-bottom: 3px; }
-  .pub-showcase.compact .pub-body-authors { font-size: 11px; margin-bottom: 2px; }
-  .pub-showcase.compact .pub-body-venue { font-size: 10.5px; margin-bottom: 0; }
+  .pub-showcase.compact .pub-body-authors { font-size: 12px; margin-bottom: 2px; }
+  .pub-showcase.compact .pub-body-venue { font-size: 12px; margin-bottom: 0; }
   .pub-showcase.compact .pub-body-snip { display: none; }
   .pub-showcase.clickable::after {
     content: '→';
@@ -708,7 +709,7 @@
   .xp__org a:focus-visible::after { opacity: 1; }
   .xp__when {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.08em;
     color: var(--muted);
     margin: 9px 0 0;
@@ -802,13 +803,13 @@
     line-height: 1.4;
   }
   .edu-date {
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--text-dim);
     font-family: var(--font-mono);
     white-space: nowrap;
   }
   .edu-gpa {
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--text-muted);
     margin-top: 1px;
   }
@@ -995,7 +996,7 @@
     margin: 0 auto;
   }
   .project-figure figcaption {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-muted);
     margin-top: 8px;
     line-height: 1.4;
@@ -1436,7 +1437,7 @@ body.project-view .top-nav { display: flex; }
   }
   .sel-head:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
   .sel-meta {
-    grid-column: 1; font-family: var(--font-mono); font-size: 10.5px;
+    grid-column: 1; font-family: var(--font-mono); font-size: 11px;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
   }
   .sel-title {
@@ -1459,7 +1460,7 @@ body.project-view .top-nav { display: flex; }
   .sel-body { overflow: hidden; min-height: 0; margin: 0; }
   .sel-item[data-open="true"] .sel-body { padding-bottom: 24px; }
   .sel-body dt {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--muted); margin-top: 14px;
   }
   .sel-body dd { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); max-width: 38em; margin: 2px 0 0; }
@@ -1501,7 +1502,7 @@ body.project-view .top-nav { display: flex; }
     padding: 26px 2px; border-bottom: 0.5px solid var(--rule); color: var(--text);
   }
   .index__row:hover { text-decoration: none; }
-  .index__no { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent); }
+  .index__no { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent-ink); }
   .index__title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); line-height: 1.1; transition: color 180ms ease; }
   .index__desc { font-size: 13.5px; color: var(--text-secondary); }
   .index__arrow { font-family: var(--font-mono); color: var(--muted); transition: transform 180ms ease, color 180ms ease; justify-self: end; }
@@ -1526,7 +1527,7 @@ body.project-view .top-nav { display: flex; }
   @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .panel__bar {
     position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
-    height: 60px; padding: 0 max(24px, calc((100vw - var(--panel-w, 760px)) / 2)); background: rgba(232, 226, 230, 0.94); border-bottom: 0.5px solid var(--rule);
+    height: 60px; padding: 0 max(24px, calc((100vw - var(--panel-w, 760px)) / 2)); background: var(--paper) url("assets/paper-grain.webp") 0 0 / 256px 256px; border-bottom: 0.5px solid var(--rule);
   }
   .panel__title { font-family: var(--font-display); font-size: 22px; color: var(--text); }
   .panel__no { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); margin-right: 10px; }
@@ -1601,7 +1602,7 @@ body.project-view .top-nav { display: flex; }
   #personal .site-footer .footer-text { font-size: 13px; }
 
   .detour { margin: 8px 0 72px; padding-top: 36px; border-top: 0.5px solid var(--rule); }
-  .detour__kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .detour__kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .detour__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; color: var(--text); margin: 8px 0 14px; }
   .detour__body { font-size: 14.5px; line-height: 1.75; color: var(--text-secondary); max-width: 34em; }
   .detour__link {
@@ -1757,7 +1758,7 @@ body.project-view .top-nav { display: flex; }
   .research-overview::before { display: none; }
   .research-areas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-top: 18px; }
   .research-areas-label {
-    flex-basis: 100%; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+    flex-basis: 100%; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
     text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
   }
   .research-areas .tag, .research-areas .tag-accent { color: var(--accent-ink); font-size: 13px; }
@@ -1802,9 +1803,9 @@ body.project-view .top-nav { display: flex; }
   .eng-item .sel-title { margin: 6px 0 4px; }
   .eng-metric { margin: 14px 0 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .eng-metric__n { font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 42px); line-height: 1; color: var(--text); }
-  .eng-metric__l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .eng-metric__l { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .eng-dl { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 20px; margin: 20px 0 0; max-width: 64ch; }
-  .eng-dl dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .eng-dl dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
   .eng-dl dd { margin: 0; font-size: 14px; line-height: 1.7; color: var(--text); }
 
   .eng-figs { display: grid; grid-template-columns: 1fr; gap: 30px; margin: 24px 0 0; max-width: 64ch; }
@@ -1848,7 +1849,7 @@ body.project-view .top-nav { display: flex; }
     .eng-index { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--rule); }
     .eng-index li { border-bottom: 0.5px solid var(--rule); }
     .eng-index a { display: flex; gap: 12px; align-items: baseline; padding: 11px 2px; font-size: 13.5px; line-height: 1.35; color: var(--text-secondary); text-decoration: none; }
-    .eng-index a span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); }
+    .eng-index a span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
     .eng-index a:hover, .eng-index a:focus-visible { color: var(--accent-ink); }
     .eng-aside__links { display: flex; gap: 18px; margin: 20px 2px 0; font-size: 13px; }
     .eng-item { scroll-margin-top: 84px; }
@@ -1871,7 +1872,7 @@ body.project-view .top-nav { display: flex; }
     .res-index ol { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--rule); }
     .res-index li { border-bottom: 0.5px solid var(--rule); }
     .res-index a { display: flex; gap: 12px; align-items: baseline; padding: 11px 2px; font-size: 13.5px; line-height: 1.35; color: var(--text-secondary); text-decoration: none; }
-    .res-index a span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); }
+    .res-index a span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
     .res-index a:hover, .res-index a:focus-visible { color: var(--accent-ink); }
     .res-main { grid-column: 2; min-width: 0; }
     .res-main .section, .res-main .section-lg { scroll-margin-top: 84px; }
@@ -1920,7 +1921,7 @@ body.project-view .top-nav { display: flex; }
   }
 
   /* ---- video: enlarge control, bigger start button, half-fullscreen stage ---- */
-  .vid__expand { all: unset; cursor: pointer; position: absolute; top: 8px; right: 8px; z-index: 3; padding: 5px 9px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(236, 230, 233, 0.95); background: rgba(24, 20, 23, 0.55); border-radius: 2px; transition: background 150ms ease; }
+  .vid__expand { all: unset; cursor: pointer; position: absolute; top: 8px; right: 8px; z-index: 3; padding: 5px 9px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(236, 230, 233, 0.95); background: rgba(24, 20, 23, 0.55); border-radius: 2px; transition: background 150ms ease; }
   .vid__expand:hover, .vid__expand:focus-visible { background: rgba(24, 20, 23, 0.82); }
   .vid__x-close { display: none; }
   .vid.is-theater .vid__x-open { display: none; }
@@ -1941,14 +1942,14 @@ body.project-view .top-nav { display: flex; }
   .eng-card:hover .eng-card__title, .eng-card:focus-visible .eng-card__title { color: var(--accent-ink); }
   .eng-card__vis { height: 150px; display: flex; align-items: center; justify-content: center; background: rgba(244, 243, 235, 0.55); border: 0.5px solid var(--rule); padding: 8px; overflow: hidden; }
   .eng-card__vis svg { display: block; width: 100%; height: 100%; }
-  .eng-card__meta { margin: 12px 0 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .eng-card__meta { margin: 12px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .eng-card__title { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.2; margin: 4px 0 4px; color: var(--text); }
   .eng-card__blurb { font-size: 14px; line-height: 1.5; color: var(--text-secondary); margin: 0 0 6px; }
   .eng-card__stack { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .eng-card__out { font-size: 12.5px; line-height: 1.45; color: var(--text); margin: 0 0 6px; }
   .eng-card__more { font-size: 12.5px; color: var(--accent-ink); }
   .eng-tools { display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 18px; margin: 8px 0 0; padding-top: 14px; border-top: 0.5px solid var(--rule); font-size: 13px; }
-  .eng-tools dt { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .eng-tools dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
   .eng-tools dd { margin: 0; color: var(--text-secondary); }
   .eng-tools dd a { margin-right: 14px; }
   .eng-switch { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 0.5px solid var(--rule); font-size: 13px; }
@@ -1976,7 +1977,7 @@ body.project-view .top-nav { display: flex; }
   /* ========== Home: affiliations index ========== */
   .affil { padding: 4px 2px 36px; max-width: 760px; }
   .affil__edu { font-size: 14.5px; line-height: 1.7; color: var(--text); margin: 0 0 26px; max-width: 60ch; }
-  .affil__label, .affil__langs span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .affil__label, .affil__langs span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .affil__rows { list-style: none; margin: 10px 0 0; padding: 0; border-top: 0.5px solid var(--rule); }
   .affil__rows li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 0.5px solid var(--rule); font-size: 14px; }
   .affil__org { color: var(--text); }
@@ -2005,7 +2006,7 @@ body.project-view .top-nav { display: flex; }
   .eng-card__stack { font-size: 12.5px; display: block; -webkit-line-clamp: unset; overflow: visible; margin: 0 0 8px; }
   .eng-card__out { font-size: 14px; }
   .eng-card__more { font-size: 13px; }
-  .eng-tools-h { margin: 34px 0 6px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .eng-tools-h { margin: 34px 0 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .eng-tools { border-top: 0; padding-top: 0; font-size: 14px; }
   @media (min-width: 1024px) {
     #panel-engineering { --panel-w: 1200px; }
@@ -2029,3 +2030,145 @@ body.project-view .top-nav { display: flex; }
   .pet { position: relative; width: 100%; margin: 4px 0 40px; border-bottom: 0.5px solid var(--rule); }
   .pet canvas { display: block; image-rendering: pixelated; cursor: pointer; }
   @media (min-width: 1024px) { #personal .pet { margin: 4px 0 0; } }
+
+
+  /* ========== Legibility & touch pass (Dec 2026) ==========
+     Nothing here changes the faces or the type scale. It fixes what could not
+     be read or tapped: label contrast (see --muted), sub-12px copy, figure text
+     on phones, targets under 44px, and CJK set in a synthetic italic. */
+
+  /* -- copy that was still set in a decoration grey -- */
+  .footer-copy, .edu-date { color: var(--text-muted); }
+  .name-listen { position: relative; opacity: 0.65; }
+  .name-listen:hover, .name-listen:focus-visible { opacity: 0.9; }
+  .name-listen::after { content: ""; position: absolute; inset: -12px; }   /* a 44px target behind a 20px mark */
+
+  /* -- Research figures: the drawing uses its whole column -- */
+  @media (min-width: 1024px) { .res-main .sel-fig { max-width: none; } }
+
+  /* -- phones: a figure keeps a readable scale and scrolls sideways, instead of
+        shrinking its labels to six pixels -- */
+  @media (max-width: 780px) {
+    .sel-fig, .eng-fig { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .sel-fig::-webkit-scrollbar, .eng-fig::-webkit-scrollbar { display: none; }   /* the cut-off drawing is the cue */
+    .sel-fig-img { min-width: 600px; }
+    .eng-fig .chart { min-width: 560px; }
+    .sel-fig figcaption, .eng-fig figcaption { position: sticky; left: 0; width: max-content; max-width: calc(100vw - 40px); }
+  }
+
+  /* -- phone header: the second (nav) row has been empty since the index moved
+        into the page, so the bar is one 48px row -- */
+  @media (max-width: 760px) {
+    .top-nav { grid-template-rows: 48px; }
+    .nav-right, .nav-right.open { padding-top: 2px; }
+    .lang-btn.active { padding: 15px 0 15px 12px; }
+    .nav-right.open .lang-btn:not(.active) { padding: 12px 0 12px 12px; }
+    .hero { padding-top: calc(48px + 28px); }
+    /* the portrait sits centred and a little smaller, so the index starts
+       inside the first screen instead of a full swipe below it */
+    .hero__portrait { justify-self: center; width: min(56vw, 220px); margin: 4px 0 0; }
+    .hero__portrait .deco-rose { width: 76px; right: -14px; bottom: -26px; }
+  }
+
+  /* -- nothing you tap is under 44px on a touch screen -- */
+  @media (max-width: 760px), (pointer: coarse) {
+    .home-foot { gap: 4px 24px; padding-top: 18px; }
+    .home-foot > span { padding-top: 10px; }
+    .home-foot .hero__links { gap: 0 18px; letter-spacing: 0.1em; }
+    .home-foot .hero__links a { display: inline-block; padding: 13px 0; }
+    .panel__close { padding: 14px 2px 14px 14px; }
+    .pub-filter { gap: 0 22px; margin-top: -10px; }
+    .pub-chip { padding: 13px 0; }
+    .eng-switch a, .eng-top-links a, .affil__cv { display: inline-block; padding-top: 10px; padding-bottom: 10px; }
+    .back-link, .eng-links a { padding-top: 10px; padding-bottom: 10px; }
+    .pub-body-links > a, .project-links-bar a, .pub-ref summary { padding: 10px 0; }
+    .footer-links { gap: 0 8px; }
+    .footer-link { padding: 12px 8px; }
+  }
+
+  /* -- Publications: one text edge. An entry without a thumbnail keeps the
+        thumbnail's gutter, and the two-poster entry is as wide as the rest -- */
+  @media (min-width: 641px) {
+    .pub-thumb-duo { width: 100px; }
+    .pub-showcase .pub-showcase-inner:not(:has(.pub-thumb, .pub-thumb-duo)) { padding-left: 122px; }
+    .pub-showcase.compact .pub-body-title { -webkit-line-clamp: 3; }   /* no abstract below it, and a narrower measure */
+  }
+  /* the hover arrow gets its own margin instead of sitting on the abstract */
+  @media (hover: hover) {
+    .pub-showcase.clickable .pub-showcase-inner { padding-right: 28px; }
+    .pub-showcase.clickable::after { right: 2px; }
+  }
+  @media (hover: none) { .pub-showcase.clickable::after { content: none; } }
+
+  /* -- Engineering detail: the label column is as wide as its longest label,
+        so "ENGINEERING PROBLEM" no longer breaks in two -- */
+  @media (min-width: 641px) {
+    .eng-dl, .eng-text .eng-dl { grid-template-columns: minmax(8.5em, max-content) minmax(0, 1fr); }
+  }
+
+  /* -- Engineering in one column: kicker and title first, then the figure, so
+        a chart cannot be read as belonging to the project above it -- */
+  @media (max-width: 767px) {
+    .eng-card { display: flex; flex-direction: column; }
+    .eng-card__meta { order: -2; margin-top: 0; }
+    .eng-card__title { order: -1; }
+    .eng-card__vis { margin: 8px 0 14px; }
+  }
+
+  /* -- Research experience: dates in their own column, so the list scans as a
+        timeline (still no cards, no bullets) -- */
+  @media (min-width: 1024px) {
+    .res-main .xp { display: grid; grid-template-columns: 164px minmax(0, 1fr); column-gap: 28px; }
+    .res-main .xp > * { grid-column: 2; }
+    .res-main .xp__when { grid-column: 1; grid-row: 1 / span 4; margin: 8px 0 0; line-height: 1.55; }
+  }
+
+  /* -- Research index: it says where you are, and on narrow screens it becomes
+        a strip under the bar instead of disappearing -- */
+  .res-index a[aria-current] { color: var(--text); }
+  .res-index a[aria-current] span { color: var(--accent-ink); }
+  @media (min-width: 1024px) {
+    .res-index a { position: relative; }
+    .res-index a[aria-current]::before {
+      content: ""; position: absolute; left: -12px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+      border-radius: 50%; background: var(--accent-ink);
+    }
+  }
+  @media (max-width: 1023px) {
+    .res-index {
+      display: block; position: sticky; top: 60px; z-index: 1;
+      margin: -40px -24px 28px; padding: 0 24px;
+      background: var(--paper) url("assets/paper-grain.webp") 0 0 / 256px 256px;
+      border-bottom: 0.5px solid var(--rule); overflow-x: auto; scrollbar-width: none;
+    }
+    .res-index::-webkit-scrollbar { display: none; }
+    .res-index ol { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+    .res-index a { display: block; padding: 14px 0 13px; font-size: 12.5px; line-height: 1.3; color: var(--text-muted); text-decoration: none; }
+    .res-index a span { display: none; }
+    .res-index a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--accent-ink); }
+    .res-main .section, .res-main .section-lg { scroll-margin-top: 120px; }
+  }
+  @media (max-width: 760px) { .res-index { margin: -28px -20px 24px; padding: 0 20px; } }
+
+  /* -- Engineering detail on phones: the project switcher is one swipeable
+        line, like the Research strip, instead of three wrapped rows -- */
+  @media (max-width: 760px) {
+    .eng-switch { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 18px; margin: -14px -20px 18px; padding: 0 20px; }
+    .eng-switch::-webkit-scrollbar { display: none; }
+    .eng-switch a { flex: none; }
+    /* the way back stays put while the project names slide under it */
+    .eng-switch .eng-switch__back { position: sticky; left: 0; z-index: 1; margin-left: -20px; padding-left: 20px; padding-right: 14px; background: var(--paper) url("assets/paper-grain.webp") 0 0 / 256px 256px; }
+  }
+
+  /* -- CJK has no italic: the browser was slanting Songti and Myungjo to fake
+        one. With synthesis off, Latin set in EB Garamond keeps its real italic
+        and the Chinese or Korean beside it stays upright. (Inter ships no
+        italic here, so Inter copy is upright in these two languages too.) -- */
+  html[lang^="zh"] body, html[lang="ko"] body { font-synthesis-style: none; }
+
+  /* -- Personal: the sign-off sits closer to the last section -- */
+  #personal .site-footer { padding: 28px 0 0; }
+
+  /* -- a link straight to a drawer opens on the drawer, not on a flash of the
+        home page (class set in <head>, cleared by app.js after the first route) -- */
+  html.deep #view-home { visibility: hidden; }
