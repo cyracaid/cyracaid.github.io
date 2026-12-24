@@ -83,12 +83,6 @@
     "moreLabel": "View all updates",
     "recent": [
       {
-        "date": "Dec 2026",
-        "tagCls": "news-tag role",
-        "tagText": "New Role",
-        "body": "Signed on as a paid <strong>Agent R&amp;D intern</strong> at <strong>Macrowing</strong> (上海鸿翼), Dec 2026 – Jun 2027, continuing SciForge with <strong>Shanghai AI Laboratory</strong>."
-      },
-      {
         "date": "Nov 2026",
         "tagCls": "news-tag cert",
         "tagText": "Certificate",
@@ -223,7 +217,7 @@
     },
     {
       "org": "Shanghai AI Laboratory",
-      "affil": "AI4BioSci · SciForge · Macrowing (paid Agent R&amp;D intern, Dec 2026 – Jun 2027)",
+      "affil": "AI4BioSci · SciForge",
       "url": "https://github.com/AGI4Sci/SciForge",
       "date": "May 2026 —",
       "with": "",
@@ -635,7 +629,7 @@
         "ext": true
       },
       {
-        "href": "assets/CV_Cai_Dong.pdf?v=20261222",
+        "href": "assets/CV_Cai_Dong.pdf?v=20261224",
         "text": "CV",
         "ext": true
       }
@@ -759,7 +753,7 @@
         "problem": "Scientific-agent work needs verifiable evidence chains and human review, and a team needs a shared place where agents and people hand work to each other.",
         "contribution": "Collaboration workspace: project overview and per-member task focus (tasks in hand and tasks waiting on them), a decision inbox (including Feishu approvals waiting on the owner) ranked by blocked downstream modules and waiting time, a project board that shows the tracked repository’s work items to every member, and an activity timeline. Feishu twin agents, built on the team’s owner-approval design: a twin drafts an agent-task issue from a group request, the owner approves the exact draft, and the server files it once per source message and reports each step back in the same thread; the group commands /进展, /卡住了 and /谁在做 and a weekly report read the whole repository, with Chinese summary lines written under one owner approval that lasts at most 30 days; a meeting-minutes summary goes out only after the owner signs the reply and the transcript together. Earlier: the evidence chain (structured reasoning with checked citations, audit runs that report scope defects, a pinned handoff contract), the preregistered hypotheses of Evidence DAG (a hypothesis, prediction and falsifier are sealed as one version, and a judgment on a replaced version is rejected), which replaced the earlier Knowledge Net package, and DeepSeek Harness as the third agent runtime (fail-closed).",
         "stack": "TypeScript · agent runtimes · collaboration server · Feishu integration · OpenSpec · testing",
-        "status": "Team project (Shanghai AI Laboratory · Macrowing). The public repository is the project home; my work is in the team’s private repository.",
+        "status": "Team project (Shanghai AI Laboratory). The public repository is the project home; my work is in the team’s private repository.",
         "links": [
           {
             "label": "Repository",
@@ -1019,7 +1013,7 @@
         "role": "Club"
       },
       {
-        "org": "AI R&amp;D · Macrowing · Shanghai AI Lab",
+        "org": "AI R&amp;D · Shanghai AI Lab",
         "role": "Industry"
       }
     ],
