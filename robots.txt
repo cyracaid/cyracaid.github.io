@@ -1,4 +1,62 @@
+# cyracaid.github.io
+#
+# Search engines may index the pages. Two things are kept out of every index:
+# the documents that carry contact details (CV, résumé, papers as PDF) and the
+# raw text files the pages are built from, which would only duplicate them.
+# /i18n/ stays open on purpose: the Chinese and Korean versions of the home
+# page are rendered from it, and a search engine that cannot fetch it sees
+# English only.
+
 User-agent: *
 Allow: /
+Disallow: /*.pdf$
+Disallow: /writing/essays/
+Disallow: /writing/translations/
+Disallow: /assets/fiction-2022-zh.txt
+
+# Crawlers that collect text and images for AI training, AI answer engines,
+# and bulk data resale. None of them may fetch anything here.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: meta-externalagent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Webzio-Extended
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: AI2Bot
+User-agent: YouBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Timpibot
+User-agent: PanguBot
+User-agent: ICC-Crawler
+User-agent: Kangaroo Bot
+User-agent: iaskspider
+User-agent: SemrushBot-OCOB
+User-agent: DataForSeoBot
+User-agent: Scrapy
+User-agent: magpie-crawler
+Disallow: /
 
 Sitemap: https://cyracaid.github.io/sitemap.xml

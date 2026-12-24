@@ -4,3 +4,7 @@ package.json
 
 .DS_Store
 index.backup.html
+
+# tool working notes: local only, never published
+.workbuddy-ai/
+.claude/

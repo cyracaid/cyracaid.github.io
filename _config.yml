@@ -1,0 +1,13 @@
+# GitHub Pages builds this repository with Jekyll. Nothing on the site is
+# templated; this file exists only to keep build tooling and working notes
+# out of the published site. They stay in the repository, they are just not
+# served at https://cyracaid.github.io/.
+exclude:
+  - prerender.js
+  - README.md
+  - README-i18n.md
+  - generated-images/
+  - index.backup.html
+  - node_modules/
+  - package.json
+  - package-lock.json
