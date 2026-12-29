@@ -184,6 +184,14 @@
   },
   "experience": [
     {
+      "org": "AI Psychology Lab",
+      "affil": "Yonsei University",
+      "url": "",
+      "date": "Dec 2026 —",
+      "with": "With Zhicheng Lin",
+      "what": "Researching AI consensus — how groups of AI systems converge on shared judgments, and what that convergence does and does not mean."
+    },
+    {
       "org": "Embodied Computation Group",
       "affil": "Aarhus University · Cambridge Psychiatry",
       "url": "https://www.the-ecg.org/",
