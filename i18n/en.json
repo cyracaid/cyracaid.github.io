@@ -56,25 +56,25 @@
     "title": "Research Overview",
     "paragraphs": [
       "Hi, I'm Cyra! 👋 I really love beautiful things — from beauty itself to research that's beautiful in how it's made.",
-      "Lately I'm into <strong>interoception</strong>, <strong>consciousness</strong>, and <strong>affective science across methods</strong>. I come at it from computational methods, and I build the evaluation pipelines, multimodal models, and verification tools that make those questions testable.",
+      "Lately I'm into <strong>trustworthy AI</strong>, <strong>clinical affective science</strong>, and <strong>embodied cognition</strong> — and I really like <strong>causal inference</strong>. I come at it from computational methods, and I build the evaluation pipelines, multimodal models, and verification tools that make those questions testable.",
       "Off the clock: yoga, books and writing, fashion, and video games."
     ],
     "tags": [
       {
         "cls": "tag tag-accent",
-        "text": "Interoception"
+        "text": "Trustworthy AI"
       },
       {
         "cls": "tag tag-cool",
-        "text": "Affective Neuroscience"
+        "text": "Clinical Affective Science"
       },
       {
         "cls": "tag tag-mauve",
-        "text": "Computational Psycholinguistics"
+        "text": "Embodied Cognition"
       },
       {
         "cls": "tag tag-gold",
-        "text": "Clinical Psychology"
+        "text": "Interoception"
       }
     ],
     "interestsLabel": "Research interests"
@@ -82,12 +82,6 @@
   "news": {
     "moreLabel": "View all updates",
     "recent": [
-      {
-        "date": "Dec 2026",
-        "tagCls": "news-tag role",
-        "tagText": "New Role",
-        "body": "Joined the <strong>AI Psychology Lab</strong> at Yonsei University (with Zhicheng Lin) to research AI consensus — how groups of AI systems converge on shared judgments, and what that convergence does and does not mean."
-      },
       {
         "date": "Nov 2026",
         "tagCls": "news-tag cert",
@@ -225,7 +219,7 @@
       "org": "Clinical Neuroscience of Anxiety and Depression Lab",
       "affil": "Yonsei University",
       "url": "https://www.jhurlab.org/",
-      "date": "May – Dec 2026",
+      "date": "May 2026 —",
       "with": "With Juyoen Hur",
       "what": "Working on fMRI quality control and preprocessing, alongside a side project exploring the relationship between sound processing and misophonia."
     },

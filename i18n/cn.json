@@ -56,25 +56,25 @@
     "title": "研究总览",
     "paragraphs": [
       "嗨，我是董猜！👋 我是真的很喜欢有美感的东西——从美本身，到做得漂亮的研究。",
-      "最近迷的是<strong>内感受</strong>、<strong>意识</strong>，以及<strong>用各种方法研究情感</strong>。我主要用计算的方法去做，也在构建评估流水线、多模态模型和验证工具，让这些问题变得可检验。",
+      "最近迷的是<strong>可信 AI</strong>、<strong>临床情感科学</strong>，以及<strong>具身认知</strong>——而且我很喜欢<strong>因果推断</strong>。我主要用计算的方法去做，也在构建评估流水线、多模态模型和验证工具，让这些问题变得可检验。",
       "不工作的时候：瑜伽、读书写东西、穿搭和打游戏。"
     ],
     "tags": [
       {
         "cls": "tag tag-accent",
-        "text": "内感受"
+        "text": "可信 AI"
       },
       {
         "cls": "tag tag-cool",
-        "text": "情感神经科学"
+        "text": "临床情感科学"
       },
       {
         "cls": "tag tag-mauve",
-        "text": "计算心理语言学"
+        "text": "具身认知"
       },
       {
         "cls": "tag tag-gold",
-        "text": "临床心理学"
+        "text": "内感受"
       }
     ],
     "interestsLabel": "研究兴趣"
@@ -82,12 +82,6 @@
   "news": {
     "moreLabel": "查看全部动态",
     "recent": [
-      {
-        "date": "2026 年 12 月",
-        "tagCls": "news-tag role",
-        "tagText": "新角色",
-        "body": "加入延世大学 <strong>AI 心理学实验室</strong>（与 Zhicheng Lin），研究 AI 共识——多个 AI 系统如何收敛到共同判断，以及这种收敛意味着什么、不意味着什么。"
-      },
       {
         "date": "2026 年 11 月",
         "tagCls": "news-tag cert",
@@ -225,7 +219,7 @@
       "org": "焦虑与抑郁临床神经科学实验室",
       "affil": "延世大学",
       "url": "https://www.jhurlab.org/",
-      "date": "2026 年 5 月 – 12 月",
+      "date": "2026 年 5 月 —",
       "with": "与 Juyoen Hur",
       "what": "参与 fMRI 的质量检查与预处理，另有一个小课题：声音加工与恐音症之间的关系。"
     },
