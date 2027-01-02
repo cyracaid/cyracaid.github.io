@@ -83,6 +83,12 @@
     "moreLabel": "查看全部动态",
     "recent": [
       {
+        "date": "2026 年 12 月",
+        "tagCls": "news-tag role",
+        "tagText": "新角色",
+        "body": "加入<strong>延世大学 AI Psychology Lab</strong>（与林志晨老师），作为研究助理——研究 AI 共识：多个 AI 系统如何收敛到共同判断，以及这种收敛意味着什么、不意味着什么。"
+      },
+      {
         "date": "2026 年 11 月",
         "tagCls": "news-tag cert",
         "tagText": "证书",
@@ -219,7 +225,7 @@
       "org": "焦虑与抑郁临床神经科学实验室",
       "affil": "延世大学",
       "url": "https://www.jhurlab.org/",
-      "date": "2026 年 5 月 —",
+      "date": "2026 年 5 月 – 2026 年 12 月",
       "with": "与 Juyoen Hur",
       "what": "参与 fMRI 的质量检查与预处理，另有一个小课题：声音加工与恐音症之间的关系。"
     },
@@ -456,7 +462,7 @@
     "heading": "谢谢路过 🦦",
     "text": "研究想法、怪问题、咖啡聊天，邮箱一直开着。",
     "tagline": "",
-    "copy": "© 2026 Cai (“Cyra”) Dong"
+    "copy": "© 2027 Cai (“Cyra”) Dong"
   },
   "project": {
     "back": "返回",

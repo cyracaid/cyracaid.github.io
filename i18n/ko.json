@@ -83,6 +83,12 @@
     "moreLabel": "모든 소식 보기",
     "recent": [
       {
+        "date": "2026년 12월",
+        "tagCls": "news-tag role",
+        "tagText": "새 역할",
+        "body": "<strong>연세대학교 AI Psychology Lab</strong>(Zhicheng Lin 교수)에 연구보조원으로 합류——AI 합의 연구: 여러 AI 시스템이 어떻게 공유된 판단으로 수렴하는지, 그 수렴이 무엇을 의미하고 무엇을 의미하지 않는지 탐구합니다."
+      },
+      {
         "date": "2026년 11월",
         "tagCls": "news-tag cert",
         "tagText": "수료증",
@@ -219,7 +225,7 @@
       "org": "불안·우울 임상신경과학 연구실",
       "affil": "연세대학교",
       "url": "https://www.jhurlab.org/",
-      "date": "2026년 5월 —",
+      "date": "2026년 5월 – 2026년 12월",
       "with": "Juyoen Hur와 함께",
       "what": "fMRI 품질 관리와 전처리를 맡고, 소리 처리와 미소포니아의 관계를 탐구하는 곁가지 프로젝트를 함께 합니다."
     },
@@ -456,7 +462,7 @@
     "heading": "들러줘서 고마워요 🦦",
     "text": "연구 아이디어, 엉뚱한 질문, 커피챗, 메일함은 열려 있어요.",
     "tagline": "",
-    "copy": "© 2026 Cai (“Cyra”) Dong"
+    "copy": "© 2027 Cai (“Cyra”) Dong"
   },
   "project": {
     "back": "뒤로",

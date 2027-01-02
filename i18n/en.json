@@ -83,6 +83,12 @@
     "moreLabel": "View all updates",
     "recent": [
       {
+        "date": "Dec 2026",
+        "tagCls": "news-tag role",
+        "tagText": "New Role",
+        "body": "Joined the <strong>AI Psychology Lab</strong> at Yonsei University (with Zhicheng Lin) as a research assistant — researching AI consensus: how groups of AI systems converge on shared judgments, and what that convergence does and does not mean."
+      },
+      {
         "date": "Nov 2026",
         "tagCls": "news-tag cert",
         "tagText": "Certificate",
@@ -219,7 +225,7 @@
       "org": "Clinical Neuroscience of Anxiety and Depression Lab",
       "affil": "Yonsei University",
       "url": "https://www.jhurlab.org/",
-      "date": "May 2026 —",
+      "date": "May 2026 – Dec 2026",
       "with": "With Juyoen Hur",
       "what": "Working on fMRI quality control and preprocessing, alongside a side project exploring the relationship between sound processing and misophonia."
     },
@@ -456,7 +462,7 @@
     "heading": "Thanks for stopping by 🦦",
     "text": "A research idea, a weird question, a coffee chat: my inbox is open.",
     "tagline": "",
-    "copy": "© 2026 Cai (“Cyra”) Dong"
+    "copy": "© 2027 Cai (“Cyra”) Dong"
   },
   "project": {
     "back": "Back",
